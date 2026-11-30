@@ -1,0 +1,96 @@
+{%- comment -%}
+  Nhà Có Tết — form để lại thông tin tư vấn chọn set quà. Dùng form 'contact' có sẵn của Shopify,
+  gửi thẳng về email liên hệ của store (Settings → Notifications).
+{%- endcomment -%}
+{%- assign sid = 'pftet-form-' | append: section.id -%}
+<div id="{{ sid }}" class="pftet-form">
+  <style>
+    #{{ sid }} { background: #fdf3e7; padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px; }
+    #{{ sid }} .pftet-form__wrap { max-width: 76rem; margin: 0 auto; padding: 0 clamp(1.6rem, 4vw, 3rem); }
+    #{{ sid }} .pftet-form__box { background: #fff; border: 1px solid #f0e2cf; border-radius: 24px; padding: clamp(2.4rem, 4vw, 4rem); box-shadow: 0 16px 40px rgba(122, 16, 18, .08); }
+    #{{ sid }} .pftet-form__head { text-align: center; margin-bottom: 2.6rem; }
+    #{{ sid }} .pftet-form__eyebrow { display: block; font-size: 1.25rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #b7211f; }
+    #{{ sid }} .pftet-form__title { margin: .6rem 0 0; font-family: var(--font-heading-family, inherit); font-weight: 900; color: #7a1012; font-size: clamp(2.4rem, 3vw, 3.4rem); line-height: 1.15; }
+    #{{ sid }} .pftet-form__sub { margin: 1rem 0 0; font-size: 1.5rem; line-height: 1.6; color: #6b5c4e; }
+    #{{ sid }} .pftet-form__row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; }
+    #{{ sid }} .pftet-form__field { margin-bottom: 1.4rem; }
+    #{{ sid }} .pftet-form__field label { display: block; margin-bottom: .6rem; font-size: 1.3rem; font-weight: 700; color: #4a3b2e; }
+    #{{ sid }} .pftet-form__field input,
+    #{{ sid }} .pftet-form__field textarea {
+      width: 100%; border: 1.5px solid #e7d7c2; border-radius: 12px; padding: 1.3rem 1.5rem; font-size: 1.5rem; color: #2a2017;
+      background: #fffdfa; font-family: inherit;
+    }
+    #{{ sid }} .pftet-form__field input:focus,
+    #{{ sid }} .pftet-form__field textarea:focus { outline: none; border-color: #b7211f; }
+    #{{ sid }} .pftet-form__submit {
+      width: 100%; border: 0; border-radius: 999px; min-height: 5.2rem; background: #b7211f; color: #fff; font-size: 1.6rem;
+      font-weight: 800; cursor: pointer; transition: background .15s ease, transform .15s ease;
+    }
+    #{{ sid }} .pftet-form__submit:hover { background: #7a1012; transform: translateY(-1px); }
+    #{{ sid }} .pftet-form__success { background: #f1f8ee; border: 1px solid #bfe0c7; color: #1a6b30; border-radius: 12px; padding: 1.4rem 1.6rem; font-size: 1.45rem; margin-bottom: 1.6rem; }
+    #{{ sid }} .pftet-form__errors { background: #fdeceb; border: 1px solid #f2b9b4; color: #a1261f; border-radius: 12px; padding: 1.4rem 1.6rem; font-size: 1.4rem; margin-bottom: 1.6rem; }
+    @media screen and (max-width: 599px) {
+      #{{ sid }} .pftet-form__row { grid-template-columns: 1fr; }
+    }
+  </style>
+  <div class="pftet-form__wrap">
+    <div class="pftet-form__box">
+      <div class="pftet-form__head">
+        {%- if section.settings.eyebrow != blank -%}<span class="pftet-form__eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
+        <h2 class="pftet-form__title">{{ section.settings.heading }}</h2>
+        {%- if section.settings.subtext != blank -%}<p class="pftet-form__sub">{{ section.settings.subtext }}</p>{%- endif -%}
+      </div>
+
+      {%- form 'contact', id: 'PfTetConsultForm' -%}
+        {%- if form.posted_successfully? -%}
+          <p class="pftet-form__success">{{ section.settings.success_text | default: 'Cảm ơn bạn! Phomifood đã nhận được thông tin và sẽ liên hệ tư vấn sớm nhất.' }}</p>
+        {%- endif -%}
+        {%- if form.errors -%}
+          <div class="pftet-form__errors">{{ form.errors | default_errors }}</div>
+        {%- endif -%}
+
+        <div class="pftet-form__row">
+          <div class="pftet-form__field">
+            <label for="{{ sid }}-name">{{ section.settings.name_label | default: 'Họ và tên' }}</label>
+            <input type="text" id="{{ sid }}-name" name="contact[name]" value="{{ form.name }}" required>
+          </div>
+          <div class="pftet-form__field">
+            <label for="{{ sid }}-phone">{{ section.settings.phone_label | default: 'Số điện thoại / WhatsApp' }}</label>
+            <input type="tel" id="{{ sid }}-phone" name="contact[phone]" value="{{ form.phone }}">
+          </div>
+        </div>
+        <div class="pftet-form__field">
+          <label for="{{ sid }}-email">{{ section.settings.email_label | default: 'Email' }}</label>
+          <input type="email" id="{{ sid }}-email" name="contact[email]" value="{{ form.email }}" required>
+        </div>
+        <div class="pftet-form__field">
+          <label for="{{ sid }}-body">{{ section.settings.message_label | default: 'Bạn cần tư vấn gì? (ngân sách, số lượng, người nhận...)' }}</label>
+          <textarea id="{{ sid }}-body" name="contact[body]" rows="4">{{ form.body }}</textarea>
+        </div>
+        <button type="submit" class="pftet-form__submit">{{ section.settings.submit_label | default: 'Gửi yêu cầu tư vấn' }}</button>
+      {%- endform -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Nhà Có Tết — Form tư vấn",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Nhãn nhỏ", "default": "Cần tư vấn thêm?" },
+    { "type": "text", "id": "heading", "label": "Tiêu đề", "default": "Để lại thông tin, Phomifood tư vấn ngay" },
+    { "type": "textarea", "id": "subtext", "label": "Mô tả", "default": "Chưa chắc nên chọn set nào? Để lại vài thông tin, đội ngũ Phomifood sẽ liên hệ gợi ý set quà phù hợp nhất." },
+    { "type": "text", "id": "name_label", "label": "Nhãn: Họ tên", "default": "Họ và tên" },
+    { "type": "text", "id": "phone_label", "label": "Nhãn: Điện thoại", "default": "Số điện thoại / WhatsApp" },
+    { "type": "text", "id": "email_label", "label": "Nhãn: Email", "default": "Email" },
+    { "type": "text", "id": "message_label", "label": "Nhãn: Nội dung", "default": "Bạn cần tư vấn gì? (ngân sách, số lượng, người nhận...)" },
+    { "type": "text", "id": "submit_label", "label": "Chữ nút gửi", "default": "Gửi yêu cầu tư vấn" },
+    { "type": "text", "id": "success_text", "label": "Chữ khi gửi thành công", "default": "Cảm ơn bạn! Phomifood đã nhận được thông tin và sẽ liên hệ tư vấn sớm nhất." },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 120, "step": 4, "unit": "px", "label": "Khoảng cách trên", "default": 56 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 120, "step": 4, "unit": "px", "label": "Khoảng cách dưới", "default": 72 }
+  ],
+  "presets": [{ "name": "Nhà Có Tết — Form tư vấn" }]
+}
+{% endschema %}

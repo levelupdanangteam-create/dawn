@@ -1,0 +1,42 @@
+{
+  "sections": {
+    "pftet-intro": {
+      "type": "pf-tet-intro"
+    },
+    "pftet-carousel": {
+      "type": "pf-tet-carousel"
+    },
+    "pftet-why": {
+      "type": "pf-tet-why-us",
+      "blocks": {
+        "r1": { "type": "reason", "settings": { "title": "Đúng vị Tết quê nhà", "text": "Nguyên liệu, món ngon chuẩn vị Việt — gói trọn không khí Tết dù đang ở trời Âu." } },
+        "r2": { "type": "reason", "settings": { "title": "Đóng gói sẵn sàng làm quà", "text": "Hộp quà chỉn chu, có thể tặng trực tiếp người thân, bạn bè mà không cần gói lại." } },
+        "r3": { "type": "reason", "settings": { "title": "Giao khắp châu Âu", "text": "Đặt một lần, Phomifood lo khâu vận chuyển đến tận nơi, dù người nhận ở quốc gia nào." } },
+        "r4": { "type": "reason", "settings": { "title": "Tư vấn chọn set phù hợp", "text": "Chưa biết chọn set nào? Nhắn Phomifood để được gợi ý theo ngân sách và người nhận." } }
+      },
+      "block_order": ["r1", "r2", "r3", "r4"]
+    },
+    "pftet-wholesale": {
+      "type": "pf-tet-wholesale",
+      "blocks": {
+        "w1": { "type": "point", "settings": { "text": "Đặt số lượng lớn với mức giá ưu đãi hơn so với mua lẻ." } },
+        "w2": { "type": "point", "settings": { "text": "Tư vấn phối set theo ngân sách cho công ty, nhóm bạn hoặc gia đình nhiều người nhận." } },
+        "w3": { "type": "point", "settings": { "text": "Hỗ trợ đặt sớm trước Tết để đảm bảo đủ hàng và kịp thời gian giao." } }
+      },
+      "block_order": ["w1", "w2", "w3"],
+      "settings": {
+        "secondary_link": "/collections/nha-co-tết"
+      }
+    },
+    "pftet-form": {
+      "type": "pf-tet-consult-form"
+    }
+  },
+  "order": [
+    "pftet-intro",
+    "pftet-carousel",
+    "pftet-why",
+    "pftet-wholesale",
+    "pftet-form"
+  ]
+}

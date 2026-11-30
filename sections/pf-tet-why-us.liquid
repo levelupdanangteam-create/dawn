@@ -1,0 +1,69 @@
+{%- comment -%}
+  Nhà Có Tết — "Vì sao nên đặt quà Tết tại Phomifood": lưới lý do dạng số thứ tự, mỗi lý do là 1 block.
+{%- endcomment -%}
+{%- assign sid = 'pftet-why-' | append: section.id -%}
+<div id="{{ sid }}" class="pftet-why">
+  <style>
+    #{{ sid }} { background: #fff; padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px; }
+    #{{ sid }} .pftet-why__wrap { max-width: var(--page-width, 120rem); margin: 0 auto; padding: 0 clamp(1.6rem, 4vw, 3rem); }
+    #{{ sid }} .pftet-why__head { max-width: 70rem; margin: 0 auto 3.2rem; text-align: center; }
+    #{{ sid }} .pftet-why__eyebrow { display: block; font-size: 1.25rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #b7211f; }
+    #{{ sid }} .pftet-why__title { margin: .6rem 0 0; font-family: var(--font-heading-family, inherit); font-weight: 900; color: #7a1012; font-size: clamp(2.8rem, 3.4vw, 4rem); line-height: 1.12; }
+    #{{ sid }} .pftet-why__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.4rem clamp(2rem, 3vw, 4rem); }
+    #{{ sid }} .pftet-why__item { border-top: 4px solid #d4a657; padding-top: 1.8rem; min-width: 0; }
+    #{{ sid }} .pftet-why__num { display: block; font-family: var(--font-heading-family, inherit); font-weight: 900; color: #e3c08a; font-size: clamp(2.6rem, 3vw, 3.6rem); line-height: 1; }
+    #{{ sid }} .pftet-why__itemtitle { display: block; margin-top: .8rem; font-size: 1.8rem; font-weight: 800; color: #7a1012; line-height: 1.3; }
+    #{{ sid }} .pftet-why__itemtext { display: block; margin-top: .6rem; font-size: 1.45rem; color: #6b5c4e; line-height: 1.55; }
+    @media screen and (max-width: 749px) {
+      #{{ sid }} .pftet-why__grid { grid-template-columns: 1fr; gap: 2rem; }
+    }
+  </style>
+  <div class="pftet-why__wrap">
+    <div class="pftet-why__head">
+      {%- if section.settings.eyebrow != blank -%}<span class="pftet-why__eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
+      <h2 class="pftet-why__title">{{ section.settings.heading }}</h2>
+    </div>
+    <div class="pftet-why__grid">
+      {%- for block in section.blocks -%}
+        <div class="pftet-why__item" {{ block.shopify_attributes }}>
+          <span class="pftet-why__num">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+          <span class="pftet-why__itemtitle">{{ block.settings.title }}</span>
+          <span class="pftet-why__itemtext">{{ block.settings.text }}</span>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Nhà Có Tết — Vì sao chọn Phomifood",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Nhãn nhỏ", "default": "Vì sao chọn Phomifood" },
+    { "type": "text", "id": "heading", "label": "Tiêu đề", "default": "Quà Tết trọn vị, trọn tình" }
+  ],
+  "blocks": [
+    {
+      "type": "reason",
+      "name": "Lý do",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Tiêu đề ngắn" },
+        { "type": "textarea", "id": "text", "label": "Mô tả" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Nhà Có Tết — Vì sao chọn Phomifood",
+      "blocks": [
+        { "type": "reason", "settings": { "title": "Đúng vị Tết quê nhà", "text": "Nguyên liệu, món ngon chuẩn vị Việt — gói trọn không khí Tết dù đang ở trời Âu." } },
+        { "type": "reason", "settings": { "title": "Đóng gói sẵn sàng làm quà", "text": "Hộp quà chỉn chu, có thể tặng trực tiếp người thân, bạn bè mà không cần gói lại." } },
+        { "type": "reason", "settings": { "title": "Giao khắp châu Âu", "text": "Đặt một lần, Phomifood lo khâu vận chuyển đến tận nơi, dù người nhận ở quốc gia nào." } },
+        { "type": "reason", "settings": { "title": "Tư vấn chọn set phù hợp", "text": "Chưa biết chọn set nào? Nhắn Phomifood để được gợi ý theo ngân sách và người nhận." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

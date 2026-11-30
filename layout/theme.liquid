@@ -336,27 +336,7 @@
       }
     </script>
 
-    {%- comment -%}PHOMIFOOD: force Montserrat across the whole site.{%- endcomment -%}
-    {%- comment -%}PF speed 16/11: bỏ preconnect fonts.googleapis.com (thẻ preload CSS font ngay bên dưới đã mở kết nối này) — PageSpeed cảnh báo > 4 preconnect (Shopify + app đã tự thêm vài cái).{%- endcomment -%}
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    {%- comment -%}PF speed 29/10: tải font Montserrat KHÔNG chặn hiển thị (trang hiện bằng font hệ thống trước, đổi sang Montserrat khi tải xong).{%- endcomment -%}
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap"></noscript>
-    <style>
-      :root {
-        --font-body-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-        --font-body-style: normal;
-        --font-heading-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-        --font-heading-style: normal;
-      }
-      body,
-      button, input, select, textarea, optgroup,
-      h1, h2, h3, h4, h5, h6,
-      .h0, .h1, .h2, .h3, .h4, .h5 {
-        font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
-      }
-    </style>
-  </head>
+      </head>
 
   <body class="gradient{% if settings.animations_hover_elements != 'none' %} animate--hover-{{ settings.animations_hover_elements }}{% endif %}">
     <a class="skip-to-content-link button visually-hidden" href="#MainContent">

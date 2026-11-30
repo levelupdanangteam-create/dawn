@@ -1,0 +1,73 @@
+{%- comment -%}
+  Nhà Có Tết — banner mở đầu trang bộ sưu tập Tết. Nền kem, chữ đỏ mận + nhấn vàng.
+  Tiêu đề & lời ngỏ sửa được trong Theme editor.
+{%- endcomment -%}
+{%- assign sid = 'pftet-intro-' | append: section.id -%}
+<div id="{{ sid }}" class="pftet-intro">
+  <style>
+    #{{ sid }} {
+      background: {{ section.settings.bg_color | default: '#fdf3e7' }};
+      padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px;
+    }
+    #{{ sid }} .pftet-intro__wrap { max-width: 92rem; margin: 0 auto; padding: 0 clamp(1.6rem, 4vw, 3rem); text-align: center; }
+    #{{ sid }} .pftet-intro__eyebrow {
+      display: inline-flex; align-items: center; gap: .6rem; padding: .6rem 1.6rem; border-radius: 999px;
+      background: rgba(183, 33, 31, .08); color: {{ section.settings.accent_color | default: '#b7211f' }};
+      font-size: 1.25rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase;
+    }
+    #{{ sid }} .pftet-intro__title {
+      margin: 1.6rem 0 0; font-family: var(--font-heading-family, inherit); font-weight: 900;
+      font-size: clamp(3.6rem, 5.2vw, 6.4rem); line-height: 1.08; letter-spacing: -.01em;
+      color: {{ section.settings.title_color | default: '#7a1012' }};
+    }
+    #{{ sid }} .pftet-intro__divider { display: flex; align-items: center; justify-content: center; gap: 1rem; margin: 1.8rem 0; }
+    #{{ sid }} .pftet-intro__divider span { width: 5.4rem; height: 1px; background: {{ section.settings.accent_color | default: '#b7211f' }}; opacity: .4; }
+    #{{ sid }} .pftet-intro__divider i {
+      width: .9rem; height: .9rem; border-radius: 2px; background: {{ section.settings.gold_color | default: '#d4a657' }}; transform: rotate(45deg);
+    }
+    #{{ sid }} .pftet-intro__text { font-size: 1.7rem; line-height: 1.75; color: #5f4a3c; max-width: 76rem; margin: 0 auto; }
+    #{{ sid }} .pftet-intro__text p { margin: 0 0 1.2rem; }
+    #{{ sid }} .pftet-intro__text p:last-child { margin-bottom: 0; }
+    #{{ sid }} .pftet-intro__brand { margin-top: 2.4rem; font-size: 1.3rem; font-weight: 800; letter-spacing: .14em; color: {{ section.settings.accent_color | default: '#b7211f' }}; text-transform: uppercase; }
+    @media screen and (max-width: 749px) {
+      #{{ sid }} .pftet-intro__text { font-size: 1.5rem; line-height: 1.65; }
+    }
+  </style>
+  <div class="pftet-intro__wrap">
+    {%- if section.settings.eyebrow != blank -%}
+      <span class="pftet-intro__eyebrow">{{ section.settings.eyebrow }}</span>
+    {%- endif -%}
+    <h2 class="pftet-intro__title">{{ section.settings.heading }}</h2>
+    <div class="pftet-intro__divider" aria-hidden="true"><span></span><i></i><span></span></div>
+    <div class="pftet-intro__text">{{ section.settings.text }}</div>
+    {%- if section.settings.brand_label != blank -%}
+      <p class="pftet-intro__brand">{{ section.settings.brand_label }}</p>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Nhà Có Tết — Lời ngỏ",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Nhãn nhỏ", "default": "Tết Đinh Mùi 2026" },
+    { "type": "text", "id": "heading", "label": "Tiêu đề", "default": "Nhà Có Tết" },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Lời ngỏ",
+      "default": "<p>Tết đến xuân về, nơi quê nhà rộn ràng bao nhiêu thì nơi đất khách, lòng người con xa xứ lại càng mong một chút hơi ấm Tết bấy nhiêu. Giữa trời Âu xa lạ, Phomifood hiểu rằng một set quà Tết không chỉ là món hàng — đó là cách để gửi gắm yêu thương, để Tết của bạn dù xa quê vẫn trọn vẹn hương vị quê nhà.</p><p>Từ đây, chọn lấy một set quà vừa ý, Phomifood lo phần còn lại.</p>"
+    },
+    { "type": "text", "id": "brand_label", "label": "Dòng chữ nhỏ cuối", "default": "Phomifood — Đồ Việt cho người Việt tại châu Âu" },
+    { "type": "color", "id": "bg_color", "label": "Màu nền", "default": "#fdf3e7" },
+    { "type": "color", "id": "title_color", "label": "Màu tiêu đề", "default": "#7a1012" },
+    { "type": "color", "id": "accent_color", "label": "Màu nhấn (nhãn/viền)", "default": "#b7211f" },
+    { "type": "color", "id": "gold_color", "label": "Màu vàng nhấn", "default": "#d4a657" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 120, "step": 4, "unit": "px", "label": "Khoảng cách trên", "default": 64 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 120, "step": 4, "unit": "px", "label": "Khoảng cách dưới", "default": 56 }
+  ],
+  "presets": [{ "name": "Nhà Có Tết — Lời ngỏ" }]
+}
+{% endschema %}
