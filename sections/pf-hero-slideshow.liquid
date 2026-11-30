@@ -20,6 +20,10 @@
     position: absolute; inset: 0; opacity: 0; visibility: hidden;
     transition: opacity .6s ease; display: flex; align-items: center;
     background-size: cover; background-position: center; background-repeat: no-repeat;
+    background-image: var(--pf-ss-bg-m, none);
+  }
+  @media screen and (min-width: 750px) {
+    #pf-slideshow-{{ section.id }} .pf-ss-slide { background-image: var(--pf-ss-bg-d, var(--pf-ss-bg-m, none)); }
   }
   #pf-slideshow-{{ section.id }} .pf-ss-slide.is-active { opacity: 1; visibility: visible; }
   #pf-slideshow-{{ section.id }} .pf-ss-slide.pf-placeholder { background: #f0f0f0; }
@@ -69,21 +73,30 @@
   <div class="pf-ss-viewport">
     {%- for block in section.blocks -%}
       {%- liquid
-        assign slide_bg = ''
+        assign slide_bg_m = ''
+        assign slide_bg_d = ''
         if block.settings.image != blank
-          assign slide_bg = block.settings.image | image_url: width: 2000
+          assign slide_bg_m = block.settings.image | image_url: width: 800
+          assign slide_bg_d = block.settings.image | image_url: width: 1600
         elsif section.settings.fallback_asset != blank
-          assign slide_bg = section.settings.fallback_asset | asset_url
+          assign slide_bg_m = section.settings.fallback_asset | asset_url
+          assign slide_bg_d = slide_bg_m
         endif
         assign has_image = false
-        if slide_bg != ''
+        if slide_bg_m != ''
           assign has_image = true
         endif
       -%}
       <div
         class="pf-ss-slide{% if forloop.first %} is-active{% endif %}{% unless has_image %} pf-placeholder{% endunless %}"
         data-index="{{ forloop.index0 }}"
-        {% if has_image %}style="background-image: url({{ slide_bg }});"{% endif %}
+        {% if has_image %}
+          {% if forloop.first %}
+            style="--pf-ss-bg-m: url({{ slide_bg_m }}); --pf-ss-bg-d: url({{ slide_bg_d }});"
+          {% else %}
+            data-bg-m="{{ slide_bg_m }}" data-bg-d="{{ slide_bg_d }}"
+          {% endif %}
+        {% endif %}
         {{ block.shopify_attributes }}
       >
         {%- if has_image -%}<div class="pf-ss-overlay"></div>{%- endif -%}
@@ -128,14 +141,31 @@
     var interval = parseInt(root.getAttribute('data-interval'), 10) || 5000;
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+    function loadSlideBg(s) {
+      if (s.getAttribute('data-bg-m') === null) return;
+      var bgM = s.getAttribute('data-bg-m');
+      var bgD = s.getAttribute('data-bg-d');
+      if (bgM) s.style.setProperty('--pf-ss-bg-m', 'url(' + bgM + ')');
+      if (bgD) s.style.setProperty('--pf-ss-bg-d', 'url(' + bgD + ')');
+      s.removeAttribute('data-bg-m');
+      s.removeAttribute('data-bg-d');
+    }
     function go(i) {
       current = (i + slides.length) % slides.length;
+      loadSlideBg(slides[current]);
       slides.forEach(function (s, idx) { s.classList.toggle('is-active', idx === current); });
       dots.forEach(function (d, idx) { d.classList.toggle('is-active', idx === current); });
     }
     function next() { go(current + 1); }
     function prev() { go(current - 1); }
-    function start() { if (reduce) return; stop(); timer = setInterval(next, interval); }
+    function start() {
+      if (reduce) return;
+      stop();
+      // Preload the next slide's image a little before it is shown, so the
+      // transition doesn't visibly wait on the network.
+      loadSlideBg(slides[(current + 1) % slides.length]);
+      timer = setInterval(next, interval);
+    }
     function stop() { if (timer) { clearInterval(timer); timer = null; } }
 
     var pn = root.querySelector('.pf-ss-arrow--next');
