@@ -36,7 +36,7 @@
         "from_label": "Từ",
         "empty_text": "Chưa có set quà nào trong bộ sưu tập này.",
         "padding_top": 24,
-        "padding_bottom": 64
+        "padding_bottom": 28
       }
     },
     "pftet-why": {
@@ -80,8 +80,8 @@
       "settings": {
         "eyebrow": "Vì sao nên sắm Vị Tết tại Phomifood",
         "heading": "Quà Tết chuẩn vị, sẵn sàng trao tay",
-        "padding_top": 64,
-        "padding_bottom": 64
+        "padding_top": 44,
+        "padding_bottom": 44
       }
     },
     "pftet-wholesale": {
