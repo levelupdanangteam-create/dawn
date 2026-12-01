@@ -119,7 +119,6 @@
         "whatsapp_number": "84338139402",
         "whatsapp_label": "Nhắn WhatsApp đặt sỉ",
         "whatsapp_message": "Xin chào Phomifood, tôi muốn hỏi về đặt sỉ quà Tết",
-        "secondary_link": "/collections/nha-co-tết",
         "secondary_label": "Xem tất cả set quà Tết",
         "bg_color": "#7a1012",
         "padding_top": 52,
@@ -149,4 +148,3 @@
     "pftet-wholesale"
   ]
 }
-

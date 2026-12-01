@@ -1,6 +1,13 @@
 {%- comment -%}
   Nhà Có Tết — "Hỗ trợ bán sỉ quà Tết": nền đỏ đậm, danh sách lợi ích + nút liên hệ WhatsApp/Messenger.
 {%- endcomment -%}
+{%- comment -%} 01/12: tuỳ chọn chỉ hiện trên trang set quà Tết (sản phẩm thuộc collection Nhà Có Tết) khi đặt section này trong template sản phẩm {%- endcomment -%}
+{%- assign pf_ws_show = true -%}
+{%- if section.settings.only_tet_products and template.name == 'product' -%}
+  {%- assign pf_ws_show = false -%}
+  {%- for c in product.collections -%}{%- if c.handle == 'nha-co-tết' -%}{%- assign pf_ws_show = true -%}{%- endif -%}{%- endfor -%}
+{%- endif -%}
+{%- if pf_ws_show -%}
 {%- assign sid = 'pftet-ws-' | append: section.id -%}
 <div id="{{ sid }}" class="pftet-ws">
   <style>
@@ -55,6 +62,7 @@
     </ul>
   </div>
 </div>
+{%- endif -%}
 
 {% schema %}
 {
@@ -62,6 +70,13 @@
   "tag": "section",
   "class": "section",
   "settings": [
+    {
+      "type": "checkbox",
+      "id": "only_tet_products",
+      "label": "Chỉ hiện trên trang set quà Tết",
+      "info": "Dùng khi đặt section này trong trang sản phẩm: chỉ hiện với sản phẩm thuộc bộ sưu tập Nhà Có Tết",
+      "default": false
+    },
     {
       "type": "text",
       "id": "eyebrow",

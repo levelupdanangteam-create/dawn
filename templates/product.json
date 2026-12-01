@@ -331,6 +331,47 @@
       "settings": {
         "include_margins": true
       }
+    },
+    "pf_tet_wholesale": {
+      "type": "pf-tet-wholesale",
+      "blocks": {
+        "w1": {
+          "type": "point",
+          "settings": {
+            "text": "Đặt số lượng lớn với mức giá ưu đãi hơn so với mua lẻ."
+          }
+        },
+        "w2": {
+          "type": "point",
+          "settings": {
+            "text": "Tư vấn phối set theo ngân sách cho công ty, nhóm bạn hoặc gia đình nhiều người nhận."
+          }
+        },
+        "w3": {
+          "type": "point",
+          "settings": {
+            "text": "Hỗ trợ đặt sớm trước Tết để đảm bảo đủ hàng và kịp thời gian giao."
+          }
+        }
+      },
+      "block_order": [
+        "w1",
+        "w2",
+        "w3"
+      ],
+      "settings": {
+        "eyebrow": "Quà Tết số lượng lớn",
+        "heading": "Hỗ trợ bán sỉ quà Tết",
+        "text": "Đặt quà Tết tặng nhân viên, đối tác hay cả nhóm bạn bè? Phomifood hỗ trợ đặt số lượng lớn với set quà tuỳ theo ngân sách của bạn.",
+        "whatsapp_number": "84338139402",
+        "whatsapp_label": "Nhắn WhatsApp đặt sỉ",
+        "whatsapp_message": "Xin chào Phomifood, tôi muốn hỏi về đặt sỉ quà Tết",
+        "secondary_label": "Xem tất cả set quà Tết",
+        "bg_color": "#7a1012",
+        "padding_top": 64,
+        "padding_bottom": 64,
+        "only_tet_products": true
+      }
     }
   },
   "order": [
@@ -343,6 +384,7 @@
     "pf_same_category",
     "disclosures",
     "related-products",
+    "pf_tet_wholesale",
     "pf_trust_strip"
   ]
 }
