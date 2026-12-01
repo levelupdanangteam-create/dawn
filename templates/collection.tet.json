@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "pftet-intro": {
@@ -7,15 +16,27 @@
         "heading": "Nhà Có Tết",
         "text": "<p>Tết xa quê, đôi khi chỉ cần một mâm cơm quen, một chút hương vị ngày Tết cũng đủ làm lòng ấm lại. Phomifood gửi chút vị quê nhà qua từng set quà, để dù ở nơi đất khách, bạn vẫn cảm nhận được Tết đang ở rất gần.</p>",
         "brand_label": "Phomifood trao vị Tết, mang yêu thương về nhà",
+        "bg_color": "#fdf3e7",
+        "title_color": "#7a1012",
+        "accent_color": "#b7211f",
+        "gold_color": "#d4a657",
+        "show_decor": true,
         "padding_top": 56,
-        "padding_bottom": 36,
-        "show_decor": true
+        "padding_bottom": 36
       }
     },
     "pftet-carousel": {
       "type": "pf-tet-carousel",
       "settings": {
-        "eyebrow": "Bộ sưu tập Tết 2027"
+        "eyebrow": "Bộ sưu tập Tết 2027",
+        "heading_dynamic": true,
+        "heading": "set quà Tết đang có tại Phomifood",
+        "subtext": "Chọn theo ngân sách hoặc khẩu vị — mỗi set đều được đóng gói chỉn chu, sẵn sàng gửi tặng người thân khắp châu Âu.",
+        "cta_label": "Xem set quà",
+        "from_label": "Từ",
+        "empty_text": "Chưa có set quà nào trong bộ sưu tập này.",
+        "padding_top": 24,
+        "padding_bottom": 64
       }
     },
     "pftet-why": {
@@ -57,10 +78,10 @@
         "r4"
       ],
       "settings": {
-        "padding_top": 64,
-        "padding_bottom": 64,
         "eyebrow": "Vì sao nên sắm Vị Tết tại Phomifood",
-        "heading": "Hộp quà Tết chuẩn vị, sẵn sàng trao tay"
+        "heading": "Quà Tết chuẩn vị, sẵn sàng trao tay",
+        "padding_top": 64,
+        "padding_bottom": 64
       }
     },
     "pftet-wholesale": {
@@ -91,7 +112,15 @@
         "w3"
       ],
       "settings": {
+        "eyebrow": "Quà Tết số lượng lớn",
+        "heading": "Hỗ trợ bán sỉ quà Tết",
+        "text": "Đặt quà Tết tặng nhân viên, đối tác hay cả nhóm bạn bè? Phomifood hỗ trợ đặt số lượng lớn với set quà tuỳ theo ngân sách của bạn.",
+        "whatsapp_number": "84338139402",
+        "whatsapp_label": "Nhắn WhatsApp đặt sỉ",
+        "whatsapp_message": "Xin chào Phomifood, tôi muốn hỏi về đặt sỉ quà Tết",
         "secondary_link": "/collections/nha-co-tết",
+        "secondary_label": "Xem tất cả set quà Tết",
+        "bg_color": "#7a1012",
         "padding_top": 64,
         "padding_bottom": 64
       }
