@@ -22,6 +22,30 @@
     endunless
   endfor
   assign pf_countries = product.metafields.shopify.country.value
+  comment
+    01/12: Thương hiệu — ưu tiên metafield custom.brand, rồi Nhà cung cấp (vendor) nếu khác Phomifood, rồi bảng tên cho các set quà Tết
+  endcomment
+  assign pf_brand = product.metafields.custom.brand.value | default: product.metafields.custom.brand
+  if pf_brand == blank and product.vendor != blank
+    assign pf_vd = product.vendor | downcase
+    unless pf_vd contains 'phomifood'
+      assign pf_brand = product.vendor
+    endunless
+  endif
+  if pf_brand == blank
+    case product.handle
+      when 'set-lộc-xuan-phu-quy-hữu-nghị-store'
+        assign pf_brand = 'Hữu Nghị Food'
+      when 'set-o-mai-mứt-tết-thảo-dược-hạnh-nguyen'
+        assign pf_brand = 'Thảo Dược Hạnh Nguyên'
+      when 'set-qua-tết-cọng-ca-phe'
+        assign pf_brand = 'Cộng Cà Phê'
+      when 'set-nam-quốc-hưng-khởi-dỏ-ii-thương-hiệu-tanu-nuts'
+        assign pf_brand = 'Tanu Nuts'
+      when 'set-tra-bat-vị-an-nhien-tiệm-tra-an-nhien'
+        assign pf_brand = 'Tiệm Trà An Nhiên'
+    endcase
+  endif
   assign pf_has_variants = true
   if product.has_only_default_variant
     assign pf_has_variants = false
@@ -48,6 +72,12 @@
         <div class="pf-hl__row" role="row">
           <span class="pf-hl__k" role="rowheader">{% if vi %}Danh mục{% else %}Category{% endif %}</span>
           <span class="pf-hl__v" role="cell">{% if pf_cat %}<a href="{{ pf_cat.url }}">{{ pf_cat.title }}</a>{% else %}{{ product.type }}{% endif %}</span>
+        </div>
+      {%- endif -%}
+      {%- if pf_brand != blank -%}
+        <div class="pf-hl__row" role="row">
+          <span class="pf-hl__k" role="rowheader">{% if vi %}Thương hiệu{% else %}Brand{% endif %}</span>
+          <span class="pf-hl__v" role="cell"><b>{{ pf_brand }}</b></span>
         </div>
       {%- endif -%}
       {%- if pf_countries != blank -%}
