@@ -10,6 +10,13 @@
   <style>
     #{{ sid }} { background: #fdf3e7; padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px; }
     #{{ sid }} .pftet-sc__wrap { max-width: 128rem; margin: 0 auto; padding: 0 clamp(1.6rem, 4vw, 4rem); }
+    /* 01/12: họa tiết ngăn cách: 2 đường kẻ mảnh + 1 bông mai/đào ở giữa */
+    #{{ sid }} .pftet-sc__orn { display: flex; align-items: center; justify-content: center; gap: 1.4rem; margin: 0 auto 3.6rem; max-width: 46rem; color: #c79a3c; }
+    #{{ sid }} .pftet-sc__orn::before, #{{ sid }} .pftet-sc__orn::after { content: ''; flex: 1; height: 1px; }
+    #{{ sid }} .pftet-sc__orn::before { background: linear-gradient(90deg, transparent, rgba(199,154,60,.75)); }
+    #{{ sid }} .pftet-sc__orn::after { background: linear-gradient(90deg, rgba(199,154,60,.75), transparent); }
+    #{{ sid }} .pftet-sc__orn svg { width: 3.4rem; height: 3.4rem; flex: none; }
+    #{{ sid }} .pftet-sc__orn i { width: .5rem; height: .5rem; border-radius: 50%; background: #c79a3c; opacity: .8; flex: none; }
     #{{ sid }} .pftet-sc__head { text-align: center; margin: 0 auto 4rem; max-width: 100rem; }
     #{{ sid }} .pftet-sc__eyebrow { display: block; font-size: 1.25rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #b7211f; }
     #{{ sid }} .pftet-sc__title { margin: .6rem 0 0; font-weight: 900; color: #7a1012; font-size: clamp(2.6rem, 3vw, 3.8rem); line-height: 1.15; }
@@ -54,6 +61,8 @@
     @media screen and (max-width: 749px) {
       #{{ sid }} { padding-top: 1.6rem; }
       #{{ sid }} .pftet-sc__head { margin-bottom: 2.4rem; }
+      #{{ sid }} .pftet-sc__orn { margin-bottom: 2.4rem; max-width: 26rem; gap: 1rem; }
+      #{{ sid }} .pftet-sc__orn svg { width: 2.8rem; height: 2.8rem; }
       #{{ sid }} .pftet-sc__item { grid-template-columns: 1fr; gap: 1.8rem; }
       #{{ sid }} .pftet-sc__media { border-radius: 1.6rem; }
       #{{ sid }} .pftet-sc__body { grid-template-columns: 1fr; }
@@ -69,6 +78,26 @@
   </style>
 
   <div class="pftet-sc__wrap">
+    {%- if section.settings.show_ornament -%}
+    <div class="pftet-sc__orn" aria-hidden="true">
+      <i></i>
+      <svg viewBox="0 0 40 40">
+        <g transform="translate(20 20)">
+          <g fill="#b7211f">
+            <ellipse rx="5.2" ry="7.4" cy="-8.6"/>
+            <ellipse rx="5.2" ry="7.4" cy="-8.6" transform="rotate(72)"/>
+            <ellipse rx="5.2" ry="7.4" cy="-8.6" transform="rotate(144)"/>
+            <ellipse rx="5.2" ry="7.4" cy="-8.6" transform="rotate(216)"/>
+            <ellipse rx="5.2" ry="7.4" cy="-8.6" transform="rotate(288)"/>
+          </g>
+          <circle r="4.6" fill="#f3d28a"/>
+          <g fill="#c79a3c"><circle r="1" cy="-6.2"/><circle r="1" cy="-6.2" transform="rotate(72)"/><circle r="1" cy="-6.2" transform="rotate(144)"/><circle r="1" cy="-6.2" transform="rotate(216)"/><circle r="1" cy="-6.2" transform="rotate(288)"/></g>
+          <circle r="1.8" fill="#7a1012"/>
+        </g>
+      </svg>
+      <i></i>
+    </div>
+    {%- endif -%}
     {%- if section.settings.eyebrow != blank or section.settings.heading != blank -%}
       <div class="pftet-sc__head">
         {%- if section.settings.eyebrow != blank -%}<span class="pftet-sc__eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
@@ -160,6 +189,7 @@
   "class": "section",
   "settings": [
     { "type": "collection", "id": "collection", "label": "Bộ sưu tập", "info": "Để trống = bộ sưu tập của trang hiện tại" },
+    { "type": "checkbox", "id": "show_ornament", "label": "Họa tiết ngăn cách (bông hoa) ở trên cùng", "default": true },
     { "type": "text", "id": "eyebrow", "label": "Nhãn nhỏ", "default": "Bộ sưu tập Tết 2027" },
     { "type": "text", "id": "heading", "label": "Tiêu đề", "default": "Các set quà Tết tại Phomifood" },
     { "type": "text", "id": "subheading", "label": "Mô tả ngắn" },

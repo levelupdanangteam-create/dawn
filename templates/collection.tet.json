@@ -136,7 +136,8 @@
         "alternate": false,
         "open_all": false,
         "padding_top": 56,
-        "padding_bottom": 64
+        "padding_bottom": 64,
+        "show_ornament": true
       }
     }
   },
