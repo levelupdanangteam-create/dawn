@@ -6,7 +6,9 @@
 {% endcomment %}
 
 <link rel="stylesheet" href="{{ 'quantity-popover.css' | asset_url }}" media="print" onload="this.media='all'">
-{{ 'component-card.css' | asset_url | stylesheet_tag }}
+{%- comment -%}PF speed 01/12: CSS thẻ sản phẩm trong giỏ trượt tải sau (giỏ đóng khi mở trang) → không chặn hiển thị{%- endcomment -%}
+<link rel="stylesheet" href="{{ 'component-card.css' | asset_url }}" media="print" onload="this.media='all'">
+<noscript>{{ 'component-card.css' | asset_url | stylesheet_tag }}</noscript>
 
 <script src="{{ 'cart.js' | asset_url }}" defer="defer"></script>
 <script src="{{ 'quantity-popover.js' | asset_url }}" defer="defer"></script>

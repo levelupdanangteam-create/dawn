@@ -317,7 +317,9 @@
     {%- comment -%}PF speed: removed preload of Assistant font (unused, Montserrat overrides it).{%- endcomment -%}
 
     {%- if localization.available_countries.size > 1 or localization.available_languages.size > 1 -%}
-      {{ 'component-localization-form.css' | asset_url | stylesheet_tag: preload: true }}
+      {%- comment -%}PF speed 01/12: bộ chọn quốc gia/ngôn ngữ chỉ có ở footer → CSS tải sau, không chặn hiển thị{%- endcomment -%}
+      <link rel="stylesheet" href="{{ 'component-localization-form.css' | asset_url }}" media="print" onload="this.media='all'">
+      <noscript>{{ 'component-localization-form.css' | asset_url | stylesheet_tag }}</noscript>
       <script src="{{ 'localization-form.js' | asset_url }}" defer="defer"></script>
     {%- endif -%}
 
