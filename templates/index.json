@@ -646,7 +646,8 @@
         "columns_desktop": 6,
         "pf_initial": 12,
         "padding_top": 60,
-        "padding_bottom": 60
+        "padding_bottom": 60,
+        "heading_mobile": "Hàng Độc Quyền"
       }
     },
     "pf_weekly_deals": {
@@ -1163,7 +1164,7 @@
       "type": "pf-bogo",
       "settings": {
         "collection": "mua-1-tang-1",
-        "heading": "ƯU ĐÃI MUA 1 TẶNG 1",
+        "heading": "Ưu Đãi Mua 1 Tặng 1",
         "subheading": "Số lượng có hạn, chốt ngay kẻo hết",
         "show_countdown": true,
         "countdown_label": "Kết thúc sau",

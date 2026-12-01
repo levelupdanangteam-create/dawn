@@ -166,9 +166,10 @@
     #pf-s10-{{ section.id }} .pf-s10__title.pf-xk__title { font-size: 2.1rem !important; }
     #pf-s10-{{ section.id }} .pf-xk__max { font-size: 1.1rem; padding: .35rem .7rem; }
     #pf-s10-{{ section.id }} .pf-xk__all { font-size: 1.2rem; padding: .5rem 1.2rem; }
-    /* Mobile: tiêu đề 1 hàng riêng; đồng hồ + nút Xem tất cả chung 1 hàng ngang */
-    #pf-s10-{{ section.id }} .pf-xk__title-wrap { flex: 1 1 100%; }
-    #pf-s10-{{ section.id }} .pf-xk__timer { flex: 0 1 auto; gap: .25rem; min-width: 0; }
+    /* 01/12: tiêu đề và nút Xem tất cả chung 1 hàng; đồng hồ (nếu có) xuống hàng dưới */
+    #pf-s10-{{ section.id }} .pf-xk__title-wrap { flex: 1 1 0; min-width: 0; }
+    #pf-s10-{{ section.id }} .pf-xk__all { flex: 0 0 auto; }
+    #pf-s10-{{ section.id }} .pf-xk__timer { order: 3; flex: 1 1 100%; gap: .25rem; min-width: 0; }
     #pf-s10-{{ section.id }} .pf-xk__timer-label { font-size: 1.05rem; margin-right: .2rem; }
     #pf-s10-{{ section.id }} .pf-xk__timer b { min-width: 2.4rem; font-size: 1.25rem; padding: .4rem .25rem; border-radius: 6px; }
     #pf-s10-{{ section.id }} .pf-xk__unit { font-size: 1.05rem; margin-right: .1rem; }
