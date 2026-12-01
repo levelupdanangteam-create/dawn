@@ -8,43 +8,43 @@
   <style>
     #{{ sid }} { background: #fffaf3; padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px; }
     #{{ sid }} .pftet-car__wrap { max-width: var(--page-width, 120rem); margin: 0 auto; padding: 0 clamp(1.6rem, 4vw, 3rem); }
-    #{{ sid }} .pftet-car__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; flex-wrap: wrap; margin-bottom: 2.4rem; }
+    #{{ sid }} .pftet-car__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 1.6rem; flex-wrap: wrap; margin-bottom: 1.6rem; }
     #{{ sid }} .pftet-car__eyebrow { display: block; font-size: 1.25rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #b7211f; }
-    #{{ sid }} .pftet-car__title { margin: .6rem 0 0; font-family: var(--font-heading-family, inherit); font-weight: 900; color: #7a1012; font-size: clamp(2.6rem, 3.2vw, 3.8rem); line-height: 1.12; }
-    #{{ sid }} .pftet-car__sub { margin: .8rem 0 0; max-width: 60rem; font-size: 1.5rem; line-height: 1.6; color: #6b5c4e; }
+    #{{ sid }} .pftet-car__title { margin: .6rem 0 0; font-family: var(--font-heading-family, inherit); font-weight: 900; color: #7a1012; font-size: clamp(2.2rem, 2.4vw, 3rem); line-height: 1.15; }
+    #{{ sid }} .pftet-car__sub { margin: .8rem 0 0; max-width: 60rem; font-size: 1.35rem; line-height: 1.55; color: #6b5c4e; }
     #{{ sid }} .pftet-car__nav { display: flex; gap: .8rem; flex: none; }
     #{{ sid }} .pftet-car__navbtn {
-      width: 4.6rem; height: 4.6rem; border-radius: 50%; border: 1.5px solid #e7c9a8; background: #fff; color: #b7211f;
+      width: 4rem; height: 4rem; border-radius: 50%; border: 1.5px solid #e7c9a8; background: #fff; color: #b7211f;
       display: grid; place-items: center; cursor: pointer; transition: background .15s ease, color .15s ease, transform .15s ease;
     }
     #{{ sid }} .pftet-car__navbtn:hover { background: #b7211f; color: #fff; transform: translateY(-1px); }
     #{{ sid }} .pftet-car__navbtn svg { width: 2rem; height: 2rem; }
     #{{ sid }} .pftet-car__track {
-      display: flex; gap: 1.8rem; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+      display: flex; gap: 1.4rem; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
       padding-bottom: .6rem; scrollbar-width: none;
     }
     #{{ sid }} .pftet-car__track::-webkit-scrollbar { display: none; }
     #{{ sid }} .pftet-car__card {
-      flex: 0 0 auto; width: min(68vw, 30rem); scroll-snap-align: start; background: #fff; border: 1px solid #f0e2cf; border-radius: 20px;
+      flex: 0 0 auto; width: 42vw; scroll-snap-align: start; background: #fff; border: 1px solid #f0e2cf; border-radius: 14px;
       overflow: hidden; text-decoration: none; color: inherit; display: flex; flex-direction: column;
-      box-shadow: 0 10px 26px rgba(122, 16, 18, .06); transition: transform .18s ease, box-shadow .18s ease;
+      box-shadow: 0 6px 16px rgba(122, 16, 18, .05); transition: transform .18s ease, box-shadow .18s ease;
     }
     #{{ sid }} .pftet-car__card:hover { transform: translateY(-3px); box-shadow: 0 16px 32px rgba(122, 16, 18, .12); }
     #{{ sid }} .pftet-car__imgwrap { aspect-ratio: 1 / 1; background: #fdf3e7; position: relative; overflow: hidden; }
     #{{ sid }} .pftet-car__imgwrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    #{{ sid }} .pftet-car__body { padding: 1.8rem 1.8rem 2rem; display: flex; flex-direction: column; gap: .8rem; flex: 1; }
-    #{{ sid }} .pftet-car__name { margin: 0; font-size: 1.6rem; font-weight: 800; line-height: 1.35; color: #2a2017; min-height: 4.3rem; }
-    #{{ sid }} .pftet-car__price { margin: 0; font-size: 1.5rem; font-weight: 900; color: #b7211f; }
+    #{{ sid }} .pftet-car__body { padding: 1.1rem 1.2rem 1.3rem; display: flex; flex-direction: column; gap: .5rem; flex: 1; }
+    #{{ sid }} .pftet-car__name { margin: 0; font-size: 1.4rem; font-weight: 800; line-height: 1.35; color: #7a1012; min-height: 3.8rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    #{{ sid }} .pftet-car__price { margin: 0; font-size: 1.35rem; font-weight: 900; color: #b7211f; }
     #{{ sid }} .pftet-car__price span { font-size: 1.25rem; font-weight: 700; color: #a89686; margin-right: .4rem; }
     #{{ sid }} .pftet-car__cta {
-      margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; gap: .6rem; font-size: 1.35rem; font-weight: 800;
+      margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; gap: .5rem; font-size: 1.2rem; font-weight: 800;
       color: #b7211f; padding-top: .4rem;
     }
     #{{ sid }} .pftet-car__cta svg { width: 1.5rem; height: 1.5rem; transition: transform .15s ease; }
     #{{ sid }} .pftet-car__card:hover .pftet-car__cta svg { transform: translateX(3px); }
     #{{ sid }} .pftet-car__empty { font-size: 1.5rem; color: #8a7a6b; }
     @media screen and (min-width: 750px) {
-      #{{ sid }} .pftet-car__card { width: 27rem; }
+      #{{ sid }} .pftet-car__card { width: 21rem; }
     }
   </style>
   <div class="pftet-car__wrap">
