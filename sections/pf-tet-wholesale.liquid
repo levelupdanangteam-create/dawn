@@ -4,7 +4,7 @@
 {%- assign sid = 'pftet-ws-' | append: section.id -%}
 <div id="{{ sid }}" class="pftet-ws">
   <style>
-    #{{ sid }} { background: {{ section.settings.bg_color | default: '#7a1012' }}; color: #fdf3e7; padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px; }
+    #{{ sid }} { background: {{ section.settings.bg_color | default: '#7a1012' }}; color: #fdf3e7; padding: {{ section.settings.padding_top | default: 64 }}px 0 {{ section.settings.padding_bottom | default: 64 }}px; }
     #{{ sid }} .pftet-ws__wrap { max-width: var(--page-width, 120rem); margin: 0 auto; padding: 0 clamp(1.6rem, 4vw, 3rem); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(2.4rem, 4vw, 5rem); align-items: center; }
     #{{ sid }} .pftet-ws__eyebrow { display: block; font-size: 1.25rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #e3c08a; }
     #{{ sid }} .pftet-ws__title { margin: .8rem 0 0; font-family: var(--font-heading-family, inherit); font-weight: 900; font-size: clamp(2.8rem, 3.6vw, 4.2rem); line-height: 1.12; color: #fff; }
@@ -62,22 +62,90 @@
   "tag": "section",
   "class": "section",
   "settings": [
-    { "type": "text", "id": "eyebrow", "label": "Nhãn nhỏ", "default": "Quà Tết số lượng lớn" },
-    { "type": "text", "id": "heading", "label": "Tiêu đề", "default": "Hỗ trợ bán sỉ quà Tết" },
-    { "type": "textarea", "id": "text", "label": "Mô tả", "default": "Đặt quà Tết tặng nhân viên, đối tác hay cả nhóm bạn bè? Phomifood hỗ trợ đặt số lượng lớn với set quà tuỳ theo ngân sách của bạn." },
-    { "type": "text", "id": "whatsapp_number", "label": "Số WhatsApp (chỉ số, không dấu +)", "default": "84338139402" },
-    { "type": "text", "id": "whatsapp_label", "label": "Chữ nút WhatsApp", "default": "Nhắn WhatsApp đặt sỉ" },
-    { "type": "text", "id": "whatsapp_message", "label": "Tin nhắn soạn sẵn", "default": "Xin chào Phomifood, tôi muốn hỏi về đặt sỉ quà Tết" },
-    { "type": "url", "id": "secondary_link", "label": "Link nút phụ" },
-    { "type": "text", "id": "secondary_label", "label": "Chữ nút phụ", "default": "Xem tất cả set quà Tết" },
-    { "type": "color", "id": "bg_color", "label": "Màu nền", "default": "#7a1012" }
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Nhãn nhỏ",
+      "default": "Quà Tết số lượng lớn"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Tiêu đề",
+      "default": "Hỗ trợ bán sỉ quà Tết"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Mô tả",
+      "default": "Đặt quà Tết tặng nhân viên, đối tác hay cả nhóm bạn bè? Phomifood hỗ trợ đặt số lượng lớn với set quà tuỳ theo ngân sách của bạn."
+    },
+    {
+      "type": "text",
+      "id": "whatsapp_number",
+      "label": "Số WhatsApp (chỉ số, không dấu +)",
+      "default": "84338139402"
+    },
+    {
+      "type": "text",
+      "id": "whatsapp_label",
+      "label": "Chữ nút WhatsApp",
+      "default": "Nhắn WhatsApp đặt sỉ"
+    },
+    {
+      "type": "text",
+      "id": "whatsapp_message",
+      "label": "Tin nhắn soạn sẵn",
+      "default": "Xin chào Phomifood, tôi muốn hỏi về đặt sỉ quà Tết"
+    },
+    {
+      "type": "url",
+      "id": "secondary_link",
+      "label": "Link nút phụ"
+    },
+    {
+      "type": "text",
+      "id": "secondary_label",
+      "label": "Chữ nút phụ",
+      "default": "Xem tất cả set quà Tết"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Màu nền",
+      "default": "#7a1012"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Khoảng cách trên",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Khoảng cách dưới",
+      "default": 64
+    }
   ],
   "blocks": [
     {
       "type": "point",
       "name": "Lợi ích",
       "settings": [
-        { "type": "textarea", "id": "text", "label": "Nội dung" }
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Nội dung"
+        }
       ]
     }
   ],
@@ -85,9 +153,24 @@
     {
       "name": "Nhà Có Tết — Bán sỉ",
       "blocks": [
-        { "type": "point", "settings": { "text": "Đặt số lượng lớn với mức giá ưu đãi hơn so với mua lẻ." } },
-        { "type": "point", "settings": { "text": "Tư vấn phối set theo ngân sách cho công ty, nhóm bạn hoặc gia đình nhiều người nhận." } },
-        { "type": "point", "settings": { "text": "Hỗ trợ đặt sớm trước Tết để đảm bảo đủ hàng và kịp thời gian giao." } }
+        {
+          "type": "point",
+          "settings": {
+            "text": "Đặt số lượng lớn với mức giá ưu đãi hơn so với mua lẻ."
+          }
+        },
+        {
+          "type": "point",
+          "settings": {
+            "text": "Tư vấn phối set theo ngân sách cho công ty, nhóm bạn hoặc gia đình nhiều người nhận."
+          }
+        },
+        {
+          "type": "point",
+          "settings": {
+            "text": "Hỗ trợ đặt sớm trước Tết để đảm bảo đủ hàng và kịp thời gian giao."
+          }
+        }
       ]
     }
   ]

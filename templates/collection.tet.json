@@ -55,7 +55,11 @@
         "r2",
         "r3",
         "r4"
-      ]
+      ],
+      "settings": {
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
     },
     "pftet-wholesale": {
       "type": "pf-tet-wholesale",
@@ -85,18 +89,16 @@
         "w3"
       ],
       "settings": {
-        "secondary_link": "/collections/nha-co-tết"
+        "secondary_link": "/collections/nha-co-tết",
+        "padding_top": 64,
+        "padding_bottom": 64
       }
-    },
-    "pftet-form": {
-      "type": "pf-tet-consult-form"
     }
   },
   "order": [
     "pftet-intro",
     "pftet-carousel",
     "pftet-why",
-    "pftet-wholesale",
-    "pftet-form"
+    "pftet-wholesale"
   ]
 }
