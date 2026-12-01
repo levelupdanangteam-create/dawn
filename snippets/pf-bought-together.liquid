@@ -1,3 +1,7 @@
+{%- comment -%} 01/12: ẩn khối "Thường được mua kèm" trên các set quà Tết (sản phẩm thuộc collection Nhà Có Tết); sản phẩm khác giữ nguyên {%- endcomment -%}
+{%- assign pf_bt_skip = false -%}
+{%- for c in product.collections -%}{%- if c.handle == 'nha-co-tết' -%}{%- assign pf_bt_skip = true -%}{%- endif -%}{%- endfor -%}
+{%- unless pf_bt_skip -%}
 {%- comment -%}
   "Thường được mua kèm" block for the product page. Shows products from the
   best-sellers collection (ban-chay-nhat), excluding the current product.
@@ -117,3 +121,4 @@
     })();
   </script>
 {%- endif -%}
+{%- endunless -%}
