@@ -338,6 +338,17 @@
       }
     </script>
 
+    {%- if template.name == 'collection' and template.suffix == 'tet' -%}
+      {%- comment -%}01/12: trang Nhà Có Tết (Vị Tết) — header, thanh chạy chữ và footer đổi sang tông đỏ Tết cho đồng bộ với trang{%- endcomment -%}
+      <style>
+        [id^="pf-tk-"] { background-image: linear-gradient(90deg, #7a1012 0%, #a5191b 100%) !important; }
+        .header-wrapper { background: #a5191b !important; border-bottom-color: rgba(255,255,255,.12) !important; }
+        .header-wrapper .pf-wholesale-btn { background-image: linear-gradient(#f6c945, #e8a90f) !important; color: #7a1012 !important; box-shadow: 0 4px 12px rgba(0,0,0,.18) !important; }
+        .header-wrapper .pf-wholesale-btn svg { color: #7a1012 !important; fill: currentColor; }
+        footer.footer { background-image: linear-gradient(#8e1416, #5e0b0d) !important; background-color: #5e0b0d !important; }
+        footer.footer .field__input { background: rgba(255,255,255,.08) !important; }
+      </style>
+    {%- endif -%}
       </head>
 
   <body class="gradient{% if settings.animations_hover_elements != 'none' %} animate--hover-{{ settings.animations_hover_elements }}{% endif %}">
