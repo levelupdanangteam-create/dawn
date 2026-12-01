@@ -67,8 +67,10 @@
             "alt": "Ưu đãi theo bậc - càng mua càng giảm: đơn từ 139€ freeship/giảm 10%, đạt 209€ giảm thêm 3%, đạt 249€ giảm thêm 5%",
             "desktop_only": false,
             "mobile_focus": 50,
-            "image": "shopify://shop_images/f009e1b4-a76a-44c4-89e7-48c85ba7bd05.webp",
-            "image_mobile": "shopify://shop_images/595cd2eb-e327-44d0-b66a-fe0627fc0cdd.webp"
+            "image": "shopify://shop_images/595cd2eb-e327-44d0-b66a-fe0627fc0cdd.webp",
+            "asset_desktop": "pf-hero-139-tiers-v3.webp",
+            "asset_width": 2000,
+            "asset_height": 750
           }
         },
         "slide_bogo": {
