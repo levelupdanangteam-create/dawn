@@ -43,6 +43,11 @@
     #{{ sid }} .pftet-car__cta svg { width: 1.5rem; height: 1.5rem; transition: transform .15s ease; }
     #{{ sid }} .pftet-car__card:hover .pftet-car__cta svg { transform: translateX(3px); }
     #{{ sid }} .pftet-car__empty { font-size: 1.5rem; color: #8a7a6b; }
+    @media screen and (max-width: 749px) {
+      #{{ sid }} .pftet-car__nav { display: none; }
+      #{{ sid }} .pftet-car__sub { font-size: 1.3rem; }
+      #{{ sid }} .pftet-car__head { margin-bottom: 1.2rem; }
+    }
     @media screen and (min-width: 750px) {
       #{{ sid }} .pftet-car__card { width: 21rem; }
     }
