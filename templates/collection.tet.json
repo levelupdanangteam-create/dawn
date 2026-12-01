@@ -24,29 +24,29 @@
         "r1": {
           "type": "reason",
           "settings": {
-            "title": "Đúng vị Tết quê nhà, rõ nguồn gốc",
-            "text": "Nguyên liệu, món ngon chuẩn vị Việt — gói trọn không khí Tết dù đang ở trời Âu. Mọi set quà đều nhập từ nhà cung cấp có giấy tờ kiểm chứng rõ ràng, minh bạch nguồn gốc."
+            "title": "Chuẩn vị Tết Việt, an tâm nguồn gốc",
+            "text": "Tuyển chọn đặc sản truyền thống chính ngạch từ các thương hiệu quà tết nổi tiếng, giữ trọn hương vị quê nhà để bạn và gia đình đón một mùa Tết trọn vẹn, an tâm giữa trời Âu."
           }
         },
         "r2": {
           "type": "reason",
           "settings": {
-            "title": "Đóng gói sẵn sàng làm quà",
-            "text": "Hộp quà chỉn chu, có thể tặng trực tiếp người thân, bạn bè mà không cần gói lại."
+            "title": "Hộp quà sang trọng, sẵn sàng trao tay",
+            "text": "Từng set quà được đóng gói chỉn chu, mang đậm sắc xuân, giúp bạn gửi gắm trọn vẹn tâm ý đến người thân, đối tác mà không cần chuẩn bị thêm."
           }
         },
         "r3": {
           "type": "reason",
           "settings": {
-            "title": "Giao khắp châu Âu",
-            "text": "Đặt một lần, Phomifood lo khâu vận chuyển đến tận nơi, dù người nhận ở quốc gia nào."
+            "title": "Giao tận cửa khắp châu Âu",
+            "text": "Dù bạn hay người thân đang ở bất kỳ quốc gia nào tại EU, Phomifood đều vận chuyển nhanh chóng, nguyên vẹn món quà Tết đến tận tay người nhận."
           }
         },
         "r4": {
           "type": "reason",
           "settings": {
-            "title": "Tư vấn chọn set phù hợp",
-            "text": "Chưa biết chọn set nào? Nhắn Phomifood để được gợi ý theo ngân sách và người nhận."
+            "title": "Gợi ý quà tặng theo riêng bạn",
+            "text": "Đội ngũ Phomifood luôn sẵn sàng lắng nghe để giúp bạn chọn ra set quà vừa vặn nhất với ngân sách, sở thích và từng đối tượng biếu tặng."
           }
         }
       },
@@ -58,7 +58,9 @@
       ],
       "settings": {
         "padding_top": 64,
-        "padding_bottom": 64
+        "padding_bottom": 64,
+        "eyebrow": "Vì sao nên sắm Vị Tết tại Phomifood",
+        "heading": "Hộp quà Tết chuẩn vị, sẵn sàng trao tay"
       }
     },
     "pftet-wholesale": {
@@ -102,4 +104,3 @@
     "pftet-wholesale"
   ]
 }
-
