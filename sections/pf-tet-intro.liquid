@@ -62,7 +62,9 @@
     #{{ sid }} .pftet-intro__text p { margin: 0 0 1.2rem; }
     #{{ sid }} .pftet-intro__text p:last-child { margin-bottom: 0; }
     #{{ sid }} .pftet-intro__brand { margin-top: 1.8rem; font-size: 1.3rem; font-weight: 800; letter-spacing: .14em; color: {{ section.settings.accent_color | default: '#b7211f' }}; text-transform: uppercase; }
+    #{{ sid }} .pftet-intro__br { display: none; }
     @media screen and (max-width: 749px) {
+      #{{ sid }} .pftet-intro__br { display: inline; }
       #{{ sid }} .pftet-intro__text { font-size: 1.5rem; line-height: 1.65; }
     }
   </style>
@@ -90,7 +92,7 @@
     <div class="pftet-intro__divider" aria-hidden="true"><span></span><i></i><span></span></div>
     <div class="pftet-intro__text">{{ section.settings.text }}</div>
     {%- if section.settings.brand_label != blank -%}
-      <p class="pftet-intro__brand">{{ section.settings.brand_label }}</p>
+      <p class="pftet-intro__brand">{{ section.settings.brand_label | replace_first: ', ', ',<br class="pftet-intro__br"> ' }}</p>
     {%- endif -%}
   </div>
 </div>
