@@ -19,9 +19,9 @@
       {%- else -%}
       <picture>
         {%- if section.settings.image_mobile != blank -%}
-          <source media="(max-width: 749px)" srcset="{{ img_m | image_url: width: 750 }} 750w, {{ img_m | image_url: width: 1100 }} 1100w">
+          <source media="(max-width: 749px)" srcset="{{ img_m | image_url: width: 450 }} 450w, {{ img_m | image_url: width: 700 }} 700w, {{ img_m | image_url: width: 900 }} 900w, {{ img_m | image_url: width: 1100 }} 1100w" sizes="calc(100vw - 32px)" width="{{ img_m.width }}" height="{{ img_m.height }}">
         {%- endif -%}
-        <img src="{{ img | image_url: width: 1800 }}" srcset="{{ img | image_url: width: 750 }} 750w, {{ img | image_url: width: 1200 }} 1200w, {{ img | image_url: width: 1800 }} 1800w" sizes="100vw" alt="{{ section.settings.alt | default: img.alt | escape }}" width="{{ img.width }}" height="{{ img.height }}" loading="lazy">
+        <img src="{{ img | image_url: width: 1400 }}" srcset="{{ img | image_url: width: 750 }} 750w, {{ img | image_url: width: 1000 }} 1000w, {{ img | image_url: width: 1400 }} 1400w, {{ img | image_url: width: 1800 }} 1800w" sizes="(max-width: 749px) calc(100vw - 32px), 94vw" alt="{{ section.settings.alt | default: img.alt | escape }}" width="{{ img.width }}" height="{{ img.height }}" loading="lazy">
       </picture>
       {%- endif -%}
     {%- if section.settings.link != blank -%}</a>{%- else -%}</div>{%- endif -%}
