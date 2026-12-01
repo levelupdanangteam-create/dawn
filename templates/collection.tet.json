@@ -6,7 +6,10 @@
         "eyebrow": "Tết Đinh Mùi 2027",
         "heading": "Nhà Có Tết",
         "text": "<p>Tết xa quê, đôi khi chỉ cần một mâm cơm quen, một chút hương vị ngày Tết cũng đủ làm lòng ấm lại. Phomifood gửi chút vị quê nhà qua từng set quà, để dù ở nơi đất khách, bạn vẫn cảm nhận được Tết đang ở rất gần.</p>",
-        "brand_label": "Phomifood trao vị Tết, mang yêu thương về nhà"
+        "brand_label": "Phomifood trao vị Tết, mang yêu thương về nhà",
+        "padding_top": 56,
+        "padding_bottom": 36,
+        "show_decor": true
       }
     },
     "pftet-carousel": {

@@ -8,6 +8,38 @@
     #{{ sid }} {
       background: {{ section.settings.bg_color | default: '#fdf3e7' }};
       padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px;
+      position: relative; overflow: hidden; isolation: isolate;
+    }
+    /* 01/12: 2 cành hoa đào đỏ ở 2 góc + cánh hoa rơi — chỉ CSS (transform/opacity), không JS, không thư viện */
+    #{{ sid }} .pftet-intro__wrap { position: relative; z-index: 2; }
+    #{{ sid }} .pftet-br { position: absolute; top: 0; z-index: 1; pointer-events: none; height: auto; will-change: transform; }
+    #{{ sid }} .pftet-br--l { left: 0; width: clamp(17rem, 25vw, 40rem); transform-origin: 0 0; animation: pftet-in-l 1.6s cubic-bezier(.2,.8,.25,1) both, pftet-sway-l 6s ease-in-out 1.6s infinite alternate; }
+    #{{ sid }} .pftet-br--r { right: 0; width: clamp(11rem, 15vw, 24rem); transform-origin: 100% 0; animation: pftet-in-r 1.6s cubic-bezier(.2,.8,.25,1) .15s both, pftet-sway-r 7s ease-in-out 1.75s infinite alternate; }
+    @keyframes pftet-in-l { from { opacity: 0; transform: rotate(-16deg) scale(.82); } to { opacity: 1; transform: none; } }
+    @keyframes pftet-in-r { from { opacity: 0; transform: rotate(14deg) scale(.82); } to { opacity: 1; transform: none; } }
+    @keyframes pftet-sway-l { from { transform: rotate(0); } to { transform: rotate(1.6deg); } }
+    @keyframes pftet-sway-r { from { transform: rotate(0); } to { transform: rotate(-2deg); } }
+    #{{ sid }} .pftet-petals { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+    #{{ sid }} .pftet-petals i {
+      position: absolute; top: -4rem; left: var(--x); width: var(--s, 1.2rem); height: calc(var(--s, 1.2rem) * .8);
+      background: radial-gradient(circle at 30% 30%, #f05a50, #c4161c 70%); border-radius: 150% 0 150% 0; opacity: 0;
+      will-change: transform, opacity; animation: pftet-fall var(--d, 11s) linear var(--w, 0s) infinite;
+    }
+    @keyframes pftet-fall {
+      0% { opacity: 0; transform: translate3d(0, 0, 0) rotate(0); }
+      8% { opacity: .9; }
+      50% { transform: translate3d(var(--dx, 4rem), 24rem, 0) rotate(200deg); }
+      85% { opacity: .75; }
+      100% { opacity: 0; transform: translate3d(calc(var(--dx, 4rem) * -.4), 48rem, 0) rotate(420deg); }
+    }
+    @media screen and (max-width: 749px) {
+      #{{ sid }} .pftet-br--l { width: 40vw; opacity: .95; }
+      #{{ sid }} .pftet-br--r { width: 21vw; }
+      #{{ sid }} .pftet-petals i:nth-child(n+7) { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #{{ sid }} .pftet-br { animation: none !important; }
+      #{{ sid }} .pftet-petals { display: none; }
     }
     #{{ sid }} .pftet-intro__wrap { max-width: 92rem; margin: 0 auto; padding: 0 clamp(1.6rem, 4vw, 3rem); text-align: center; }
     #{{ sid }} .pftet-intro__eyebrow {
@@ -17,10 +49,10 @@
     }
     #{{ sid }} .pftet-intro__title {
       margin: 1.6rem 0 0; font-family: var(--font-heading-family, inherit); font-weight: 900;
-      font-size: clamp(3.6rem, 5.2vw, 6.4rem); line-height: 1.08; letter-spacing: -.01em;
+      font-size: clamp(3.2rem, 4.2vw, 5.2rem); line-height: 1.08; letter-spacing: -.01em;
       color: {{ section.settings.title_color | default: '#7a1012' }};
     }
-    #{{ sid }} .pftet-intro__divider { display: flex; align-items: center; justify-content: center; gap: 1rem; margin: 1.8rem 0; }
+    #{{ sid }} .pftet-intro__divider { display: flex; align-items: center; justify-content: center; gap: 1rem; margin: 1.4rem 0; }
     #{{ sid }} .pftet-intro__divider span { width: 5.4rem; height: 1px; background: {{ section.settings.accent_color | default: '#b7211f' }}; opacity: .4; }
     #{{ sid }} .pftet-intro__divider i {
       width: .9rem; height: .9rem; border-radius: 2px; background: {{ section.settings.gold_color | default: '#d4a657' }}; transform: rotate(45deg);
@@ -28,11 +60,27 @@
     #{{ sid }} .pftet-intro__text { font-size: 1.7rem; line-height: 1.75; color: #5f4a3c; max-width: 76rem; margin: 0 auto; }
     #{{ sid }} .pftet-intro__text p { margin: 0 0 1.2rem; }
     #{{ sid }} .pftet-intro__text p:last-child { margin-bottom: 0; }
-    #{{ sid }} .pftet-intro__brand { margin-top: 2.4rem; font-size: 1.3rem; font-weight: 800; letter-spacing: .14em; color: {{ section.settings.accent_color | default: '#b7211f' }}; text-transform: uppercase; }
+    #{{ sid }} .pftet-intro__brand { margin-top: 1.8rem; font-size: 1.3rem; font-weight: 800; letter-spacing: .14em; color: {{ section.settings.accent_color | default: '#b7211f' }}; text-transform: uppercase; }
     @media screen and (max-width: 749px) {
       #{{ sid }} .pftet-intro__text { font-size: 1.5rem; line-height: 1.65; }
     }
   </style>
+  {%- if section.settings.show_decor -%}
+    <img class="pftet-br pftet-br--l" src="{{ 'pf-tet-branch-left.webp' | asset_url }}" width="560" height="258" alt="" aria-hidden="true" decoding="async" fetchpriority="low">
+    <img class="pftet-br pftet-br--r" src="{{ 'pf-tet-branch-right.webp' | asset_url }}" width="340" height="479" alt="" aria-hidden="true" decoding="async" fetchpriority="low">
+    <div class="pftet-petals" aria-hidden="true">
+      <i style="--x:8%;--s:1.3rem;--d:12s;--w:.4s;--dx:5rem"></i>
+      <i style="--x:22%;--s:1rem;--d:10s;--w:3.2s;--dx:3rem"></i>
+      <i style="--x:38%;--s:1.4rem;--d:13s;--w:1.6s;--dx:-4rem"></i>
+      <i style="--x:55%;--s:1.1rem;--d:11s;--w:5s;--dx:4rem"></i>
+      <i style="--x:72%;--s:1.3rem;--d:12.5s;--w:2.2s;--dx:-5rem"></i>
+      <i style="--x:88%;--s:1rem;--d:10.5s;--w:.9s;--dx:-3rem"></i>
+      <i style="--x:15%;--s:.9rem;--d:14s;--w:6.5s;--dx:6rem"></i>
+      <i style="--x:47%;--s:1.2rem;--d:12s;--w:7.8s;--dx:-2rem"></i>
+      <i style="--x:64%;--s:.9rem;--d:13.5s;--w:4.1s;--dx:3rem"></i>
+      <i style="--x:93%;--s:1.2rem;--d:11.5s;--w:8.6s;--dx:-4rem"></i>
+    </div>
+  {%- endif -%}
   <div class="pftet-intro__wrap">
     {%- if section.settings.eyebrow != blank -%}
       <span class="pftet-intro__eyebrow">{{ section.settings.eyebrow }}</span>
@@ -65,6 +113,7 @@
     { "type": "color", "id": "title_color", "label": "Màu tiêu đề", "default": "#7a1012" },
     { "type": "color", "id": "accent_color", "label": "Màu nhấn (nhãn/viền)", "default": "#b7211f" },
     { "type": "color", "id": "gold_color", "label": "Màu vàng nhấn", "default": "#d4a657" },
+    { "type": "checkbox", "id": "show_decor", "label": "Cành hoa đào + cánh hoa rơi", "default": true },
     { "type": "range", "id": "padding_top", "min": 0, "max": 120, "step": 4, "unit": "px", "label": "Khoảng cách trên", "default": 64 },
     { "type": "range", "id": "padding_bottom", "min": 0, "max": 120, "step": 4, "unit": "px", "label": "Khoảng cách dưới", "default": 56 }
   ],
