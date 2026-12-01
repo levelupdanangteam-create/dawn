@@ -338,7 +338,46 @@
       }
     </script>
 
-    {%- if template.name == 'collection' and template.suffix == 'tet' -%}
+    {%- liquid
+      assign pf_tet = false
+      if template.name == 'collection' and template.suffix == 'tet'
+        assign pf_tet = true
+      elsif template.name == 'product'
+        for c in product.collections
+          if c.handle == 'nha-co-tết'
+            assign pf_tet = true
+          endif
+        endfor
+      endif
+    -%}
+    {%- if pf_tet and template.name == 'product' -%}
+      {%- comment -%}01/12: trang set quà Tết (sản phẩm thuộc collection Nhà Có Tết) — các điểm nhấn xanh đổi sang đỏ Tết, nền xanh nhạt đổi sang kem{%- endcomment -%}
+      <style>
+        html body .pf-pd-eyebrow__brand { color: #7a1012 !important; background: #fbe9e4 !important; border-color: #f0cfc6 !important; }
+        html body .quantity__label, html body .quantity__button, html body .quantity__button .svg-wrapper, html body .quantity-cart, html body .quantity__rules-cart { color: #a5191b !important; }
+        html body .quantity { border-color: #e7c2b8 !important; }
+        html body .shopify-payment-button .button, html body .shopify-payment-button__button--unbranded, html body button.button.button--full-width:not(.product-form__submit) { background: #a5191b !important; box-shadow: 0 0 0 4px rgba(165,25,27,.12), 0 8px 18px rgba(165,25,27,.28) !important; color: #fff !important; }
+        html body .product-form__submit { color: #7a1012 !important; }
+        html body .pf-ptrust__ic, html body .pf-ptrust__ic svg { color: #a5191b !important; stroke: #a5191b !important; }
+        html body .pf-ptrust__t { color: #7a1012 !important; }
+        html body .pf-dlv__card { background: #fdf3e7 !important; border-color: #f0d6c2 !important; }
+        html body .pf-dlv__v, html body .pf-dlv__v b { color: #7a1012 !important; }
+        html body .pf-dlv__pct, html body .pf-dlv__trust, html body .pf-dlv__trust li { color: #a5191b !important; }
+        html body .pf-dlv span[style*="width"], html body .pf-dlv__bar span { background-image: linear-gradient(90deg, #a5191b, #e0533f) !important; }
+        html body .pf-story { background-image: linear-gradient(135deg, #fffaf3, #fdf0e6) !important; border-color: #f0d6c2 !important; }
+        html body .pf-story__badge { color: #7a1012 !important; border-color: #f0cfc6 !important; }
+        html body .pf-story__more, html body .pf-story a { color: #a5191b !important; }
+        html body .pf-faq__group { color: #a5191b !important; }
+        html body .pf-faq__ic { background: #fbe9e4 !important; color: #a5191b !important; }
+        html body .pf-sc__title { color: #7a1012 !important; }
+        html body .pf-sc__cat, html body .pf-sc__cat b { color: #7a1012 !important; border-color: #a5191b !important; }
+        html body .pf-btn-view { color: #7a1012 !important; border-color: #a5191b !important; }
+        html body .pf-btn-cart { color: #7a1012 !important; }
+        html body .pf-tstrip { background: #a5191b !important; }
+        html body .pf-stc__btn { background: #a5191b !important; }
+      </style>
+    {%- endif -%}
+    {%- if pf_tet -%}
       {%- comment -%}01/12: trang Nhà Có Tết (Vị Tết) — header, thanh chạy chữ và footer đổi sang tông đỏ Tết cho đồng bộ với trang{%- endcomment -%}
       <style>
         [id^="pf-tk-"] { background-image: linear-gradient(90deg, #7a1012 0%, #a5191b 100%) !important; }
