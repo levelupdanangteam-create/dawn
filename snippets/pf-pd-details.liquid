@@ -23,15 +23,9 @@
   endfor
   assign pf_countries = product.metafields.shopify.country.value
   comment
-    01/12: Thương hiệu — ưu tiên metafield custom.brand, rồi Nhà cung cấp (vendor) nếu khác Phomifood, rồi bảng tên cho các set quà Tết
+    01/12: Thương hiệu — metafield custom.brand nếu có, nếu không thì bảng tên cho các set quà Tết (sản phẩm khác không đổi)
   endcomment
   assign pf_brand = product.metafields.custom.brand.value | default: product.metafields.custom.brand
-  if pf_brand == blank and product.vendor != blank
-    assign pf_vd = product.vendor | downcase
-    unless pf_vd contains 'phomifood'
-      assign pf_brand = product.vendor
-    endunless
-  endif
   if pf_brand == blank
     case product.handle
       when 'set-lộc-xuan-phu-quy-hữu-nghị-store'
