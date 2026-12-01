@@ -25,21 +25,10 @@
   comment
     01/12: Thương hiệu — metafield custom.brand nếu có, nếu không thì bảng tên cho các set quà Tết (sản phẩm khác không đổi)
   endcomment
-  assign pf_brand = product.metafields.custom.brand.value | default: product.metafields.custom.brand
-  if pf_brand == blank
-    case product.handle
-      when 'set-lộc-xuan-phu-quy-hữu-nghị-store'
-        assign pf_brand = 'Hữu Nghị Food'
-      when 'set-o-mai-mứt-tết-thảo-dược-hạnh-nguyen'
-        assign pf_brand = 'Thảo Dược Hạnh Nguyên'
-      when 'set-qua-tết-cọng-ca-phe'
-        assign pf_brand = 'Cộng Cà Phê'
-      when 'set-nam-quốc-hưng-khởi-dỏ-ii-thương-hiệu-tanu-nuts'
-        assign pf_brand = 'Tanu Nuts'
-      when 'set-tra-bat-vị-an-nhien-tiệm-tra-an-nhien'
-        assign pf_brand = 'Tiệm Trà An Nhiên'
-    endcase
-  endif
+  capture pf_brand
+    render 'pf-brand-name', product: product
+  endcapture
+  assign pf_brand = pf_brand | strip
   assign pf_has_variants = true
   if product.has_only_default_variant
     assign pf_has_variants = false

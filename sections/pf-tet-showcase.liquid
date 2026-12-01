@@ -1,0 +1,168 @@
+{%- comment -%}
+  01/12 — Nhà Có Tết: trưng bày từng set quà dạng khối lớn (ảnh + số thứ tự bên trái; nhãn, tên, mô tả,
+  khung "Trong hộp có gì" bên phải). Lấy sản phẩm từ collection chọn trong cài đặt (mặc định trang hiện tại).
+  Danh sách món trong hộp tự đọc từ các dòng gạch đầu dòng trong mô tả sản phẩm.
+  Không dùng JS (khung mở/đóng dùng thẻ <details>), ảnh tải chậm theo cỡ màn hình → nhẹ trên điện thoại.
+{%- endcomment -%}
+{%- assign sid = 'pftet-sc-' | append: section.id -%}
+{%- assign col = section.settings.collection | default: collection -%}
+<div id="{{ sid }}" class="pftet-sc">
+  <style>
+    #{{ sid }} { background: #fdf3e7; padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px; }
+    #{{ sid }} .pftet-sc__wrap { max-width: 128rem; margin: 0 auto; padding: 0 clamp(1.6rem, 4vw, 4rem); }
+    #{{ sid }} .pftet-sc__head { text-align: center; margin: 0 auto 4rem; max-width: 100rem; }
+    #{{ sid }} .pftet-sc__eyebrow { display: block; font-size: 1.25rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #b7211f; }
+    #{{ sid }} .pftet-sc__title { margin: .6rem 0 0; font-weight: 900; color: #7a1012; font-size: clamp(2.6rem, 3vw, 3.8rem); line-height: 1.15; }
+    #{{ sid }} .pftet-sc__sub { margin: .8rem auto 0; max-width: 64rem; font-size: 1.5rem; line-height: 1.6; color: #6b5c4e; }
+    #{{ sid }} .pftet-sc__list { display: flex; flex-direction: column; gap: clamp(4rem, 6vw, 7rem); }
+    #{{ sid }} .pftet-sc__item { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2.4rem, 4vw, 6rem); align-items: start; }
+    #{{ sid }} .pftet-sc__media { position: relative; display: block; border-radius: 2rem; overflow: hidden; aspect-ratio: 4 / 3; background: #f3e4d2; box-shadow: 0 18px 40px rgba(122,16,18,.14); }
+    #{{ sid }} .pftet-sc__media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease; }
+    #{{ sid }} .pftet-sc__media:hover img { transform: scale(1.03); }
+    #{{ sid }} .pftet-sc__num { position: absolute; top: 1.4rem; left: 2rem; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(3.6rem, 4.4vw, 5.6rem); font-weight: 700; line-height: 1; color: #fff; text-shadow: 0 2px 14px rgba(0,0,0,.35); }
+    #{{ sid }} .pftet-sc__meta { margin: .4rem 0 0; font-size: 1.3rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: #c79a3c; }
+    #{{ sid }} .pftet-sc__name { margin: 1rem 0 0; font-weight: 900; color: #7a1012; font-size: clamp(2.8rem, 3.2vw, 4.2rem); line-height: 1.12; }
+    #{{ sid }} .pftet-sc__name a { color: inherit; text-decoration: none; }
+    #{{ sid }} .pftet-sc__desc { margin: 1.8rem 0 0; padding-left: 1.6rem; border-left: 3px solid #d4a657; font-size: 1.5rem; line-height: 1.65; color: #5f4a3c; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    #{{ sid }} .pftet-sc__box { margin-top: 2.4rem; border: 1px solid #e3b9ae; border-radius: 1.6rem; background: #fffaf3; }
+    #{{ sid }} .pftet-sc__box summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 1.6rem; padding: 1.6rem 2rem; cursor: pointer; }
+    #{{ sid }} .pftet-sc__box summary::-webkit-details-marker { display: none; }
+    #{{ sid }} .pftet-sc__box-t { font-size: 1.6rem; font-weight: 800; color: #2a2017; }
+    #{{ sid }} .pftet-sc__price { margin-left: auto; font-size: 2rem; font-weight: 900; color: #a5191b; white-space: nowrap; }
+    #{{ sid }} .pftet-sc__price s { font-size: 1.3rem; font-weight: 600; color: #a89686; margin-right: .6rem; }
+    #{{ sid }} .pftet-sc__chev { width: 1.6rem; height: 1.6rem; flex: none; transition: transform .2s ease; color: #7a1012; }
+    #{{ sid }} .pftet-sc__box[open] .pftet-sc__chev { transform: rotate(180deg); }
+    #{{ sid }} .pftet-sc__body { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: 1.8rem; padding: 1.6rem 2rem 2rem; border-top: 1px dashed #ead2c4; }
+    #{{ sid }} .pftet-sc__thumb { width: 13rem; aspect-ratio: 1; border-radius: 1.2rem; overflow: hidden; background: #f3e4d2; }
+    #{{ sid }} .pftet-sc__thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    #{{ sid }} .pftet-sc__items { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .9rem; }
+    #{{ sid }} .pftet-sc__items li { display: flex; justify-content: space-between; gap: 1.2rem; font-size: 1.45rem; line-height: 1.4; color: #3a2e25; }
+    #{{ sid }} .pftet-sc__items i { font-style: italic; color: #8a7a6b; white-space: nowrap; }
+    #{{ sid }} .pftet-sc__actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; }
+    #{{ sid }} .pftet-sc__btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 4.8rem; padding: 0 2.4rem; border-radius: 999px;
+      font-size: 1.45rem; font-weight: 800; text-decoration: none; cursor: pointer; border: 1.5px solid #a5191b; font-family: inherit; transition: background .15s ease, color .15s ease;
+    }
+    #{{ sid }} .pftet-sc__btn--buy { background: #a5191b; color: #fff; }
+    #{{ sid }} .pftet-sc__btn--buy:hover { background: #7a1012; border-color: #7a1012; }
+    #{{ sid }} .pftet-sc__btn--view { background: #fff; color: #7a1012; }
+    #{{ sid }} .pftet-sc__btn--view:hover { background: #a5191b; color: #fff; }
+    #{{ sid }} .pftet-sc__btn[disabled] { opacity: .55; cursor: not-allowed; }
+    @media screen and (min-width: 990px) {
+      #{{ sid }} .pftet-sc__item--alt .pftet-sc__media { order: 2; }
+    }
+    @media screen and (max-width: 749px) {
+      #{{ sid }} .pftet-sc__item { grid-template-columns: 1fr; gap: 1.8rem; }
+      #{{ sid }} .pftet-sc__media { border-radius: 1.6rem; }
+      #{{ sid }} .pftet-sc__body { grid-template-columns: 1fr; }
+      #{{ sid }} .pftet-sc__thumb { display: none; }
+      #{{ sid }} .pftet-sc__box summary { padding: 1.4rem 1.6rem; }
+      #{{ sid }} .pftet-sc__body { padding: 1.4rem 1.6rem 1.6rem; }
+      #{{ sid }} .pftet-sc__btn { flex: 1 1 0; padding: 0 1.4rem; }
+    }
+  </style>
+
+  <div class="pftet-sc__wrap">
+    {%- if section.settings.eyebrow != blank or section.settings.heading != blank -%}
+      <div class="pftet-sc__head">
+        {%- if section.settings.eyebrow != blank -%}<span class="pftet-sc__eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
+        {%- if section.settings.heading != blank -%}<h2 class="pftet-sc__title">{{ section.settings.heading }}</h2>{%- endif -%}
+        {%- if section.settings.subheading != blank -%}<p class="pftet-sc__sub">{{ section.settings.subheading }}</p>{%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <div class="pftet-sc__list">
+      {%- for p in col.products limit: section.settings.limit -%}
+        {%- liquid
+          assign num = forloop.index | prepend: '0' | slice: -2, 2
+          assign v = p.selected_or_first_available_variant
+          capture brand
+            render 'pf-brand-name', product: p
+          endcapture
+          assign brand = brand | strip
+          assign paras = p.description | split: '</p>'
+          assign intro = paras.first | strip_html | strip
+          assign lis = p.description | split: '<li'
+          assign odd = forloop.index0 | modulo: 2
+        -%}
+        <article class="pftet-sc__item{% if section.settings.alternate and odd == 1 %} pftet-sc__item--alt{% endif %}">
+          <a class="pftet-sc__media" href="{{ p.url }}" aria-label="{{ p.title | escape }}">
+            {%- if p.featured_image -%}
+              {{ p.featured_image | image_url: width: 1200 | image_tag: widths: '400, 600, 800, 1000, 1200', sizes: '(max-width: 749px) 92vw, 46vw', loading: 'lazy', alt: p.featured_image.alt | default: p.title }}
+            {%- endif -%}
+            <span class="pftet-sc__num" aria-hidden="true">{{ num }}</span>
+          </a>
+          <div class="pftet-sc__info">
+            <p class="pftet-sc__meta">Set quà {{ num }}{% if brand != blank %} · {{ brand }}{% endif %} · {{ p.price | money }}</p>
+            <h3 class="pftet-sc__name"><a href="{{ p.url }}">{{ p.title }}</a></h3>
+            {%- if intro != blank -%}<p class="pftet-sc__desc">{{ intro }}</p>{%- endif -%}
+
+            <details class="pftet-sc__box"{% if forloop.first or section.settings.open_all %} open{% endif %}>
+              <summary>
+                <span class="pftet-sc__box-t">Trong hộp có gì</span>
+                <span class="pftet-sc__price">{% if p.compare_at_price > p.price %}<s>{{ p.compare_at_price | money }}</s>{% endif %}{{ p.price | money }}</span>
+                <svg class="pftet-sc__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </summary>
+              <div class="pftet-sc__body">
+                <div class="pftet-sc__thumb">
+                  {%- assign thumb = p.images[1] | default: p.featured_image -%}
+                  {%- if thumb -%}{{ thumb | image_url: width: 300 | image_tag: loading: 'lazy', alt: '' }}{%- endif -%}
+                </div>
+                <ul class="pftet-sc__items">
+                  {%- assign shown = 0 -%}
+                  {%- for raw in lis offset: 1 -%}
+                    {%- liquid
+                      assign t = raw | split: '</li>' | first | prepend: '<li' | strip_html | replace: '&amp;', '&' | strip
+                      assign t = t | split: ':' | first | strip
+                      if t == blank or shown >= 8
+                        continue
+                      endif
+                      assign wt = ''
+                      assign nm = t
+                      if t contains '('
+                        assign nm = t | split: '(' | first | strip
+                        assign wt = t | split: '(' | last | remove: ')' | strip
+                      endif
+                      assign shown = shown | plus: 1
+                    -%}
+                    <li><span>{{ nm }}</span>{% if wt != blank %}<i>{{ wt }}</i>{% endif %}</li>
+                  {%- endfor -%}
+                  {%- if shown == 0 -%}<li><span>Xem chi tiết các món trong trang set quà</span></li>{%- endif -%}
+                </ul>
+              </div>
+            </details>
+
+            <div class="pftet-sc__actions">
+              <form method="post" action="{{ routes.cart_add_url }}" accept-charset="UTF-8">
+                <input type="hidden" name="id" value="{{ v.id }}">
+                <input type="hidden" name="quantity" value="1">
+                <button type="submit" class="pftet-sc__btn pftet-sc__btn--buy"{% unless v.available %} disabled{% endunless %}>{% if v.available %}Thêm vào giỏ{% else %}Tạm hết hàng{% endif %}</button>
+              </form>
+              <a class="pftet-sc__btn pftet-sc__btn--view" href="{{ p.url }}">Xem set quà</a>
+            </div>
+          </div>
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Nhà Có Tết — Trưng bày",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    { "type": "collection", "id": "collection", "label": "Bộ sưu tập", "info": "Để trống = bộ sưu tập của trang hiện tại" },
+    { "type": "text", "id": "eyebrow", "label": "Nhãn nhỏ", "default": "Bộ sưu tập Tết 2027" },
+    { "type": "text", "id": "heading", "label": "Tiêu đề", "default": "Các set quà Tết tại Phomifood" },
+    { "type": "text", "id": "subheading", "label": "Mô tả ngắn" },
+    { "type": "range", "id": "limit", "min": 1, "max": 20, "step": 1, "label": "Số set hiển thị", "default": 12 },
+    { "type": "checkbox", "id": "alternate", "label": "Đổi bên ảnh xen kẽ (máy tính)", "default": false },
+    { "type": "checkbox", "id": "open_all", "label": "Mở sẵn khung 'Trong hộp có gì' cho tất cả", "default": false },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 120, "step": 4, "unit": "px", "label": "Khoảng cách trên", "default": 56 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 120, "step": 4, "unit": "px", "label": "Khoảng cách dưới", "default": 64 }
+  ],
+  "presets": [ { "name": "Nhà Có Tết — Trưng bày" } ]
+}
+{% endschema %}

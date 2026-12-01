@@ -1,0 +1,22 @@
+{%- comment -%}
+  01/12: Trả về tên thương hiệu của sản phẩm (dùng: {% capture b %}{% render 'pf-brand-name', product: p %}{% endcapture %}).
+  Ưu tiên metafield custom.brand; nếu trống thì bảng tên cho các set quà Tết.
+{%- endcomment -%}
+{%- liquid
+  assign pf_brand = product.metafields.custom.brand.value | default: product.metafields.custom.brand
+  if pf_brand == blank
+    case product.handle
+      when 'set-lộc-xuan-phu-quy-hữu-nghị-store'
+        assign pf_brand = 'Hữu Nghị Food'
+      when 'set-o-mai-mứt-tết-thảo-dược-hạnh-nguyen'
+        assign pf_brand = 'Thảo Dược Hạnh Nguyên'
+      when 'set-qua-tết-cọng-ca-phe'
+        assign pf_brand = 'Cộng Cà Phê'
+      when 'set-nam-quốc-hưng-khởi-dỏ-ii-thương-hiệu-tanu-nuts'
+        assign pf_brand = 'Tanu Nuts'
+      when 'set-tra-bat-vị-an-nhien-tiệm-tra-an-nhien'
+        assign pf_brand = 'Tiệm Trà An Nhiên'
+    endcase
+  endif
+  echo pf_brand
+-%}

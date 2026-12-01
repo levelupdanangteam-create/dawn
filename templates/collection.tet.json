@@ -37,7 +37,8 @@
         "empty_text": "Chưa có set quà nào trong bộ sưu tập này.",
         "padding_top": 24,
         "padding_bottom": 28
-      }
+      },
+      "disabled": true
     },
     "pftet-why": {
       "type": "pf-tet-why-us",
@@ -124,11 +125,25 @@
         "padding_top": 52,
         "padding_bottom": 48
       }
+    },
+    "pftet-showcase": {
+      "type": "pf-tet-showcase",
+      "settings": {
+        "eyebrow": "Bộ sưu tập Tết 2027",
+        "heading": "Set quà Tết đang có tại Phomifood",
+        "subheading": "Chọn theo ngân sách hoặc khẩu vị — mỗi set đều được đóng gói chỉn chu, sẵn sàng gửi tặng người thân khắp châu Âu.",
+        "limit": 12,
+        "alternate": false,
+        "open_all": false,
+        "padding_top": 56,
+        "padding_bottom": 64
+      }
     }
   },
   "order": [
     "pftet-intro",
     "pftet-carousel",
+    "pftet-showcase",
     "pftet-why",
     "pftet-wholesale"
   ]
