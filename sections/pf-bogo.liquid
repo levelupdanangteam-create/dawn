@@ -163,7 +163,7 @@
 #pf-bogo-{{ section.id }} .pf-simple__arrow svg { width: 16px; height: 16px; }
 #pf-bogo-{{ section.id }} .pf-simple__arrow--prev { left: .2rem; }
 #pf-bogo-{{ section.id }} .pf-simple__arrow--next { right: .2rem; }
-#pf-bogo-{{ section.id }} .pf-simple__arrow--next:not([disabled]) { background: #ffc61a; border-color: #ffc61a; color: #14672f; animation: pf-arrow-blink 1.3s ease-in-out infinite; will-change: transform; }
+#pf-bogo-{{ section.id }} .pf-simple__arrow--next:not([disabled]) { background: #ffc61a; border-color: #ffc61a; color: #14672f; animation: pf-arrow-blink 1.3s ease-in-out 3; /* 02/12: nhấp nháy 3 lần rồi dừng (chạy mãi làm trang nặng) */ }
 #pf-bogo-{{ section.id }} .pf-fs__card { padding: .7rem .7rem .8rem; }
 #pf-bogo-{{ section.id }} .pf-fs__badge { font-size: 1.05rem; padding: .35rem .45rem; }
 #pf-bogo-{{ section.id }} .pf-fs__name { font-size: 1.3rem; margin-top: .7rem; }
