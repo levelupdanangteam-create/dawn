@@ -87,6 +87,9 @@
     %}
 
     <link rel="preload" href="{{ 'montserrat-vietnamese.woff2' | asset_url }}" as="font" type="font/woff2" crossorigin>
+    {%- comment -%}02/12: tải trước 2 file font chính (thường + đậm) để không phải đợi CSS rồi mới tải font{%- endcomment -%}
+    <link rel="preload" href="{{ settings.type_body_font | font_url }}" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ settings.type_body_font | font_modify: 'weight', 'bold' | font_url }}" as="font" type="font/woff2" crossorigin>
     {% style %}
       {{ settings.type_body_font | font_face: font_display: 'swap' }}
       {{ body_font_bold | font_face: font_display: 'swap' }}
