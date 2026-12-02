@@ -348,6 +348,24 @@
       }
     </script>
 
+    {%- if template.name == 'index' -%}
+      {%- comment -%}02/12 tốc độ: các section phía dưới trang chủ chỉ được vẽ khi khách cuộn gần tới (content-visibility) → giảm mạnh thời gian tính style/bố cục lúc mở trang{%- endcomment -%}
+      <style>
+        #MainContent > [id$="__pf_exclusive"], #MainContent > [id$="__pf_combo"], #MainContent > [id$="__pf_promo_banner_deal"], #MainContent > [id$="__pf_cat_rows"],
+        #MainContent > [id$="__pf_ship_europe"], #MainContent > [id$="__pf_stats"], #MainContent > [id$="__pf_testimonials"], #MainContent > [id$="__pf_lead"] { content-visibility: auto; }
+        #MainContent > [id$="__pf_exclusive"], #MainContent > [id$="__pf_combo"] { contain-intrinsic-size: auto 380px; }
+        #MainContent > [id$="__pf_promo_banner_deal"] { contain-intrinsic-size: auto 170px; }
+        #MainContent > [id$="__pf_cat_rows"] { contain-intrinsic-size: auto 3600px; }
+        #MainContent > [id$="__pf_ship_europe"], #MainContent > [id$="__pf_testimonials"], #MainContent > [id$="__pf_lead"] { contain-intrinsic-size: auto 640px; }
+        #MainContent > [id$="__pf_stats"] { contain-intrinsic-size: auto 430px; }
+        @media screen and (min-width: 750px) {
+          #MainContent > [id$="__pf_exclusive"], #MainContent > [id$="__pf_combo"] { contain-intrinsic-size: auto 510px; }
+          #MainContent > [id$="__pf_promo_banner_deal"] { contain-intrinsic-size: auto 280px; }
+          #MainContent > [id$="__pf_cat_rows"] { contain-intrinsic-size: auto 4900px; }
+          #MainContent > [id$="__pf_stats"] { contain-intrinsic-size: auto 310px; }
+        }
+      </style>
+    {%- endif -%}
     {%- liquid
       assign pf_tet = false
       if template.name == 'collection' and template.suffix == 'tet'
