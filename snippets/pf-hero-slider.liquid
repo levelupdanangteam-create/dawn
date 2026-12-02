@@ -130,7 +130,9 @@
                     {{ b.settings.image | image_url: width: 1100 | image_tag: class: 'pf-hs__img pf-hs__img--d', widths: '550, 750, 1100', sizes: '(max-width: 749px) 90vw, 100vw', alt: pf_alt, loading: pf_load, fetchpriority: pf_fp, style: pf_style }}
                   </picture>
                 {%- else -%}
-                {{ b.settings.image | image_url: width: 2880 | image_tag: class: 'pf-hs__img pf-hs__img--d', widths: '550, 750, 1100, 1500, 2048, 2880', sizes: '(max-width: 749px) 90vw, 100vw', alt: pf_alt, loading: pf_load, fetchpriority: pf_fp, preload: pf_pre, style: pf_style }}
+                {%- comment -%} 02/12: tự tải trước ảnh slide 1 kèm fetchpriority=high (thay cho preload của image_tag vốn không có fetchpriority) {%- endcomment -%}
+                {%- if pf_pre -%}<link rel="preload" as="image" fetchpriority="high" imagesizes="(max-width: 749px) 90vw, 100vw" imagesrcset="{%- for w in (1..6) -%}{%- case w -%}{%- when 1 -%}{%- assign ww = 550 -%}{%- when 2 -%}{%- assign ww = 750 -%}{%- when 3 -%}{%- assign ww = 1100 -%}{%- when 4 -%}{%- assign ww = 1500 -%}{%- when 5 -%}{%- assign ww = 2048 -%}{%- else -%}{%- assign ww = 2880 -%}{%- endcase -%}{{ b.settings.image | image_url: width: ww }} {{ ww }}w{% unless forloop.last %}, {% endunless %}{%- endfor -%}">{%- endif -%}
+                {{ b.settings.image | image_url: width: 2880 | image_tag: class: 'pf-hs__img pf-hs__img--d', widths: '550, 750, 1100, 1500, 2048, 2880', sizes: '(max-width: 749px) 90vw, 100vw', alt: pf_alt, loading: pf_load, fetchpriority: pf_fp, style: pf_style }}
                 {%- endif -%}
               {%- endif -%}
               {%- endcapture -%}
@@ -147,7 +149,7 @@
             <div class="pf-hs__slide" role="group" aria-roledescription="slide" aria-label="{{ pf_i }} / {{ pf_count }}">
               {%- if link != blank -%}<a href="{{ link }}">{%- else -%}<span>{%- endif -%}
               {%- if pf_i == 1 -%}
-                {{ images[fn] | image_url: width: 2880 | image_tag: class: 'pf-hs__img pf-hs__img--d', widths: '550, 750, 1100, 1500, 2048, 2880', sizes: '100vw', alt: 'Phomifood', loading: 'eager', fetchpriority: 'high', preload: true, style: '--pf-ar: auto' }}
+                {{ images[fn] | image_url: width: 2880 | image_tag: class: 'pf-hs__img pf-hs__img--d', widths: '550, 750, 1100, 1500, 2048, 2880', sizes: '100vw', alt: 'Phomifood', loading: 'eager', fetchpriority: 'high', style: '--pf-ar: auto' }}
               {%- else -%}
                 {%- capture pf_img -%}{{ images[fn] | image_url: width: 2880 | image_tag: class: 'pf-hs__img pf-hs__img--d', widths: '550, 750, 1100, 1500, 2048, 2880', sizes: '(max-width: 749px) 90vw, 100vw', alt: 'Phomifood', loading: 'lazy', style: '--pf-ar: auto' }}{%- endcapture -%}
                 {{ pf_img | replace: ' srcset="', ' data-pf-srcset="' | replace: ' src="', ' data-pf-src="' }}
