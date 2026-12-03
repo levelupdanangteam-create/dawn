@@ -142,6 +142,11 @@
   })();
 </script>
 
+{%- comment -%} Có {% raw %}{% stylesheet %}{% endraw %} để Shopify tải compiled_assets/styles.css (chứa CSS thẻ .pf-fs__card / .pf-simple của snippet pf-flash-card) trên trang này. {%- endcomment -%}
+{% stylesheet %}
+  .pf-wl__item .pf-fs__card { min-width: 0; }
+{% endstylesheet %}
+
 {% schema %}
 {
   "name": "Danh sách yêu thích",
