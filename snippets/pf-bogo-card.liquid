@@ -1,7 +1,7 @@
 {%- comment -%}
   Thẻ sản phẩm "Mua 1 tặng 1" (section pf-bogo, 13/11).
   Params: p (product), want (tên variant, để trống = variant có metafield custom.mua_1_tang_1), section_id, vi, block_attrs.
-  Nút "Thêm vào giỏ hàng" thêm 2 sản phẩm của variant 1+1 (AJAX .pf-card-actions__form) → discount tự động trừ sản phẩm thứ 2.
+  Nút "Thêm vào giỏ" thêm 2 sản phẩm của variant 1+1 (AJAX .pf-card-actions__form) → discount tự động trừ sản phẩm thứ 2.
 {%- endcomment -%}
 {%- if p != blank and p.id -%}
   {%- liquid
@@ -51,7 +51,7 @@
       {%- form 'product', p, id: pf_add_id, class: 'pf-card-actions__form pf-fs__addform' -%}
         <input type="hidden" name="id" value="{{ v.id }}">
         <input type="hidden" name="quantity" value="2">
-        <button type="submit" class="pf-fs__add pf-fs__add--text">{% if vi %}Thêm vào giỏ hàng{% else %}Add to cart{% endif %}</button>
+        <button type="submit" class="pf-fs__add pf-fs__add--text">{% if vi %}Thêm vào giỏ{% else %}Add to cart{% endif %}</button>
       {%- endform -%}
     {%- else -%}
       <button type="button" class="pf-fs__add pf-fs__add--text" disabled>{% if vi %}Hết hàng{% else %}Sold out{% endif %}</button>

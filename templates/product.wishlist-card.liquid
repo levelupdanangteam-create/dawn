@@ -1,0 +1,7 @@
+{%- comment -%}
+  Dùng nội bộ cho trang Danh sách yêu thích (section pf-wishlist): trả về HTML 1 thẻ sản phẩm
+  kiểu pf-flash-card (thanh "Đã bán" + nút "Thêm vào giỏ") qua /products/<handle>?view=wishlist-card.
+  Không gán template này cho sản phẩm nào.
+{%- endcomment -%}
+{%- layout none -%}
+{%- render 'pf-flash-card', p: product, section_id: 'wl', extra_class: 'pf-wl__fs' -%}
