@@ -1,0 +1,20 @@
+{
+  "sections": {
+    "main": {
+      "type": "pf-wishlist",
+      "settings": {
+        "title": "Danh sách yêu thích",
+        "kicker": "Đã lưu trên thiết bị của bạn",
+        "subheading": "Những món bạn đã thả tim — thêm vào giỏ bất cứ lúc nào.",
+        "clear_label": "Xóa tất cả",
+        "columns_desktop": 5,
+        "empty_heading": "Chưa có sản phẩm yêu thích",
+        "empty_text": "Bấm vào trái tim ở trang sản phẩm để lưu món bạn thích, xem lại bất cứ lúc nào.",
+        "shop_label": "Tiếp tục mua sắm",
+        "shop_link": "",
+        "padding_bottom": 60
+      }
+    }
+  },
+  "order": ["main"]
+}

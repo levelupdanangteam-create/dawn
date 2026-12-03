@@ -1,0 +1,230 @@
+{%- comment -%}
+  Trang Danh sách yêu thích (wishlist).
+  Đọc danh sách sản phẩm khách đã thả tim (localStorage "pf_wishlist", do đoạn
+  Custom Liquid wishlist ở footer ghi vào) rồi hiển thị theo kiểu thẻ sản phẩm
+  của Phomifood. Nút "Thêm vào giỏ" dùng .pf-card-actions__form nên đi qua
+  pf-cart-ajax.js như các thẻ sản phẩm khác.
+{%- endcomment -%}
+<style>
+  #pf-wl-{{ section.id }} { padding: 28px 0 {{ section.settings.padding_bottom }}px; }
+  #pf-wl-{{ section.id }} .pf-wl__in { max-width: var(--page-width, 120rem); margin-inline: auto; padding-inline: clamp(1.6rem, 3vw, 3rem); }
+  #pf-wl-{{ section.id }} .pf-wl__crumb { display: flex; gap: .6rem; font-size: 1.3rem; color: #8a8173; margin-bottom: 1.4rem; }
+  #pf-wl-{{ section.id }} .pf-wl__crumb a { color: #14672f; font-weight: 700; text-decoration: none; }
+  #pf-wl-{{ section.id }} .pf-wl__kicker { margin: 0 0 .6rem; font-size: 1.2rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #c0261f; }
+  #pf-wl-{{ section.id }} .pf-wl__title { margin: 0; font-family: var(--font-heading-family, sans-serif); font-weight: 900; font-size: clamp(2.6rem, 3.4vw, 3.8rem); line-height: 1.15; color: #1e8541; }
+  #pf-wl-{{ section.id }} .pf-wl__sub { margin: .8rem 0 0; font-size: 1.5rem; color: #6b6357; }
+
+  #pf-wl-{{ section.id }} .pf-wl__bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 2.4rem 0 1.6rem; padding-bottom: 1.2rem; border-bottom: 1px solid #ece4d8; }
+  #pf-wl-{{ section.id }} [hidden] { display: none !important; }
+  #pf-wl-{{ section.id }} .pf-wl__count { font-size: 1.45rem; font-weight: 700; color: #2a2622; }
+  #pf-wl-{{ section.id }} .pf-wl__count b { color: #1e8541; }
+  #pf-wl-{{ section.id }} .pf-wl__clear { border: 0; background: none; padding: .4rem 0; font: inherit; font-size: 1.35rem; font-weight: 700; color: #8a8173; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  #pf-wl-{{ section.id }} .pf-wl__clear:hover { color: #c0261f; }
+
+  #pf-wl-{{ section.id }} .pf-wl__grid { display: grid; grid-template-columns: repeat({{ section.settings.columns_desktop }}, minmax(0, 1fr)); gap: 1.8rem; list-style: none; margin: 0; padding: 0; }
+  #pf-wl-{{ section.id }} .pf-wl__card { position: relative; background: #fff; border: 1px solid #ece4d8; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+  #pf-wl-{{ section.id }} .pf-wl__card:hover { transform: translateY(-5px); box-shadow: 0 16px 36px rgba(20, 103, 47, .12); border-color: #cfe5d6; }
+  #pf-wl-{{ section.id }} .pf-wl__media { position: relative; display: grid; place-items: center; aspect-ratio: 1; background: #f7f1e9; overflow: hidden; }
+  #pf-wl-{{ section.id }} .pf-wl__media img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s ease; }
+  #pf-wl-{{ section.id }} .pf-wl__card:hover .pf-wl__media img { transform: scale(1.06); }
+  #pf-wl-{{ section.id }} .pf-wl__sale { position: absolute; top: 1rem; left: 1rem; z-index: 2; background: #d62828; color: #fff; font-size: 1.1rem; font-weight: 800; padding: .35rem .8rem; border-radius: 7px; }
+  #pf-wl-{{ section.id }} .pf-wl__out { position: absolute; inset: auto 0 0; z-index: 2; background: rgba(42, 38, 34, .72); color: #fff; text-align: center; font-size: 1.2rem; font-weight: 800; padding: .6rem; }
+  #pf-wl-{{ section.id }} .pf-wl__rm { position: absolute; top: .9rem; right: .9rem; z-index: 3; width: 3.6rem; height: 3.6rem; border-radius: 50%; border: 0; background: #fff; box-shadow: 0 3px 10px rgba(0, 0, 0, .14); display: grid; place-items: center; cursor: pointer; transition: transform .15s ease; }
+  #pf-wl-{{ section.id }} .pf-wl__rm:hover { transform: scale(1.1); }
+  #pf-wl-{{ section.id }} .pf-wl__rm svg { width: 1.9rem; height: 1.9rem; }
+  #pf-wl-{{ section.id }} .pf-wl__info { padding: 1.3rem 1.4rem 1.6rem; display: flex; flex-direction: column; gap: .6rem; flex: 1; }
+  #pf-wl-{{ section.id }} .pf-wl__nm { margin: 0; font-size: 1.4rem; font-weight: 600; line-height: 1.35; color: #2a2622; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  #pf-wl-{{ section.id }} .pf-wl__nm a { color: inherit; text-decoration: none; }
+  #pf-wl-{{ section.id }} .pf-wl__nm a:hover { color: #1e8541; }
+  #pf-wl-{{ section.id }} .pf-wl__price { display: flex; align-items: baseline; flex-wrap: wrap; gap: .4rem .8rem; font-variant-numeric: tabular-nums; min-height: 2.2rem; }
+  #pf-wl-{{ section.id }} .pf-wl__price .now { font-size: 1.65rem; font-weight: 800; color: #1e8541; }
+  #pf-wl-{{ section.id }} .pf-wl__price .now.is-sale { color: #d62828; }
+  #pf-wl-{{ section.id }} .pf-wl__price .was { font-size: 1.2rem; color: #a79c8e; text-decoration: line-through; }
+  #pf-wl-{{ section.id }} .pf-wl__info .pf-card-actions { margin-top: auto; }
+  #pf-wl-{{ section.id }} .pf-wl__card.is-loading .pf-wl__price { opacity: .5; }
+
+  #pf-wl-{{ section.id }} .pf-wl__empty { margin: 2.4rem auto 0; max-width: 52rem; text-align: center; padding: 5rem 2rem; background: #fbf8f3; border: 1px dashed #e2d6c3; border-radius: 16px; }
+  #pf-wl-{{ section.id }} .pf-wl__empty-ic { width: 7.2rem; height: 7.2rem; margin: 0 auto 1.8rem; border-radius: 50%; background: #eef6f0; display: grid; place-items: center; color: #1e8541; }
+  #pf-wl-{{ section.id }} .pf-wl__empty-ic svg { width: 3.4rem; height: 3.4rem; }
+  #pf-wl-{{ section.id }} .pf-wl__empty h2 { margin: 0 0 .8rem; font-family: var(--font-heading-family, sans-serif); font-size: 2rem; font-weight: 800; color: #2a2622; }
+  #pf-wl-{{ section.id }} .pf-wl__empty p { margin: 0 auto 2.2rem; max-width: 40ch; font-size: 1.45rem; color: #6b6357; }
+  #pf-wl-{{ section.id }} .pf-wl__shop { display: inline-flex; align-items: center; gap: .8rem; padding: 1.2rem 2.8rem; border-radius: 999px; background: #1e8541; color: #fff; font-size: 1.45rem; font-weight: 800; text-decoration: none; transition: background .15s ease; }
+  #pf-wl-{{ section.id }} .pf-wl__shop:hover { background: #14672f; }
+
+  @media (max-width: 989px) { #pf-wl-{{ section.id }} .pf-wl__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 749px) {
+    #pf-wl-{{ section.id }} { padding-top: 18px; }
+    #pf-wl-{{ section.id }} .pf-wl__sub { font-size: 1.35rem; }
+    #pf-wl-{{ section.id }} .pf-wl__bar { margin-top: 1.8rem; }
+  }
+  @media (max-width: 599px) {
+    #pf-wl-{{ section.id }} .pf-wl__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; }
+    #pf-wl-{{ section.id }} .pf-wl__info { padding: 1rem 1rem 1.2rem; }
+    #pf-wl-{{ section.id }} .pf-wl__nm { font-size: 1.3rem; }
+    #pf-wl-{{ section.id }} .pf-wl__price .now { font-size: 1.5rem; }
+    #pf-wl-{{ section.id }} .pf-wl__rm { width: 3.2rem; height: 3.2rem; }
+    #pf-wl-{{ section.id }} .pf-wl__empty { padding: 4rem 1.6rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #pf-wl-{{ section.id }} .pf-wl__card, #pf-wl-{{ section.id }} .pf-wl__media img { transition: none; }
+  }
+</style>
+
+<div id="pf-wl-{{ section.id }}" class="pf-wl" data-pf-wl-section>
+  <div class="pf-wl__in">
+    <nav class="pf-wl__crumb" aria-label="Breadcrumb"><a href="{{ routes.root_url }}">Trang chủ</a><span aria-hidden="true">/</span><span>{{ page.title | default: section.settings.title }}</span></nav>
+    {%- if section.settings.kicker != blank -%}<p class="pf-wl__kicker">{{ section.settings.kicker }}</p>{%- endif -%}
+    <h1 class="pf-wl__title">{{ page.title | default: section.settings.title }}</h1>
+    {%- if section.settings.subheading != blank -%}<p class="pf-wl__sub">{{ section.settings.subheading }}</p>{%- endif -%}
+
+    <div class="pf-wl__bar" hidden>
+      <p class="pf-wl__count" aria-live="polite"></p>
+      <button type="button" class="pf-wl__clear">{{ section.settings.clear_label }}</button>
+    </div>
+    <ul class="pf-wl__grid" role="list"></ul>
+
+    <div class="pf-wl__empty" hidden>
+      <div class="pf-wl__empty-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.8 1-1.1a5.5 5.5 0 0 0 0-7.7z"/></svg></div>
+      <h2>{{ section.settings.empty_heading }}</h2>
+      <p>{{ section.settings.empty_text }}</p>
+      <a class="pf-wl__shop" href="{{ section.settings.shop_link | default: routes.all_products_collection_url }}">{{ section.settings.shop_label }}</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var root = document.getElementById('pf-wl-{{ section.id }}');
+    if (!root || root.dataset.ready) return;
+    root.dataset.ready = '1';
+
+    var KEY = 'pf_wishlist';
+    var MONEY_FORMAT = {{ shop.money_format | json }};
+    var ADD_URL = {{ routes.cart_add_url | json }};
+    var grid = root.querySelector('.pf-wl__grid');
+    var bar = root.querySelector('.pf-wl__bar');
+    var countEl = root.querySelector('.pf-wl__count');
+    var empty = root.querySelector('.pf-wl__empty');
+    var HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#e53935" d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.8 1-1.1a5.5 5.5 0 0 0 0-7.7z"/></svg>';
+
+    function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+    function get() { try { var a = JSON.parse(localStorage.getItem(KEY)); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+    function save(a) {
+      try { localStorage.setItem(KEY, JSON.stringify(a)); } catch (e) {}
+      document.querySelectorAll('.pf-wl-count').forEach(function (el) { el.textContent = a.length; el.setAttribute('data-n', a.length); });
+    }
+    function money(cents) {
+      var n = (cents || 0) / 100;
+      function fmt(dec, ts, ds) {
+        var p = n.toFixed(dec).split('.');
+        p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ts);
+        return p.join(ds);
+      }
+      return MONEY_FORMAT.replace(/\{\{\s*(\w+)\s*\}\}/, function (_, k) {
+        if (k === 'amount_with_comma_separator') return fmt(2, '.', ',');
+        if (k === 'amount_no_decimals_with_comma_separator') return fmt(0, '.', ',');
+        if (k === 'amount_no_decimals') return fmt(0, ',', '.');
+        if (k === 'amount_with_apostrophe_separator') return fmt(2, "'", '.');
+        return fmt(2, ',', '.');
+      });
+    }
+
+    function setCount(n) {
+      countEl.innerHTML = '<b>' + n + '</b> sản phẩm yêu thích';
+      bar.hidden = n === 0;
+      empty.hidden = n !== 0;
+    }
+
+    function cardHtml(x) {
+      return '<li class="pf-wl__card is-loading" data-h="' + esc(x.h) + '">' +
+        '<button type="button" class="pf-wl__rm" aria-label="Bỏ ' + esc(x.t) + ' khỏi yêu thích">' + HEART + '</button>' +
+        '<a class="pf-wl__media" href="' + esc(x.u) + '" tabindex="-1">' + (x.i ? '<img src="' + esc(x.i) + '" alt="' + esc(x.t) + '" loading="lazy" width="400" height="400">' : '') + '</a>' +
+        '<div class="pf-wl__info">' +
+          '<h3 class="pf-wl__nm"><a href="' + esc(x.u) + '">' + esc(x.t) + '</a></h3>' +
+          '<div class="pf-wl__price">' + (x.p ? '<span class="now">' + esc(x.p) + '</span>' : '') + '</div>' +
+          '<div class="pf-card-actions"><a href="' + esc(x.u) + '" class="pf-btn-view">Xem sản phẩm</a>' +
+          '<button type="button" class="pf-btn-cart" disabled>Thêm vào giỏ</button></div>' +
+        '</div></li>';
+    }
+
+    function hydrate(card, x) {
+      fetch('/products/' + encodeURIComponent(x.h) + '.js')
+        .then(function (r) { if (r.status === 404) throw 404; return r.json(); })
+        .then(function (p) {
+          card.classList.remove('is-loading');
+          var v = (p.variants || []).filter(function (v) { return v.available; })[0];
+          var price = v ? v.price : p.price;
+          var cmp = v ? v.compare_at_price : p.compare_at_price;
+          var onSale = cmp && cmp > price;
+          var priceEl = card.querySelector('.pf-wl__price');
+          priceEl.innerHTML = '<span class="now' + (onSale ? ' is-sale' : '') + '">' + esc(money(price)) + '</span>' + (onSale ? '<span class="was">' + esc(money(cmp)) + '</span>' : '');
+          var media = card.querySelector('.pf-wl__media');
+          if (p.featured_image && !media.querySelector('img')) {
+            media.innerHTML = '<img src="' + esc(p.featured_image) + '&width=400" alt="' + esc(p.title) + '" loading="lazy" width="400" height="400">';
+          }
+          if (onSale) media.insertAdjacentHTML('beforeend', '<span class="pf-wl__sale">-' + Math.round((cmp - price) * 100 / cmp) + '%</span>');
+          var actions = card.querySelector('.pf-card-actions');
+          var oldBtn = actions.querySelector('.pf-btn-cart');
+          if (v) {
+            var form = document.createElement('form');
+            form.method = 'post'; form.action = ADD_URL; form.className = 'pf-card-actions__form';
+            form.innerHTML = '<input type="hidden" name="id" value="' + v.id + '"><input type="hidden" name="quantity" value="1"><button type="submit" class="pf-btn-cart">Thêm vào giỏ</button>';
+            actions.replaceChild(form, oldBtn);
+          } else {
+            oldBtn.textContent = 'Hết hàng';
+            media.insertAdjacentHTML('beforeend', '<span class="pf-wl__out">Tạm hết hàng</span>');
+          }
+        })
+        .catch(function (err) {
+          card.classList.remove('is-loading');
+          if (err === 404) { save(get().filter(function (i) { return i.h !== x.h; })); card.remove(); setCount(get().length); }
+        });
+    }
+
+    function render() {
+      var list = get();
+      setCount(list.length);
+      grid.innerHTML = list.map(cardHtml).join('');
+      list.forEach(function (x) { hydrate(grid.querySelector('.pf-wl__card[data-h="' + CSS.escape(x.h) + '"]'), x); });
+    }
+
+    root.addEventListener('click', function (e) {
+      var rm = e.target.closest('.pf-wl__rm');
+      if (rm) {
+        var card = rm.closest('.pf-wl__card');
+        var h = card.getAttribute('data-h');
+        var list = get().filter(function (i) { return i.h !== h; });
+        save(list); card.remove(); setCount(list.length);
+        return;
+      }
+      if (e.target.closest('.pf-wl__clear')) {
+        if (!window.confirm('Xóa tất cả sản phẩm khỏi danh sách yêu thích?')) return;
+        save([]); grid.innerHTML = ''; setCount(0);
+      }
+    });
+    window.addEventListener('storage', function (e) { if (e.key === KEY) render(); });
+    render();
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Danh sách yêu thích",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Tiêu đề (khi trang không có tên)", "default": "Danh sách yêu thích" },
+    { "type": "text", "id": "kicker", "label": "Dòng chữ nhỏ trên tiêu đề", "default": "Đã lưu trên thiết bị của bạn" },
+    { "type": "text", "id": "subheading", "label": "Phụ đề", "default": "Những món bạn đã thả tim — thêm vào giỏ bất cứ lúc nào." },
+    { "type": "text", "id": "clear_label", "label": "Nhãn nút xóa tất cả", "default": "Xóa tất cả" },
+    { "type": "range", "id": "columns_desktop", "min": 3, "max": 6, "step": 1, "label": "Số cột (máy tính)", "default": 5 },
+    { "type": "header", "content": "Khi chưa có sản phẩm" },
+    { "type": "text", "id": "empty_heading", "label": "Tiêu đề", "default": "Chưa có sản phẩm yêu thích" },
+    { "type": "text", "id": "empty_text", "label": "Nội dung", "default": "Bấm vào trái tim ở trang sản phẩm để lưu món bạn thích, xem lại bất cứ lúc nào." },
+    { "type": "text", "id": "shop_label", "label": "Nhãn nút", "default": "Tiếp tục mua sắm" },
+    { "type": "url", "id": "shop_link", "label": "Liên kết nút" },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Khoảng cách dưới", "default": 60 }
+  ],
+  "presets": [{ "name": "Danh sách yêu thích" }]
+}
+{% endschema %}
