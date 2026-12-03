@@ -1,0 +1,130 @@
+{%- comment -%}
+  Khung gợi ý khi khách nhấn vào ô tìm kiếm (ô còn trống):
+  - "Từ khóa nổi bật": tên các danh mục trong menu chính > "Sản phẩm" (bấm → trang danh mục)
+  - "Sản phẩm bán chạy": vài sản phẩm của collection "ban-chay-nhat"
+  Dùng cho: ô tìm kiếm header trên máy tính (#Search-In-Modal) và ô tìm kiếm trang chủ trên điện thoại
+  (#PfMobileSearch — đoạn code đó gọi window.pfSearchSuggest.html()).
+{%- endcomment -%}
+{%- liquid
+  assign ss_menu = linklists['main-menu'].links
+  assign ss_parent = nil
+  for l in ss_menu
+    if l.links.size > 0
+      assign ss_t = l.title | downcase
+      if ss_t contains 'sản phẩm' or ss_t contains 'products'
+        assign ss_parent = l
+        break
+      endif
+    endif
+  endfor
+  if ss_parent == nil
+    for l in ss_menu
+      if l.links.size > 0
+        assign ss_parent = l
+        break
+      endif
+    endfor
+  endif
+  assign ss_col = collections['ban-chay-nhat']
+-%}
+<script type="application/json" id="pf-ss-data">
+  {
+    "k": [
+      {%- if ss_parent -%}
+        {%- for c in ss_parent.links -%}
+          {"t": {{ c.title | json }}, "u": {{ c.url | json }}}{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      {%- endif -%}
+    ],
+    "all": {% if ss_col.url %}{{ ss_col.url | json }}{% else %}"/collections/all"{% endif %},
+    "p": [
+      {%- assign ss_n = 0 -%}
+      {%- for p in ss_col.products -%}
+        {%- unless p.available -%}{%- continue -%}{%- endunless -%}
+        {%- if ss_n >= 6 -%}{%- break -%}{%- endif -%}
+        {%- if ss_n > 0 -%},{%- endif -%}
+        {"t": {{ p.title | json }}, "u": {{ p.url | json }}, "i": {% if p.featured_image %}{{ p.featured_image | image_url: width: 240 | json }}{% else %}""{% endif %}, "p": {{ p.price | money | strip_html | json }}{% if p.compare_at_price > p.price %}, "c": {{ p.compare_at_price | money | strip_html | json }}{% endif %}}
+        {%- assign ss_n = ss_n | plus: 1 -%}
+      {%- endfor -%}
+    ]
+  }
+</script>
+<style>
+  .pf-ss{--g:#1e8541;--g-d:#14672f;--g-soft:#eef6f0;color:#2a2622;font-family:inherit;text-align:left}
+  .pf-ss__h{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:0 0 1rem;font-size:1.2rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8a8173}
+  .pf-ss__h a{font-size:1.25rem;font-weight:700;letter-spacing:0;text-transform:none;color:var(--g);text-decoration:none;white-space:nowrap}
+  .pf-ss__h a:hover{text-decoration:underline}
+  .pf-ss__chips{display:flex;flex-wrap:wrap;gap:.8rem;margin:0 0 2rem;padding:0;list-style:none}
+  .pf-ss__chip{display:inline-flex;align-items:center;gap:.6rem;padding:.75rem 1.4rem;border-radius:999px;background:#f3f2ef;color:#2a2622;font-size:1.35rem;line-height:1.2;text-decoration:none;transition:background .15s,color .15s}
+  .pf-ss__chip svg{flex:none;width:1.3rem;height:1.3rem;color:#8a8173}
+  .pf-ss__chip:hover{background:var(--g-soft);color:var(--g-d)}
+  .pf-ss__chip:hover svg{color:var(--g)}
+  .pf-ss__prods{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1.4rem;margin:0;padding:0;list-style:none}
+  .pf-ss__p{display:flex;flex-direction:column;gap:.5rem;color:#2a2622;text-decoration:none}
+  .pf-ss__p img{display:block;width:100%;aspect-ratio:1/1;object-fit:contain;border:1px solid #ececec;border-radius:10px;background:#fff;transition:border-color .15s}
+  .pf-ss__p:hover img{border-color:var(--g)}
+  .pf-ss__t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:1.3rem;line-height:1.35;min-height:3.5rem}
+  .pf-ss__p:hover .pf-ss__t{color:var(--g)}
+  .pf-ss__pr{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .5rem}
+  .pf-ss__pr b{font-size:1.45rem;font-weight:800;color:var(--g)}
+  .pf-ss__pr s{font-size:1.15rem;color:#8a8173}
+  /* Máy tính: thả xuống ngay dưới ô tìm kiếm header */
+  .pf-ss-desk{position:absolute;top:100%;left:0;right:0;z-index:4;background:#fff;border:1px solid rgba(var(--color-foreground,18,18,18),.15);border-top:0;box-shadow:0 14px 30px rgba(0,0,0,.12);padding:2rem 2rem 2.2rem;max-height:calc(100vh - 14rem);overflow-y:auto}
+  .pf-ss-desk[hidden]{display:none!important}
+  /* Điện thoại: nằm trong khung gợi ý của ô tìm kiếm trang chủ */
+  .pf-ms-drop .pf-ss{padding:.8rem 1.4rem 1.2rem}
+  .pf-ms-drop .pf-ss__h{font-size:1.1rem;font-weight:400;letter-spacing:.06em;color:#777;margin-bottom:.8rem}
+  .pf-ms-drop .pf-ss__h a{font-size:1.2rem;font-weight:600}
+  .pf-ms-drop .pf-ss__chips{gap:.6rem;margin-bottom:1.4rem}
+  .pf-ms-drop .pf-ss__chip{padding:.6rem 1.1rem;font-size:1.25rem}
+  .pf-ms-drop .pf-ss__chip svg{width:1.15rem;height:1.15rem}
+  .pf-ms-drop .pf-ss__prods{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;margin:0 -1.4rem;padding:0 1.4rem .4rem;scrollbar-width:none}
+  .pf-ms-drop .pf-ss__prods::-webkit-scrollbar{display:none}
+  .pf-ms-drop .pf-ss__prods li{flex:0 0 10.4rem;scroll-snap-align:start}
+  .pf-ms-drop .pf-ss__t{font-size:1.2rem;min-height:3.2rem}
+  .pf-ms-drop .pf-ss__pr b{font-size:1.3rem}
+  .pf-ms-drop .pf-ss__pr s{font-size:1.05rem}
+</style>
+<script>
+(function(){
+  if(window.pfSearchSuggest) return;
+  var data={k:[],p:[],all:'/collections/all'};
+  try{data=JSON.parse(document.getElementById('pf-ss-data').textContent);}catch(e){}
+  var ICO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function html(){
+    var h='';
+    if(data.k&&data.k.length){
+      h+='<div class="pf-ss__h"><span>Từ khóa nổi bật</span></div><ul class="pf-ss__chips">'+data.k.map(function(k){
+        return '<li><a class="pf-ss__chip" href="'+esc(k.u)+'">'+ICO+'<span>'+esc(k.t)+'</span></a></li>';
+      }).join('')+'</ul>';
+    }
+    if(data.p&&data.p.length){
+      h+='<div class="pf-ss__h"><span>Sản phẩm bán chạy</span><a href="'+esc(data.all)+'">Xem tất cả →</a></div><ul class="pf-ss__prods">'+data.p.map(function(p){
+        return '<li><a class="pf-ss__p" href="'+esc(p.u)+'">'+(p.i?'<img src="'+esc(p.i)+'" alt="" loading="lazy" width="240" height="240">':'')+
+          '<span class="pf-ss__t">'+esc(p.t)+'</span><span class="pf-ss__pr"><b>'+esc(p.p)+'</b>'+(p.c?'<s>'+esc(p.c)+'</s>':'')+'</span></a></li>';
+      }).join('')+'</ul>';
+    }
+    return h?'<div class="pf-ss">'+h+'</div>':'';
+  }
+  window.pfSearchSuggest={html:html};
+
+  /* Máy tính: ô tìm kiếm header (Dawn predictive-search trong search modal) */
+  function setup(input){
+    if(!input||input.dataset.pfSs) return; input.dataset.pfSs='1';
+    var host=input.closest('predictive-search')||input.closest('.search-modal__form'); if(!host) return;
+    var box=html(); if(!box) return;
+    if(getComputedStyle(host).position==='static') host.style.position='relative';
+    var panel=document.createElement('div'); panel.className='pf-ss-desk'; panel.hidden=true; panel.innerHTML=box;
+    host.appendChild(panel);
+    /* Modal đóng thì khung cũng ẩn theo; mở ra mà ô trống → hiện gợi ý, gõ chữ → nhường chỗ cho gợi ý của Shopify */
+    function sync(){ panel.hidden=input.value.trim()!==''; }
+    input.addEventListener('input',sync);
+    input.addEventListener('focus',sync);
+    host.addEventListener('reset',function(){setTimeout(sync,0);},true);
+    sync();
+  }
+  function init(){ document.querySelectorAll('#Search-In-Modal, #Search-In-Modal-1').forEach(setup); }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
+})();
+</script>
