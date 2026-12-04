@@ -1,9 +1,8 @@
 {%- comment -%}
-  PHOMIFOOD promotional popups (one per pageview, each once per session):
-    Pageview 1 → Free-ship popup (10s after landing).
-    Pageview 2+ → New-customer voucher popup.
-  Both are dismissible (X, backdrop, Esc).
-  (The weekly-deals promo now lives as a homepage section, not a popup.)
+  PHOMIFOOD popup khuyến mãi (mỗi lúc chỉ 1 popup, mỗi popup 1 lần / phiên):
+    - Mọi trang trừ giỏ hàng → Popup Freeship, 20s sau khi vào trang.
+    - Trang giỏ hàng /cart   → CHỈ popup "Ưu đãi theo bậc" (con gấu, assets/pf-tier-offer.webp), sau 10s.
+  Đóng bằng nút X, bấm ra nền mờ, hoặc phím Esc.
 {%- endcomment -%}
 
 {%- assign pf_pop_link = routes.all_products_collection_url -%}
@@ -17,6 +16,17 @@
     </a>
   </div>
 </div>
+
+{%- comment -%} Popup "Ưu đãi theo bậc" (con gấu) — chỉ hiện ở trang giỏ hàng /cart {%- endcomment -%}
+{%- if request.page_type == 'cart' -%}
+<div class="pf-pop pf-pop--tier" id="pf-pop-tier" hidden aria-hidden="true">
+  <div class="pf-pop__backdrop" data-pf-pop-close></div>
+  <div class="pf-pop__box" role="dialog" aria-modal="true" aria-label="Ưu đãi theo bậc — càng mua càng hời">
+    <button type="button" class="pf-pop__x" data-pf-pop-close aria-label="Đóng">&times;</button>
+    <img class="pf-pop__img" src="{{ 'pf-tier-offer.webp' | asset_url }}" alt="Ưu đãi theo bậc: đơn từ 139€ freeship hoặc giảm 10%; đơn đạt 209€ giảm thêm 3%, đơn đạt 249€ giảm thêm 5%. Tự động áp dụng khi thanh toán." width="1254" height="1254" loading="lazy">
+  </div>
+</div>
+{%- endif -%}
 
 <style>
   .pf-pop {
@@ -56,6 +66,12 @@
     .pf-pop__box { width: min(80vw, 340px); }
     .pf-pop__x { top: -1rem; right: -1rem; width: 3.4rem; height: 3.4rem; font-size: 2.1rem; }
   }
+  /* Popup ưu đãi theo bậc: ảnh vuông có nền → bo góc + đổ bóng */
+  .pf-pop--tier .pf-pop__box { width: min(90vw, 520px, 82vh); }
+  .pf-pop--tier .pf-pop__img { border-radius: 18px; box-shadow: 0 18px 50px rgba(0, 0, 0, .35); }
+  @media (max-width: 599px) {
+    .pf-pop--tier .pf-pop__box { width: min(90vw, 420px, 78vh); }
+  }
 </style>
 
 <script>
@@ -64,7 +80,7 @@
     window.__pfPopups = true;
 
     var FREESHIP_DELAY = 20000; // 20s after landing
-    var VOUCHER_DELAY = 1500;   // shortly after opening a later page
+    var TIER_DELAY = 10000;     // trang giỏ hàng: popup ưu đãi theo bậc sau 10s
 
     function ss(key, val) {
       try {
@@ -155,7 +171,13 @@
       if (e.key === 'Escape') { close(document.querySelector('.pf-pop.is-open')); }
     });
 
-    // Single promo popup — 20s after landing; once per session on both desktop and mobile.
-    schedule('pf_fs_shown', 'pf-pop-freeship', FREESHIP_DELAY);
+    // Trang giỏ hàng (/cart): CHỈ hiện popup "Ưu đãi theo bậc" (con gấu) sau 10s, 1 lần mỗi phiên.
+    // Popup Freeship không hiện ở trang giỏ hàng (kể cả khi chưa tới lượt 20s ở trang trước) — tránh ngợp.
+    // Các trang khác: popup Freeship 20s sau khi vào web, 1 lần mỗi phiên (máy tính + điện thoại).
+    if ({{ request.page_type | json }} === 'cart') {
+      schedule('pf_tier_shown', 'pf-pop-tier', TIER_DELAY, true);
+    } else {
+      schedule('pf_fs_shown', 'pf-pop-freeship', FREESHIP_DELAY);
+    }
   })();
 </script>
