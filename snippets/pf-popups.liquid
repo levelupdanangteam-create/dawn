@@ -23,7 +23,7 @@
   <div class="pf-pop__backdrop" data-pf-pop-close></div>
   <div class="pf-pop__box" role="dialog" aria-modal="true" aria-label="Ưu đãi theo bậc — càng mua càng hời">
     <button type="button" class="pf-pop__x" data-pf-pop-close aria-label="Đóng">&times;</button>
-    <img class="pf-pop__img" src="{{ 'pf-tier-offer.webp' | asset_url }}" alt="Ưu đãi theo bậc: đơn từ 139€ freeship hoặc giảm 10%; đơn đạt 209€ giảm thêm 3%, đơn đạt 249€ giảm thêm 5%. Tự động áp dụng khi thanh toán." width="1254" height="1254" loading="lazy">
+    <img class="pf-pop__img" src="{{ 'pf-tier-offer.webp' | asset_url }}" alt="Ưu đãi theo bậc: đơn từ 139€ freeship hoặc giảm 10%; đơn đạt 209€ giảm thêm 3%, đơn đạt 249€ giảm thêm 5%. Tự động áp dụng khi thanh toán." width="1254" height="1254" loading="eager" fetchpriority="low" decoding="async">
   </div>
 </div>
 {%- endif -%}
