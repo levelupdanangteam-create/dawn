@@ -876,6 +876,7 @@
         "banner_uu_dai_bac": {
           "type": "banner",
           "settings": {
+            "image": "shopify://shop_images/337e78d4402e2b2bdd4158e61dc7a2c7.webp",
             "link": "/collections/all",
             "alt": "Ưu đãi theo bậc - càng mua càng giảm: đơn từ 139€ freeship/giảm 10%, đạt 209€ giảm thêm 3%, đạt 249€ giảm thêm 5%",
             "asset_file": "pf-banner-uu-dai-bac-wide.webp",
