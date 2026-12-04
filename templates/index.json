@@ -25,7 +25,8 @@
         "slide_2": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/58948d1d-b327-4885-96bb-9cc28679c09a.png",
+            "image": "shopify://shop_images/22af08e4-53b3-4b9c-955d-eaee30455d1f_1.webp",
+            "image_mobile": "shopify://shop_images/Phomifood_e-commerce_hero_banner__b5b9f69b_2K.webp",
             "mobile_focus": 35,
             "link": "/collections/all",
             "alt": "Phomifood",
