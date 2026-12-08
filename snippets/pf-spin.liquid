@@ -43,8 +43,12 @@ html.pf-spin-lock,html.pf-spin-lock body{overflow:hidden !important}
 .pf-spin__code{display:inline-flex;gap:6px;align-items:center;margin-top:8px;padding:6px 12px;border:1.5px solid #1e8541;border-radius:99px;background:#fff;font:inherit;font-size:13px;color:#2a2622;cursor:pointer}
 .pf-spin__code strong{letter-spacing:.06em;color:#1e8541}
 .pf-spin__code u{font-size:12px;color:#7a726a}
-.pf-spin__note{margin:8px 0 16px;font-size:12px;color:#7a726a}
+.pf-spin__bal{text-wrap:balance}
+.pf-spin__nw{white-space:nowrap}
+.pf-spin__priv{margin:2px 0 0;font-size:11px;line-height:1.4;color:#8a827a;text-align:center;text-wrap:balance}
+.pf-spin__note{text-wrap:balance;line-height:1.45;margin:8px 0 16px;font-size:12px;color:#7a726a}
 .pf-spin__fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1999990001}
+@media (max-width:749px){.pf-spin{-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);background:rgba(20,20,20,.5)}}
 @media (max-width:380px){.pf-spin__card{padding:18px 14px 12px}.pf-spin__t{font-size:17px}.pf-spin__prize b{font-size:15px}.pf-spin__cd{font-size:12px;padding:6px 6px 6px 10px}.pf-spin__cd span{min-width:58px;font-size:15px}}
 @media (prefers-reduced-motion:reduce){.pf-spin__wheel{transition-duration:1.2s}.pf-spin__go{animation:none}}
 </style>
@@ -65,7 +69,7 @@ html.pf-spin-lock,html.pf-spin-lock body{overflow:hidden !important}
   ];
   var PRIZES = [
     { t: 'Giảm 5€ cho đơn hàng từ 139€', s: '', tag: 'spin-welcome5', note: 'Ưu đãi sẽ được áp dụng tự động khi thanh toán.' },
-    { t: 'Giảm 3% lần mua thứ 2', s: 'Cho đơn hàng tiếp theo của bạn', tag: 'spin-lan2-3', note: 'Ở lần mua thứ 2, nhập mã này khi thanh toán (dùng được trên mọi thiết bị, chỉ 1 lần).' }
+    { t: 'Giảm 3% lần mua thứ 2', s: 'Cho đơn hàng tiếp theo của bạn', tag: 'spin-lan2-3', note: 'Nhập mã này khi thanh toán ở lần mua thứ 2 (dùng 1 lần, trên mọi thiết bị).' }
   ];
 
   try {
@@ -75,21 +79,33 @@ html.pf-spin-lock,html.pf-spin-lock body{overflow:hidden !important}
   } catch (e) {}
   function save(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
 
-  var shown = false, timer;
+  // Chỉ mở popup khi khách đã NGỪNG cuộn (không cắt ngang thao tác vuốt → không bị khựng trang).
+  var shown = false, timer, lastScroll = 0, ticking = false, docH = 0;
+  function measure() { docH = document.documentElement.scrollHeight - innerHeight; }
   function trigger() {
     if (shown) return;
-    if (window.PFPopups && window.PFPopups.anyOpen && window.PFPopups.anyOpen()) { timer = setTimeout(trigger, 5000); return; }
-    shown = true;
     clearTimeout(timer);
+    if (window.PFPopups && window.PFPopups.anyOpen && window.PFPopups.anyOpen()) { timer = setTimeout(trigger, 5000); return; }
+    var idle = Date.now() - lastScroll;
+    if (idle < 900) { timer = setTimeout(trigger, 900 - idle + 50); return; }
+    shown = true;
     window.removeEventListener('scroll', onScroll);
-    open();
+    (window.requestIdleCallback || function (f) { setTimeout(f, 1); })(function () { requestAnimationFrame(open); }, { timeout: 600 });
   }
+  var scrolledEnough = false;
   function onScroll() {
-    var h = document.documentElement.scrollHeight - innerHeight;
-    if (h > 0 && scrollY / h >= SCROLL) trigger();
+    lastScroll = Date.now();
+    if (ticking || scrolledEnough) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      ticking = false;
+      if (!docH) measure();
+      if (docH > 0 && scrollY / docH >= SCROLL) { scrolledEnough = true; trigger(); }
+    });
   }
   timer = setTimeout(trigger, DELAY);
   window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', function () { docH = 0; }, { passive: true });
 
   function wheelSVG() {
     var n = CELLS.length, seg = 360 / n, r = 100, s = '';
@@ -187,6 +203,7 @@ html.pf-spin-lock,html.pf-spin-lock body{overflow:hidden !important}
         '<input name="contact[email]" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="Email của bạn" required>' +
         '<p class="pf-spin__err" hidden></p>' +
         '<button class="pf-spin__btn" type="submit">Nhận ưu đãi ngay</button>' +
+        '<p class="pf-spin__priv">🔒 Phomifood cam kết bảo mật, không dùng thông tin cho mục đích khác.</p>' +
       '</form>';
     var left = COUNTDOWN, cd = card.querySelector('.pf-spin__cd span');
     var iv = setInterval(function () {
@@ -230,7 +247,7 @@ html.pf-spin-lock,html.pf-spin-lock body{overflow:hidden !important}
     var esc = name.replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; });
     card.innerHTML =
       '<div class="pf-spin__ok">🎁</div>' +
-      '<h2 class="pf-spin__t">Chúc mừng anh/chị ' + esc + ' đã lưu ưu đãi!</h2>' +
+      '<h2 class="pf-spin__t pf-spin__bal">Chúc mừng anh/chị ' + esc + ' <span class="pf-spin__nw">đã lưu ưu đãi!</span></h2>' +
       '<div class="pf-spin__prize"><b>' + PRIZES[win].t + '</b>' +
         '<button type="button" class="pf-spin__code" title="Sao chép mã">Mã: <strong>' + CODES[win] + '</strong> <u>Sao chép</u></button></div>' +
       '<p class="pf-spin__note">' + PRIZES[win].note + '</p>' +
