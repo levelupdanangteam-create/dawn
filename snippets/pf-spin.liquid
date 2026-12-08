@@ -7,18 +7,19 @@
   • Đổi mã giảm giá: sửa CODES bên dưới (mã phải được tạo trong Shopify → Giảm giá).
 {%- endcomment -%}
 <style>
-.pf-spin{position:fixed;inset:0;z-index:1999990000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(20,20,20,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .25s ease;font-family:inherit;color:#2a2622;letter-spacing:0;touch-action:none;overscroll-behavior:contain}
+.pf-spin{position:fixed;inset:0;z-index:1999990000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(20,20,20,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);font-family:inherit;color:#2a2622;letter-spacing:0;touch-action:none;overscroll-behavior:contain}
 .pf-spin *{letter-spacing:0 !important}
-html.pf-spin-lock,html.pf-spin-lock body{overflow:hidden !important}
-.pf-spin.is-in{opacity:1}
+.pf-spin__card{opacity:0}
+.pf-spin.is-in .pf-spin__card{opacity:1}
 .pf-spin *{box-sizing:border-box}
-.pf-spin__card{position:relative;width:100%;max-width:400px;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow-x:hidden;overflow-y:auto;background:#fff;border-radius:22px;padding:22px 18px 16px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.35);transform:translateY(14px) scale(.97);transition:transform .3s ease;touch-action:pan-y;overscroll-behavior:contain}
+.pf-spin__card{position:relative;width:100%;max-width:400px;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow-x:hidden;overflow-y:auto;background:#fff;border-radius:22px;padding:22px 18px 16px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.35);transform:translateY(14px) scale(.97);transition:transform .3s ease,opacity .25s ease;touch-action:pan-y;overscroll-behavior:contain}
 .pf-spin.is-in .pf-spin__card{transform:none}
 .pf-spin__eyebrow{display:inline-block;background:#ffc61a;color:#2a2622;font-weight:800;font-size:11px;text-transform:uppercase;padding:5px 12px;border-radius:99px}
 .pf-spin__t{margin:10px 0 4px;font-size:19px;line-height:1.2;font-weight:900;color:#1e8541}
 .pf-spin__s{margin:0 0 14px;font-size:13px;line-height:1.4;color:#5b544d}
 .pf-spin__wrap{position:relative;width:min(78vw,320px,52vh);aspect-ratio:1;margin:0 auto}
-.pf-spin__clip{position:absolute;inset:0;border-radius:50%;overflow:hidden;box-shadow:0 0 0 6px #1e8541,0 0 0 9px #ffc61a,0 8px 24px rgba(0,0,0,.2);transform:translateZ(0)}
+.pf-spin__ring{position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 6px #1e8541,0 0 0 9px #ffc61a,0 8px 24px rgba(0,0,0,.2)}
+.pf-spin__clip{position:absolute;inset:0;overflow:hidden;contain:paint}
 .pf-spin__wheel{width:100%;height:100%;border-radius:50%;transition:transform 4.6s cubic-bezier(.17,.67,.12,1);will-change:transform}
 .pf-spin__wheel svg{display:block;width:100%;height:100%}
 .pf-spin__ptr{position:absolute;top:-14px;left:50%;width:30px;height:38px;margin-left:-15px;z-index:2;filter:drop-shadow(0 3px 3px rgba(0,0,0,.3))}
@@ -103,8 +104,11 @@ html.pf-spin-lock,html.pf-spin-lock body{overflow:hidden !important}
       if (docH > 0 && scrollY / docH >= SCROLL) { scrolledEnough = true; trigger(); }
     });
   }
-  timer = setTimeout(trigger, DELAY);
-  window.addEventListener('scroll', onScroll, { passive: true });
+  function boot() {
+    timer = setTimeout(trigger, DELAY);
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+  if (document.readyState === 'complete') boot(); else window.addEventListener('load', boot, { once: true });
   window.addEventListener('resize', function () { docH = 0; }, { passive: true });
 
   function wheelSVG() {
@@ -143,8 +147,9 @@ html.pf-spin-lock,html.pf-spin-lock body{overflow:hidden !important}
     card = root.firstChild;
     stepWheel();
     document.body.appendChild(root);
-    document.documentElement.classList.add('pf-spin-lock');
-    root.addEventListener('touchmove', function (e) { if (!card.contains(e.target) || card.scrollHeight <= card.clientHeight) e.preventDefault(); }, { passive: false });
+    var block = function (e) { if (!card.contains(e.target) || card.scrollHeight <= card.clientHeight) e.preventDefault(); };
+    root.addEventListener('touchmove', block, { passive: false });
+    root.addEventListener('wheel', block, { passive: false });
     // Bấm vào vùng trống bên ngoài popup → tắt popup (như "Không, tôi muốn mua trực tiếp"; không tắt khi đang quay).
     root.addEventListener('click', function (e) {
       if (e.target !== root || root.getAttribute('data-busy')) return;
@@ -156,7 +161,6 @@ html.pf-spin-lock,html.pf-spin-lock body{overflow:hidden !important}
   function close() {
     if (!root) return;
     root.classList.remove('is-in');
-    document.documentElement.classList.remove('pf-spin-lock');
     if (window.PFPopups) { window.PFPopups._lock = false; }
     setTimeout(function () { root && root.remove(); root = null; }, 260);
   }
@@ -168,7 +172,7 @@ html.pf-spin-lock,html.pf-spin-lock body{overflow:hidden !important}
       '<p class="pf-spin__s pf-spin__one">Thử vận may hôm nay của bạn nào!</p>' +
       '<div class="pf-spin__wrap">' +
         '<svg class="pf-spin__ptr" viewBox="0 0 30 38"><path d="M15 38L2 12a13 13 0 1 1 26 0z" fill="#d62828" stroke="#fff" stroke-width="2"/></svg>' +
-        '<div class="pf-spin__clip"><div class="pf-spin__wheel">' + wheelSVG() + '</div></div>' +
+        '<div class="pf-spin__ring"></div><div class="pf-spin__clip"><div class="pf-spin__wheel">' + wheelSVG() + '</div></div>' +
         '<button type="button" class="pf-spin__go">Quay</button>' +
       '</div>' +
       '<button type="button" class="pf-spin__no">Không, tôi muốn mua trực tiếp</button>';
@@ -264,7 +268,6 @@ html.pf-spin-lock,html.pf-spin-lock body{overflow:hidden !important}
       var ok = function () { cb.querySelector('u').textContent = 'Đã sao chép ✓'; };
       try { navigator.clipboard.writeText(CODES[win]).then(ok, ok); } catch (e) { ok(); }
     };
-    card.querySelector('a').addEventListener('click', function () { document.documentElement.classList.remove('pf-spin-lock'); });
     confetti();
   }
 
@@ -277,7 +280,7 @@ html.pf-spin-lock,html.pf-spin-lock body{overflow:hidden !important}
     c.width = W * dpr; c.height = H * dpr; x.scale(dpr, dpr);
     document.body.appendChild(c);
     var cols = ['#1e8541', '#ffc61a', '#d62828', '#26a0da', '#ff7aa2', '#fff2a8'], ps = [];
-    var count = W < 600 ? 110 : 170;
+    var count = W < 600 ? 60 : 120;
     for (var i = 0; i < count; i++) {
       var left = i % 2 === 0;
       ps.push({
