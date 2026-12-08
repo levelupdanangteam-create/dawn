@@ -58,8 +58,8 @@
       display: grid; grid-template-columns: repeat(5, 1fr);
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 22;
       height: var(--pf-bn-h); padding-bottom: env(safe-area-inset-bottom, 0px);
-      background: rgba(255, 255, 255, .97);
-      -webkit-backdrop-filter: saturate(160%) blur(10px); backdrop-filter: saturate(160%) blur(10px);
+      /* 09/12: bỏ backdrop-filter (nền đã 97% trắng, không thấy khác) — làm mờ phải vẽ lại mỗi khung hình khi cuộn → giật trên điện thoại */
+      background: rgba(255, 255, 255, .98);
       border-top: 1px solid #ece3d4; box-shadow: 0 -6px 20px rgba(30, 40, 20, .08);
     }
     .pf-bn__i {
