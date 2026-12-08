@@ -1,6 +1,6 @@
 {%- comment -%}
   PF 08/12 — Popup "Vòng quay may mắn" xin tên + email.
-  • 7 ô, nhưng chỉ trúng ô 1 (SPIN5) hoặc ô 2 (giảm 3% đơn thứ 2) — tỉ lệ SPIN_ODDS bên dưới.
+  • 7 ô, nhưng chỉ trúng ô 1 (WELCOME5) hoặc ô 2 (giảm 3% đơn thứ 2) — tỉ lệ SPIN_ODDS bên dưới.
   • Siêu nhẹ: HTML của popup chỉ được tạo khi tới lúc hiện (không tốn gì lúc tải trang).
   • Mỗi trình duyệt chỉ hiện 1 lần (đã quay/đã gửi). Bấm "Không, tôi muốn mua trực tiếp" → 7 ngày sau mới hiện lại.
   • Email đẩy vào Khách hàng Shopify (form customer, tag spin-wheel) → Klaviyo tự đồng bộ.
@@ -50,11 +50,11 @@ html.pf-spin-lock,html.pf-spin-lock body{overflow:hidden !important}
 <script>
 (function () {
   var KEY = 'pf_spin_v1';
-  var CODES = ['SPIN5', 'LANHAI3'];         // mã ô 1 và ô 2 (đã tạo trong Shopify 08/12)
+  var CODES = ['WELCOME5', 'LANHAI3'];      // mã ô 1 và ô 2
   var SPIN_ODDS = 0.6;                      // 60% trúng ô 1, 40% trúng ô 2
   var DELAY = 8000, SCROLL = 0.4, SNOOZE_DAYS = 7, COUNTDOWN = 180;
   var CELLS = [
-    ['SPIN5', 'Giảm 5%', 'đơn từ 39€'],
+    ['WELCOME5', 'Giảm 5€', 'đơn từ 139€'],
     ['Giảm 3%', 'lần mua thứ 2', ''],
     ['Tặng mì', 'hoặc snack', 'đơn từ 49€'],
     ['Giảm 5€', 'đơn từ 79€', ''],
@@ -63,7 +63,7 @@ html.pf-spin-lock,html.pf-spin-lock body{overflow:hidden !important}
     ['Chúc may mắn', 'lần sau', '']
   ];
   var PRIZES = [
-    { t: 'Giảm 5% cho đơn hàng từ 39€', s: '', tag: 'spin-spin5', note: 'Ưu đãi sẽ được áp dụng tự động khi thanh toán.' },
+    { t: 'Giảm 5€ cho đơn hàng từ 139€', s: '', tag: 'spin-welcome5', note: 'Ưu đãi sẽ được áp dụng tự động khi thanh toán.' },
     { t: 'Giảm 3% lần mua thứ 2', s: 'Cho đơn hàng tiếp theo của bạn', tag: 'spin-lan2-3', note: 'Ở lần mua thứ 2, nhập mã này khi thanh toán (dùng được trên mọi thiết bị, chỉ 1 lần).' }
   ];
 
@@ -99,11 +99,16 @@ html.pf-spin-lock,html.pf-spin-lock body{overflow:hidden !important}
       var fill = cols[i], ink = (fill === '#1e8541' || fill === '#26a053') ? '#fff' : '#2a2622';
       s += '<path d="M100 100L' + x0.toFixed(2) + ' ' + y0.toFixed(2) + 'A100 100 0 0 1 ' + x1.toFixed(2) + ' ' + y1.toFixed(2) + 'Z" fill="' + fill + '" stroke="#fff" stroke-width="1"/>';
       var mid = i * seg + seg / 2, c = CELLS[i];
-      var flip = mid > 90 && mid < 270 ? ' rotate(180 100 39)' : '';
-      s += '<g transform="rotate(' + mid + ' 100 100)' + flip + '" fill="' + ink + '" text-anchor="middle" font-weight="800">';
-      s += '<text x="100" y="30" font-size="' + (c[0].length > 9 ? 7.2 : 9) + '">' + c[0] + '</text>';
-      s += '<text x="100" y="40" font-size="7" font-weight="600">' + c[1] + '</text>';
-      if (c[2]) s += '<text x="100" y="49" font-size="6" font-weight="500">' + c[2] + '</text>';
+      // Chữ chạy dọc theo nan bánh xe (từ gần tâm ra mép), canh giữa trong ô, cách xa nút Quay.
+      var lines = c.filter(Boolean), out = mid < 180, R0 = 64, gap = 10;
+      var fsz = [9, 6.8, 5.8];
+      s += '<g transform="rotate(' + mid + ' 100 100)" fill="' + ink + '" text-anchor="middle" dominant-baseline="central">';
+      for (var j = 0; j < lines.length; j++) {
+        var fs = Math.min(fsz[j], 54 / (lines[j].length * 0.6));
+        var off = (j - (lines.length - 1) / 2) * gap * (out ? 1 : -1);
+        var x = (100 + off).toFixed(2), y = 100 - R0;
+        s += '<text x="' + x + '" y="' + y + '" font-size="' + fs.toFixed(2) + '" font-weight="' + (j ? 600 : 800) + '" transform="rotate(' + (out ? -90 : 90) + ' ' + x + ' ' + y + ')">' + lines[j] + '</text>';
+      }
       s += '</g>';
     }
     return '<svg viewBox="0 0 200 200" aria-hidden="true">' + s + '<circle cx="100" cy="100" r="30" fill="#fff"/></svg>';
