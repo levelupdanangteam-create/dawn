@@ -1,0 +1,261 @@
+{%- comment -%}
+  PF 08/12 — Popup "Vòng quay may mắn" xin tên + email.
+  • 7 ô, nhưng chỉ trúng ô 1 (SPIN5) hoặc ô 2 (giảm 3% đơn thứ 2) — tỉ lệ SPIN_ODDS bên dưới.
+  • Siêu nhẹ: HTML của popup chỉ được tạo khi tới lúc hiện (không tốn gì lúc tải trang).
+  • Mỗi trình duyệt chỉ hiện 1 lần (đã quay/đã gửi). Bấm "Không, tôi muốn mua trực tiếp" → 7 ngày sau mới hiện lại.
+  • Email đẩy vào Khách hàng Shopify (form customer, tag spin-wheel) → Klaviyo tự đồng bộ.
+  • Đổi mã giảm giá: sửa CODES bên dưới (mã phải được tạo trong Shopify → Giảm giá).
+{%- endcomment -%}
+<style>
+.pf-spin{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(20,20,20,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .25s ease;font-family:inherit;color:#2a2622}
+.pf-spin.is-in{opacity:1}
+.pf-spin *{box-sizing:border-box}
+.pf-spin__card{position:relative;width:100%;max-width:400px;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto;background:#fff;border-radius:22px;padding:22px 18px 16px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.35);transform:translateY(14px) scale(.97);transition:transform .3s ease}
+.pf-spin.is-in .pf-spin__card{transform:none}
+.pf-spin__eyebrow{display:inline-block;background:#ffc61a;color:#2a2622;font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:99px}
+.pf-spin__t{margin:10px 0 4px;font-size:22px;line-height:1.2;font-weight:900;color:#1e8541}
+.pf-spin__s{margin:0 0 14px;font-size:14px;line-height:1.4;color:#5b544d}
+.pf-spin__wrap{position:relative;width:min(78vw,320px);aspect-ratio:1;margin:0 auto}
+.pf-spin__wheel{width:100%;height:100%;border-radius:50%;box-shadow:0 0 0 6px #1e8541,0 0 0 9px #ffc61a,0 8px 24px rgba(0,0,0,.2);transition:transform 4.6s cubic-bezier(.17,.67,.12,1);will-change:transform}
+.pf-spin__wheel svg{display:block;width:100%;height:100%}
+.pf-spin__ptr{position:absolute;top:-14px;left:50%;width:30px;height:38px;margin-left:-15px;z-index:2;filter:drop-shadow(0 3px 3px rgba(0,0,0,.3))}
+.pf-spin__go{position:absolute;top:50%;left:50%;width:27%;aspect-ratio:1;transform:translate(-50%,-50%);border:4px solid #fff;border-radius:50%;background:#d62828;color:#fff;font:inherit;font-size:clamp(16px,4.6vw,20px);font-weight:900;letter-spacing:.02em;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35);z-index:2;animation:pfSpinPulse 1.4s ease-in-out infinite;-webkit-tap-highlight-color:transparent}
+.pf-spin__go:disabled{animation:none;cursor:default;filter:saturate(.7)}
+@keyframes pfSpinPulse{50%{transform:translate(-50%,-50%) scale(1.07)}}
+.pf-spin__no{display:inline-block;margin-top:14px;padding:6px 8px;background:none;border:0;font:inherit;font-size:13px;color:#7a726a;text-decoration:underline;cursor:pointer}
+.pf-spin__prize{margin:6px auto 12px;padding:12px;border:2px dashed #1e8541;border-radius:14px;background:#f1f9f3}
+.pf-spin__prize b{display:block;font-size:20px;font-weight:900;color:#1e8541;line-height:1.25}
+.pf-spin__prize small{display:block;margin-top:3px;font-size:13px;color:#5b544d}
+.pf-spin__cd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 14px;padding:8px 8px 8px 14px;border-radius:12px;background:#fdecec;color:#b71f1f;font-size:14px;font-weight:700;text-align:left}
+.pf-spin__cd em{font-style:normal;white-space:nowrap}
+.pf-spin__cd span{flex:none;min-width:66px;padding:5px 10px;border-radius:8px;background:#d62828;color:#fff;font-size:18px;line-height:1.2;text-align:center;font-variant-numeric:tabular-nums}
+.pf-spin__one{white-space:nowrap;font-size:clamp(12.5px,3.7vw,15px)}
+.pf-spin__f{display:grid;gap:10px;margin:0;text-align:left}
+.pf-spin__f input{width:100%;height:48px;padding:0 14px;border:1.5px solid #d9d3cc;border-radius:12px;font:inherit;font-size:16px;color:#2a2622;background:#fff;outline:0}
+.pf-spin__f input:focus{border-color:#1e8541;box-shadow:0 0 0 3px rgba(30,133,65,.15)}
+.pf-spin__btn{display:block;width:100%;height:50px;border:0;border-radius:12px;background:#ffc61a;color:#2a2622;font:inherit;font-size:17px;font-weight:900;cursor:pointer;text-decoration:none;line-height:50px;text-align:center;box-shadow:0 6px 16px rgba(255,170,0,.35)}
+.pf-spin__btn:disabled{opacity:.6}
+.pf-spin__err{margin:0;font-size:13px;color:#d62828}
+.pf-spin__ok{font-size:54px;line-height:1;margin:4px 0 6px}
+.pf-spin__code{display:inline-flex;gap:6px;align-items:center;margin-top:8px;padding:6px 12px;border:1.5px solid #1e8541;border-radius:99px;background:#fff;font:inherit;font-size:14px;color:#2a2622;cursor:pointer}
+.pf-spin__code strong{letter-spacing:.06em;color:#1e8541}
+.pf-spin__code u{font-size:12px;color:#7a726a}
+.pf-spin__note{margin:8px 0 16px;font-size:13px;color:#7a726a}
+.pf-spin__fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2147483001}
+@media (max-width:380px){.pf-spin__card{padding:18px 14px 12px}.pf-spin__t{font-size:19px}}
+@media (prefers-reduced-motion:reduce){.pf-spin__wheel{transition-duration:1.2s}.pf-spin__go{animation:none}}
+</style>
+<script>
+(function () {
+  var KEY = 'pf_spin_v1';
+  var CODES = ['SPIN5', 'LANHAI3'];         // mã ô 1 và ô 2 (đã tạo trong Shopify 08/12)
+  var SPIN_ODDS = 0.6;                      // 60% trúng ô 1, 40% trúng ô 2
+  var DELAY = 8000, SCROLL = 0.4, SNOOZE_DAYS = 7, COUNTDOWN = 180;
+  var CELLS = [
+    ['SPIN5', 'Giảm 5%', 'đơn từ 39€'],
+    ['Giảm 3%', 'lần mua thứ 2', ''],
+    ['Tặng mì', 'hoặc snack', 'đơn từ 49€'],
+    ['Giảm 5€', 'đơn từ 79€', ''],
+    ['Freeship', 'đơn từ 99€', ''],
+    ['Giảm', '10%', ''],
+    ['Chúc may mắn', 'lần sau', '']
+  ];
+  var PRIZES = [
+    { t: 'Giảm 5% đơn hàng', s: 'Cho đơn hàng từ 39€', tag: 'spin-spin5', note: 'Ưu đãi sẽ được áp dụng tự động khi thanh toán.' },
+    { t: 'Giảm 3% lần mua thứ 2', s: 'Áp dụng cho đơn hàng tiếp theo của bạn', tag: 'spin-lan2-3', note: 'Ở lần mua thứ 2, nhập mã này khi thanh toán (dùng được trên mọi thiết bị, chỉ 1 lần).' }
+  ];
+
+  try {
+    var st = JSON.parse(localStorage.getItem(KEY) || '{}');
+    if (st.done) return;
+    if (st.snooze && Date.now() < st.snooze) return;
+  } catch (e) {}
+  function save(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
+
+  var shown = false, timer;
+  function trigger() {
+    if (shown) return;
+    if (window.PFPopups && window.PFPopups.anyOpen && window.PFPopups.anyOpen()) { timer = setTimeout(trigger, 5000); return; }
+    shown = true;
+    clearTimeout(timer);
+    window.removeEventListener('scroll', onScroll);
+    open();
+  }
+  function onScroll() {
+    var h = document.documentElement.scrollHeight - innerHeight;
+    if (h > 0 && scrollY / h >= SCROLL) trigger();
+  }
+  timer = setTimeout(trigger, DELAY);
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  function wheelSVG() {
+    var n = CELLS.length, seg = 360 / n, r = 100, s = '';
+    var cols = ['#1e8541', '#ffc61a', '#26a053', '#ffd84d', '#1e8541', '#ffc61a', '#ffffff'];
+    for (var i = 0; i < n; i++) {
+      var a0 = (i * seg - 90) * Math.PI / 180, a1 = ((i + 1) * seg - 90) * Math.PI / 180;
+      var x0 = r + r * Math.cos(a0), y0 = r + r * Math.sin(a0), x1 = r + r * Math.cos(a1), y1 = r + r * Math.sin(a1);
+      var fill = cols[i], ink = (fill === '#1e8541' || fill === '#26a053') ? '#fff' : '#2a2622';
+      s += '<path d="M100 100L' + x0.toFixed(2) + ' ' + y0.toFixed(2) + 'A100 100 0 0 1 ' + x1.toFixed(2) + ' ' + y1.toFixed(2) + 'Z" fill="' + fill + '" stroke="#fff" stroke-width="1"/>';
+      var mid = i * seg + seg / 2, c = CELLS[i];
+      var flip = mid > 90 && mid < 270 ? ' rotate(180 100 39)' : '';
+      s += '<g transform="rotate(' + mid + ' 100 100)' + flip + '" fill="' + ink + '" text-anchor="middle" font-weight="800">';
+      s += '<text x="100" y="30" font-size="' + (c[0].length > 9 ? 7.2 : 9) + '">' + c[0] + '</text>';
+      s += '<text x="100" y="40" font-size="7" font-weight="600">' + c[1] + '</text>';
+      if (c[2]) s += '<text x="100" y="49" font-size="6" font-weight="500">' + c[2] + '</text>';
+      s += '</g>';
+    }
+    return '<svg viewBox="0 0 200 200" aria-hidden="true">' + s + '<circle cx="100" cy="100" r="30" fill="#fff"/></svg>';
+  }
+
+  var root, card;
+  function open() {
+    if (window.PFPopups && window.PFPopups.claim) window.PFPopups._lock = true;
+    root = document.createElement('div');
+    root.className = 'pf-spin';
+    root.setAttribute('role', 'dialog');
+    root.setAttribute('aria-modal', 'true');
+    root.setAttribute('aria-label', 'Vòng quay may mắn');
+    root.innerHTML = '<div class="pf-spin__card"></div>';
+    card = root.firstChild;
+    stepWheel();
+    document.body.appendChild(root);
+    document.documentElement.style.overflow = 'hidden';
+    requestAnimationFrame(function () { root.classList.add('is-in'); });
+  }
+  function close() {
+    if (!root) return;
+    root.classList.remove('is-in');
+    document.documentElement.style.overflow = '';
+    if (window.PFPopups) { window.PFPopups._lock = false; }
+    setTimeout(function () { root && root.remove(); root = null; }, 260);
+  }
+
+  function stepWheel() {
+    card.innerHTML =
+      '<span class="pf-spin__eyebrow">Vòng quay may mắn</span>' +
+      '<h2 class="pf-spin__t">Quay là trúng quà!</h2>' +
+      '<p class="pf-spin__s pf-spin__one">Thử vận may hôm nay của bạn nào!</p>' +
+      '<div class="pf-spin__wrap">' +
+        '<svg class="pf-spin__ptr" viewBox="0 0 30 38"><path d="M15 38L2 12a13 13 0 1 1 26 0z" fill="#d62828" stroke="#fff" stroke-width="2"/></svg>' +
+        '<div class="pf-spin__wheel">' + wheelSVG() + '</div>' +
+        '<button type="button" class="pf-spin__go">Quay</button>' +
+      '</div>' +
+      '<button type="button" class="pf-spin__no">Không, tôi muốn mua trực tiếp</button>';
+    var wheel = card.querySelector('.pf-spin__wheel'), go = card.querySelector('.pf-spin__go');
+    card.querySelector('.pf-spin__no').onclick = function () {
+      save({ snooze: Date.now() + SNOOZE_DAYS * 864e5 });
+      close();
+    };
+    go.onclick = function () {
+      go.disabled = true;
+      var win = Math.random() < SPIN_ODDS ? 0 : 1;
+      var seg = 360 / CELLS.length;
+      var jitter = (Math.random() - 0.5) * seg * 0.6;
+      var deg = 360 * 6 - (win * seg + seg / 2) + jitter;
+      save({ done: 1, prize: win });
+      wheel.style.transform = 'rotate(' + deg + 'deg)';
+      var fired = false;
+      function end() { if (fired) return; fired = true; confetti(); setTimeout(function () { stepForm(win); }, 1100); }
+      wheel.addEventListener('transitionend', end, { once: true });
+      setTimeout(end, 5200);
+    };
+  }
+
+  function stepForm(win) {
+    var p = PRIZES[win];
+    card.innerHTML =
+      '<div class="pf-spin__ok">🎉</div>' +
+      '<h2 class="pf-spin__t">Chúc mừng bạn đã trúng!</h2>' +
+      '<div class="pf-spin__prize"><b>' + p.t + '</b><small>' + p.s + '</small></div>' +
+      '<div class="pf-spin__cd"><em>⏰ Ưu đãi chỉ được giữ trong</em><span>3:00</span></div>' +
+      '<p class="pf-spin__s pf-spin__one">Quý khách nhập thông tin để nhận ưu đãi</p>' +
+      '<form class="pf-spin__f" novalidate>' +
+        '<input name="n" type="text" autocomplete="given-name" placeholder="Tên của bạn" required>' +
+        '<input name="e" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="Email của bạn" required>' +
+        '<p class="pf-spin__err" hidden></p>' +
+        '<button class="pf-spin__btn" type="submit">Nhận ưu đãi ngay</button>' +
+      '</form>';
+    var left = COUNTDOWN, cd = card.querySelector('.pf-spin__cd span');
+    var iv = setInterval(function () {
+      left = Math.max(0, left - 1);
+      cd.textContent = Math.floor(left / 60) + ':' + ('0' + left % 60).slice(-2);
+      if (!left) clearInterval(iv);
+    }, 1000);
+    var f = card.querySelector('form'), err = card.querySelector('.pf-spin__err');
+    f.onsubmit = function (ev) {
+      ev.preventDefault();
+      var name = f.n.value.trim(), email = f.e.value.trim();
+      if (!name) { err.textContent = 'Vui lòng nhập tên của bạn.'; err.hidden = false; f.n.focus(); return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { err.textContent = 'Email chưa đúng, bạn kiểm tra lại giúp mình nhé.'; err.hidden = false; f.e.focus(); return; }
+      err.hidden = true;
+      f.querySelector('button').disabled = true;
+      var fd = new FormData();
+      fd.append('form_type', 'customer');
+      fd.append('utf8', '✓');
+      fd.append('contact[tags]', 'newsletter,spin-wheel,' + p.tag);
+      fd.append('contact[accepts_marketing]', 'true');
+      fd.append('contact[first_name]', name);
+      fd.append('contact[email]', email);
+      var done = function () { clearInterval(iv); stepDone(name, win); };
+      fetch('/contact#pf-spin', { method: 'POST', body: fd, credentials: 'same-origin' }).catch(function () {}).then(function () {
+        if (win === 0) return fetch('/discount/' + CODES[win], { credentials: 'same-origin' }).catch(function () {});
+      }).then(done, done);
+      save({ done: 1, prize: win, sent: 1 });
+    };
+  }
+
+  function stepDone(name, win) {
+    var esc = name.replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; });
+    card.innerHTML =
+      '<div class="pf-spin__ok">🎁</div>' +
+      '<h2 class="pf-spin__t">Chúc mừng anh/chị ' + esc + ' đã lưu ưu đãi!</h2>' +
+      '<div class="pf-spin__prize"><b>' + PRIZES[win].t + '</b>' +
+        '<button type="button" class="pf-spin__code" title="Sao chép mã">Mã: <strong>' + CODES[win] + '</strong> <u>Sao chép</u></button></div>' +
+      '<p class="pf-spin__note">' + PRIZES[win].note + '</p>' +
+      '<a class="pf-spin__btn" href="' + (win === 0 ? '/discount/' + CODES[0] + '?redirect=%2Fcollections%2Fall' : '/collections/all') + '">Đi chợ ngay</a>';
+    var cb = card.querySelector('.pf-spin__code');
+    cb.onclick = function () {
+      var ok = function () { cb.querySelector('u').textContent = 'Đã sao chép ✓'; };
+      try { navigator.clipboard.writeText(CODES[win]).then(ok, ok); } catch (e) { ok(); }
+    };
+    card.querySelector('a').addEventListener('click', function () { document.documentElement.style.overflow = ''; });
+    confetti();
+  }
+
+  function confetti() {
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var c = document.createElement('canvas'), x = c.getContext('2d');
+    if (!x) return;
+    c.className = 'pf-spin__fx';
+    var dpr = Math.min(devicePixelRatio || 1, 2), W = innerWidth, H = innerHeight;
+    c.width = W * dpr; c.height = H * dpr; x.scale(dpr, dpr);
+    document.body.appendChild(c);
+    var cols = ['#1e8541', '#ffc61a', '#d62828', '#26a0da', '#ff7aa2', '#fff2a8'], ps = [];
+    var count = W < 600 ? 110 : 170;
+    for (var i = 0; i < count; i++) {
+      var left = i % 2 === 0;
+      ps.push({
+        x: left ? 0 : W, y: H * 0.75,
+        vx: (left ? 1 : -1) * (4 + Math.random() * 9), vy: -(9 + Math.random() * 11),
+        w: 6 + Math.random() * 6, h: 4 + Math.random() * 6,
+        r: Math.random() * 6, vr: (Math.random() - 0.5) * 0.4,
+        c: cols[i % cols.length]
+      });
+    }
+    var t0 = performance.now();
+    (function tick(t) {
+      var k = (t - t0) / 2600;
+      x.clearRect(0, 0, W, H);
+      x.globalAlpha = k > 0.75 ? Math.max(0, (1 - k) * 4) : 1;
+      for (var i = 0; i < ps.length; i++) {
+        var p = ps[i];
+        p.vy += 0.32; p.vx *= 0.985; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+        x.save(); x.translate(p.x, p.y); x.rotate(p.r);
+        x.fillStyle = p.c; x.fillRect(-p.w / 2, -p.h / 2, p.w, p.h * Math.abs(Math.cos(p.r * 2)));
+        x.restore();
+      }
+      if (k < 1) requestAnimationFrame(tick); else c.remove();
+    })(t0);
+  }
+})();
+</script>
