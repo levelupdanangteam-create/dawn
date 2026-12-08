@@ -56,7 +56,7 @@ html.pf-spin-lock,html.pf-spin-lock body{overflow:hidden !important}
 (function () {
   var KEY = 'pf_spin_v1';
   var CODES = ['WELCOME5', 'LANHAI3'];      // mã ô 1 và ô 2
-  var SPIN_ODDS = 0.6;                      // 60% trúng ô 1, 40% trúng ô 2
+  var SPIN_ODDS = 0.1;                      // 10% trúng ô 1 (WELCOME5), 90% trúng ô 2 (LANHAI3)
   var DELAY = 8000, SCROLL = 0.4, SNOOZE_DAYS = 7, COUNTDOWN = 180;
   var CELLS = [
     ['WELCOME5', 'Giảm 5€', 'đơn từ 139€'],
@@ -145,6 +145,12 @@ html.pf-spin-lock,html.pf-spin-lock body{overflow:hidden !important}
     document.body.appendChild(root);
     document.documentElement.classList.add('pf-spin-lock');
     root.addEventListener('touchmove', function (e) { if (!card.contains(e.target) || card.scrollHeight <= card.clientHeight) e.preventDefault(); }, { passive: false });
+    // Bấm vào vùng trống bên ngoài popup → tắt popup (như "Không, tôi muốn mua trực tiếp"; không tắt khi đang quay).
+    root.addEventListener('click', function (e) {
+      if (e.target !== root || root.getAttribute('data-busy')) return;
+      try { if (!JSON.parse(localStorage.getItem(KEY) || '{}').done) save({ snooze: Date.now() + SNOOZE_DAYS * 864e5 }); } catch (err) {}
+      close();
+    });
     requestAnimationFrame(function () { root.classList.add('is-in'); });
   }
   function close() {
@@ -173,6 +179,7 @@ html.pf-spin-lock,html.pf-spin-lock body{overflow:hidden !important}
     };
     go.onclick = function () {
       go.disabled = true;
+      root.setAttribute('data-busy', '1');
       var win = Math.random() < SPIN_ODDS ? 0 : 1;
       var seg = 360 / CELLS.length;
       var jitter = (Math.random() - 0.5) * seg * 0.6;
@@ -180,7 +187,7 @@ html.pf-spin-lock,html.pf-spin-lock body{overflow:hidden !important}
       save({ done: 1, prize: win });
       wheel.style.transform = 'rotate(' + deg + 'deg)';
       var fired = false;
-      function end() { if (fired) return; fired = true; confetti(); setTimeout(function () { stepForm(win); }, 1100); }
+      function end() { if (fired) return; fired = true; root.removeAttribute('data-busy'); confetti(); setTimeout(function () { stepForm(win); }, 1100); }
       wheel.addEventListener('transitionend', end, { once: true });
       setTimeout(end, 5200);
     };
