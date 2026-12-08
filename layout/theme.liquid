@@ -523,9 +523,11 @@
     {%- comment -%} Gợi ý khi nhấn vào ô tìm kiếm: Từ khóa nổi bật + Sản phẩm bán chạy {%- endcomment -%}
     {% render 'pf-search-suggest' %}
     {%- comment -%} 08/12: tắt popup Freeship 139€ ở mọi trang — chỉ còn popup "Ưu đãi theo bậc" ở trang giỏ hàng. Bật lại Freeship: bỏ điều kiện if. {%- endcomment -%}
-    {%- if request.page_type == 'cart' -%}{% render 'pf-popups' %}{%- endif -%}
+    {%- comment -%} TẠM TẮT TẤT CẢ POPUP (08/12). Bật lại popup Ưu đãi theo bậc ở giỏ hàng: bỏ comment bao quanh dòng dưới. {%- endcomment -%}
+    {%- comment -%}{%- if request.page_type == 'cart' -%}{% render 'pf-popups' %}{%- endif -%}{%- endcomment -%}
     {%- comment -%} 08/12: popup Vòng quay may mắn (WELCOME5 / LANHAI3) — không hiện ở giỏ hàng và trang tài khoản. Tắt: xoá dòng dưới. {%- endcomment -%}
-    {%- unless request.page_type == 'cart' or request.page_type contains 'customers/' -%}{% render 'pf-spin' %}{%- endunless -%}
+    {%- comment -%} TẠM TẮT (08/12). Bật lại Vòng quay: bỏ comment bao quanh dòng dưới. {%- endcomment -%}
+    {%- comment -%}{%- unless request.page_type == 'cart' or request.page_type contains 'customers/' -%}{% render 'pf-spin' %}{%- endunless -%}{%- endcomment -%}
     {%- comment -%} Popup "… đã mua …" (pf-salespop.liquid) — đã tắt. Bật lại: render 'pf-salespop'. {%- endcomment -%}
     {% render 'pf-contact-buttons' %}
     {% render 'pf-hide-widgets' %}
