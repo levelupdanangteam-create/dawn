@@ -292,14 +292,18 @@
     function unlock() {
       if (!document.querySelector(SEL) && !document.body.classList.contains('klaviyo-prevent-body-scrolling')) return;
       [document.documentElement, document.body].forEach(function (el) {
-        el.classList.remove('klaviyo-prevent-body-scrolling');
+        if (el.classList.contains('klaviyo-prevent-body-scrolling')) el.classList.remove('klaviyo-prevent-body-scrolling');
         var st = el.style, top = st.position === 'fixed' ? parseInt(st.top || '0', 10) : 0;
         if (st.overflow === 'hidden' || st.overflowY === 'hidden') { st.overflow = ''; st.overflowY = ''; }
         if (st.position === 'fixed') { st.position = ''; st.top = ''; st.width = ''; if (top) window.scrollTo(0, -top); }
         if (st.touchAction === 'none') st.touchAction = '';
       });
     }
-    var n = 0, t = setInterval(function () { unlock(); if (++n > 60) clearInterval(t); }, 1000);
-    new MutationObserver(unlock).observe(document.body, { attributes: true, attributeFilter: ['class', 'style'] });
+    /* Gom lại chạy 1 lần mỗi khung hình (không gọi trực tiếp trong observer → không thể tự lặp vô hạn) */
+    var queued = false;
+    function schedule() { if (queued) return; queued = true; requestAnimationFrame(function () { queued = false; unlock(); }); }
+    var n = 0, t = setInterval(function () { unlock(); if (++n > 60) { clearInterval(t); mo.disconnect(); } }, 1000);
+    var mo = new MutationObserver(schedule);
+    mo.observe(document.body, { attributes: true, attributeFilter: ['class', 'style'] });
   })();
 </script>
