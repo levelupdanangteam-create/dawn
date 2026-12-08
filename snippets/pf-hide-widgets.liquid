@@ -22,6 +22,16 @@
     pointer-events: none !important;
   }
 
+  /* PF 08/12 — Tắt popup / flyout xin email của Klaviyo (form nhúng trong trang vẫn giữ). */
+  [aria-label="POPUP Form" i],
+  [aria-label="FLYOUT Form" i],
+  .kl-teaser,
+  [class*="kl-teaser" i] {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+
   /* PF 26/10 — Hạn chế rớt dòng (trang chủ + trang Flash sale).
      Tiêu đề: chia dòng cân đối, mobile nhỏ lại theo bề ngang màn hình.
      Nhãn / ghi chú ngắn: luôn 1 dòng. */

@@ -522,7 +522,7 @@
     {% render 'pf-search-fab' %}
     {%- comment -%} Gợi ý khi nhấn vào ô tìm kiếm: Từ khóa nổi bật + Sản phẩm bán chạy {%- endcomment -%}
     {% render 'pf-search-suggest' %}
-    {% render 'pf-popups' %}
+    {%- comment -%} Popup Freeship 139€ + popup ưu đãi theo bậc ở giỏ hàng (pf-popups.liquid) — đã tắt 08/12. Bật lại: render 'pf-popups'. {%- endcomment -%}
     {%- comment -%} Popup "… đã mua …" (pf-salespop.liquid) — đã tắt. Bật lại: render 'pf-salespop'. {%- endcomment -%}
     {% render 'pf-contact-buttons' %}
     {% render 'pf-hide-widgets' %}
