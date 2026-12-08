@@ -26,10 +26,19 @@
   [aria-label="POPUP Form" i],
   [aria-label="FLYOUT Form" i],
   .kl-teaser,
-  [class*="kl-teaser" i] {
+  [class*="kl-teaser" i],
+  /* Lớp phủ toàn màn hình bọc ngoài popup Klaviyo — ẩn luôn, nếu không nó vẫn chặn thao tác vuốt */
+  div:has(> [aria-label="POPUP Form" i]),
+  div:has(> div > [aria-label="POPUP Form" i]),
+  div:has(> [aria-label="FLYOUT Form" i]) {
     display: none !important;
     visibility: hidden !important;
     pointer-events: none !important;
+  }
+  /* Klaviyo khoá cuộn trang khi mở popup — popup đã bị ẩn nên phải mở khoá, kẻo khách không vuốt được */
+  html.klaviyo-prevent-body-scrolling,
+  body.klaviyo-prevent-body-scrolling {
+    overflow: visible !important; position: static !important; height: auto !important; touch-action: auto !important;
   }
 
   /* PF 26/10 — Hạn chế rớt dòng (trang chủ + trang Flash sale).
@@ -272,5 +281,25 @@
 
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind);
     else bind();
+  })();
+</script>
+
+<script>
+  /* PF 08/12 — Popup Klaviyo đã bị ẩn bằng CSS nhưng script Klaviyo vẫn có thể khoá cuộn trang (body overflow/position).
+     Nếu thấy popup/flyout Klaviyo trong trang mà body/html đang bị khoá → mở khoá lại. Chạy 60s đầu rồi dừng. */
+  (function () {
+    var SEL = '[aria-label="POPUP Form" i],[aria-label="FLYOUT Form" i]';
+    function unlock() {
+      if (!document.querySelector(SEL) && !document.body.classList.contains('klaviyo-prevent-body-scrolling')) return;
+      [document.documentElement, document.body].forEach(function (el) {
+        el.classList.remove('klaviyo-prevent-body-scrolling');
+        var st = el.style, top = st.position === 'fixed' ? parseInt(st.top || '0', 10) : 0;
+        if (st.overflow === 'hidden' || st.overflowY === 'hidden') { st.overflow = ''; st.overflowY = ''; }
+        if (st.position === 'fixed') { st.position = ''; st.top = ''; st.width = ''; if (top) window.scrollTo(0, -top); }
+        if (st.touchAction === 'none') st.touchAction = '';
+      });
+    }
+    var n = 0, t = setInterval(function () { unlock(); if (++n > 60) clearInterval(t); }, 1000);
+    new MutationObserver(unlock).observe(document.body, { attributes: true, attributeFilter: ['class', 'style'] });
   })();
 </script>
