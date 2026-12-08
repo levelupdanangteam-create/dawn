@@ -27,9 +27,9 @@ html.pf-spin-lock,html.pf-spin-lock body{overflow:hidden !important}
 .pf-spin__no{display:inline-block;margin-top:14px;padding:6px 8px;background:none;border:0;font:inherit;font-size:13px;color:#7a726a;text-decoration:underline;cursor:pointer}
 .pf-spin__prize{margin:6px auto 12px;padding:12px;border:2px dashed #1e8541;border-radius:14px;background:#f1f9f3}
 .pf-spin__prize b{display:block;font-size:16px;font-weight:900;color:#1e8541;line-height:1.25}
-.pf-spin__prize small{display:block;margin-top:3px;font-size:12px;color:#5b544d}
+.pf-spin__prize small{display:block;margin-top:3px;font-size:12px;line-height:1.35;color:#5b544d}
 .pf-spin__cd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 14px;padding:8px 8px 8px 14px;border-radius:12px;background:#fdecec;color:#b71f1f;font-size:12.5px;font-weight:700;text-align:left}
-.pf-spin__cd em{font-style:normal;white-space:nowrap}
+.pf-spin__cd em{font-style:normal;white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .pf-spin__cd span{flex:none;min-width:66px;padding:5px 10px;border-radius:8px;background:#d62828;color:#fff;font-size:16px;line-height:1.2;text-align:center;font-variant-numeric:tabular-nums}
 .pf-spin__one{white-space:nowrap;font-size:clamp(11.5px,3.3vw,13px)}
 .pf-spin__f{display:grid;gap:10px;margin:0;text-align:left}
@@ -44,7 +44,7 @@ html.pf-spin-lock,html.pf-spin-lock body{overflow:hidden !important}
 .pf-spin__code u{font-size:12px;color:#7a726a}
 .pf-spin__note{margin:8px 0 16px;font-size:12px;color:#7a726a}
 .pf-spin__fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1999990001}
-@media (max-width:380px){.pf-spin__card{padding:18px 14px 12px}.pf-spin__t{font-size:17px}}
+@media (max-width:380px){.pf-spin__card{padding:18px 14px 12px}.pf-spin__t{font-size:17px}.pf-spin__prize b{font-size:15px}.pf-spin__cd{font-size:12px;padding:6px 6px 6px 10px}.pf-spin__cd span{min-width:58px;font-size:15px}}
 @media (prefers-reduced-motion:reduce){.pf-spin__wheel{transition-duration:1.2s}.pf-spin__go{animation:none}}
 </style>
 <script>
@@ -64,7 +64,7 @@ html.pf-spin-lock,html.pf-spin-lock body{overflow:hidden !important}
   ];
   var PRIZES = [
     { t: 'Giảm 5% cho đơn hàng từ 39€', s: '', tag: 'spin-spin5', note: 'Ưu đãi sẽ được áp dụng tự động khi thanh toán.' },
-    { t: 'Giảm 3% lần mua thứ 2', s: 'Áp dụng cho đơn hàng tiếp theo của bạn', tag: 'spin-lan2-3', note: 'Ở lần mua thứ 2, nhập mã này khi thanh toán (dùng được trên mọi thiết bị, chỉ 1 lần).' }
+    { t: 'Giảm 3% lần mua thứ 2', s: 'Cho đơn hàng tiếp theo của bạn', tag: 'spin-lan2-3', note: 'Ở lần mua thứ 2, nhập mã này khi thanh toán (dùng được trên mọi thiết bị, chỉ 1 lần).' }
   ];
 
   try {
@@ -170,7 +170,7 @@ html.pf-spin-lock,html.pf-spin-lock body{overflow:hidden !important}
       '<div class="pf-spin__ok">🎉</div>' +
       '<h2 class="pf-spin__t">Chúc mừng bạn đã trúng!</h2>' +
       '<div class="pf-spin__prize"><b>' + p.t + '</b>' + (p.s ? '<small>' + p.s + '</small>' : '') + '</div>' +
-      '<div class="pf-spin__cd"><em>⏰ Ưu đãi chỉ được giữ trong</em><span>3:00</span></div>' +
+      '<div class="pf-spin__cd"><em>⏰ Ưu đãi chỉ giữ trong</em><span>3:00</span></div>' +
       '<p class="pf-spin__s pf-spin__one">Quý khách nhập thông tin để nhận ưu đãi</p>' +
       '<iframe name="pf-spin-if" title="pf-spin" hidden></iframe>' +
       '<form class="pf-spin__f" method="post" action="/contact#pf-spin" target="pf-spin-if" accept-charset="UTF-8" novalidate>' +
