@@ -144,8 +144,8 @@
         }
       },
       "block_order": [
-        "slide_2",
         "slide_1212",
+        "slide_2",
         "slide_xmas_2026",
         "slide_bogo",
         "slide_uu_dai_bac",
@@ -1209,8 +1209,8 @@
     "pf_story",
     "pf_why",
     "pf_cat_tiles",
-    "pf_deal_hook",
     "pf_sale_1212",
+    "pf_deal_hook",
     "pf_bogo",
     "pf_sale_1010",
     "pf_promo_banner",
