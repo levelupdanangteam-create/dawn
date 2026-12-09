@@ -333,7 +333,9 @@
         "more_link": "",
         "columns_desktop": 6,
         "padding_top": 24,
-        "padding_bottom": 40
+        "padding_bottom": 40,
+        "heading_mobile": "TIỆC SALE 12.12",
+        "subheading_mobile": "12.12 SĂN DEAL THẢ GA – GOM MÓN NGON, GIÁ CỰC ĐÃ!"
       }
     }
   },
@@ -350,4 +352,3 @@
     "pf_combo"
   ]
 }
-
