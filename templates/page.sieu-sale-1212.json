@@ -1,0 +1,29 @@
+{
+  "sections": {
+    "main": {
+      "type": "pf-sale-1212",
+      "settings": {
+        "layout": "grid",
+        "collection": "sieu-sale-12-12",
+        "include_bogo": true,
+        "bogo_collection": "mua-1-tang-1",
+        "heading": "SIÊU SALE NGÀY ĐÔI 12.12",
+        "subheading": "Từ 9/12 đến 15/12 – số lượng có hạn, chốt ngay kẻo hết",
+        "show_countdown": true,
+        "countdown_label": "Kết thúc sau",
+        "countdown_end": "2026-12-15T23:59:59+01:00",
+        "hide_after_end": true,
+        "view_all_label": "Xem tất cả",
+        "view_all_link": "",
+        "more_label": "Xem thêm các sản phẩm khác",
+        "more_link": "",
+        "columns_desktop": 6,
+        "padding_top": 24,
+        "padding_bottom": 48
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

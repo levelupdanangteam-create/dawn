@@ -1,0 +1,324 @@
+{%- comment -%}
+  "SIÊU SALE NGÀY ĐÔI 12.12" (09/12): dựng từ section Mua 1 tặng 1 (pf-bogo).
+  Gộp 2 nguồn trong 1 hàng: danh mục 12.12 (sản phẩm tag 12.12, thẻ pf-flash-card) + danh mục Mua 1 tặng 1 (thẻ pf-bogo-card, nút thêm 2 → discount 1+1 tự trừ).
+  Đồng hồ đếm ngược tới countdown_end; qua mốc đó cả section tự ẩn (JS).
+{%- endcomment -%}
+{%- assign vi = false -%}{%- if request.locale.iso_code == 'vi' -%}{%- assign vi = true -%}{%- endif -%}
+{%- assign pf_page = false -%}
+{%- if section.settings.layout == 'grid' -%}{%- assign pf_page = true -%}
+{%- elsif section.settings.layout != 'slider' and template.name == 'page' -%}{%- assign pf_page = true -%}{%- endif -%}
+{%- assign pf_col = section.settings.collection -%}
+{%- if pf_col == blank -%}{%- assign pf_col = collections['sieu-sale-12-12'] -%}{%- endif -%}
+{%- assign pf_bcol = section.settings.bogo_collection -%}
+{%- if pf_bcol == blank -%}{%- assign pf_bcol = collections['mua-1-tang-1'] -%}{%- endif -%}
+{%- assign pf_all = section.settings.view_all_link | default: '/pages/sieu-sale-12-12' -%}
+
+<div id="pf-s12-{{ section.id }}" class="pf-simple pf-bogo pf-s12{% if pf_page %} pf-bogo--page{% endif %}"{% if section.settings.hide_after_end %} data-hide-after{% endif %} style="padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px;">
+  <div class="page-width pf-simple__full">
+    <div class="pf-bogo__box" style="--cols: {{ section.settings.columns_desktop }};">
+      <div class="pf-simple__head">
+        <div class="pf-bogo__title-wrap">
+          <span class="pf-bogo__pill" aria-hidden="true">12.12</span>
+          <h2 class="pf-bogo__title pf-simple__title">{% render 'pf-tr', s: section.settings.heading %}</h2>
+        </div>
+        {%- if section.settings.show_countdown -%}
+          <div class="pf-bogo__timer" data-pf-bogo-timer{% if section.settings.countdown_end != blank %} data-end="{{ section.settings.countdown_end | escape }}"{% endif %} hidden>
+            <span class="pf-bogo__timer-label">{% render 'pf-tr', s: section.settings.countdown_label %}</span>
+            <b data-d>0</b><span class="pf-bogo__unit">{% if vi %}ngày{% else %}d{% endif %}</span>
+            <b data-h>00</b><span class="pf-bogo__colon" aria-hidden="true">:</span><b data-m>00</b><span class="pf-bogo__colon" aria-hidden="true">:</span><b data-s>00</b>
+          </div>
+        {%- endif -%}
+        {%- if pf_page == false and section.settings.view_all_label != blank -%}
+          <a class="pf-simple__all" href="{{ pf_all }}">{% render 'pf-tr', s: section.settings.view_all_label %}</a>
+        {%- endif -%}
+      </div>
+      {%- if section.settings.subheading != blank -%}<p class="pf-simple__sub">{% render 'pf-tr', s: section.settings.subheading %}</p>{%- endif -%}
+
+      <div class="pf-simple__slider">
+        <button type="button" class="pf-simple__arrow pf-simple__arrow--prev" aria-label="{% if vi %}Trước{% else %}Previous{% endif %}" disabled><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <div class="pf-ex__grid pf-simple__track" data-pf-sl-track>
+          {%- assign pf_seen = ',' -%}
+          {%- if pf_col != blank -%}
+            {%- for p in pf_col.products limit: 100 -%}
+              {%- assign pf_k = ',' | append: p.id | append: ',' -%}
+              {%- unless pf_seen contains pf_k -%}
+                {%- assign pf_seen = pf_seen | append: p.id | append: ',' -%}
+                {%- render 'pf-flash-card', p: p, section_id: section.id, hidden: false -%}
+              {%- endunless -%}
+            {%- endfor -%}
+          {%- endif -%}
+          {%- if section.settings.include_bogo and pf_bcol != blank -%}
+            {%- for p in pf_bcol.products limit: 100 -%}
+              {%- assign pf_k = ',' | append: p.id | append: ',' -%}
+              {%- unless pf_seen contains pf_k -%}
+                {%- assign pf_seen = pf_seen | append: p.id | append: ',' -%}
+                {%- render 'pf-bogo-card', p: p, want: '', section_id: section.id, vi: vi -%}
+              {%- endunless -%}
+            {%- endfor -%}
+          {%- endif -%}
+        </div>
+        <button type="button" class="pf-simple__arrow pf-simple__arrow--next" aria-label="{% if vi %}Sau{% else %}Next{% endif %}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+      </div>
+
+      {%- if pf_page and section.settings.more_label != blank -%}
+        <div class="pf-bogo__more-wrap">
+          <a class="pf-bogo__more" href="{{ section.settings.more_link | default: '/collections/all' }}">{% render 'pf-tr', s: section.settings.more_label %} <span aria-hidden="true">›</span></a>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+<style>
+  /* CSS thẻ + bố cục .pf-simple chép từ khối stylesheet của snippet pf-flash-card, gói trong section để không phụ thuộc file CSS gộp của Shopify (13/11) */
+#pf-s12-{{ section.id }} .pf-fs__card .pf-fs__price { flex-direction: row !important; align-items: baseline !important; flex-wrap: wrap; gap: .1rem .7rem; }
+#pf-s12-{{ section.id }} .pf-fs__card .pf-fs__row { flex: 1 1 auto; align-items: flex-start !important; }
+#pf-s12-{{ section.id }} .pf-fs__card .pf-fs__addform { width: 100%; margin: 1rem 0 0 !important; }
+#pf-s12-{{ section.id }} .pf-fs__card .pf-fs__add.pf-fs__add--text {
+    display: block !important; box-sizing: border-box; width: 100% !important; height: auto !important; margin: 0;
+    border: 1.5px solid #ffc61a !important; border-radius: 999px !important; background: #ffc61a !important; color: #14672f !important;
+    font-family: inherit; font-size: 1.4rem !important; font-weight: 700; line-height: 1.2; padding: .9rem .6rem !important;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; transition: background .15s ease;
+  }
+#pf-s12-{{ section.id }} .pf-fs__card .pf-fs__add.pf-fs__add--text:hover:not([disabled]) { background: #f5b400 !important; border-color: #f5b400 !important; color: #14672f !important; }
+#pf-s12-{{ section.id }} .pf-fs__card .pf-fs__add.pf-fs__add--text[disabled] { opacity: .85; cursor: default; }
+#pf-s12-{{ section.id }} .pf-fs__card > .pf-fs__add.pf-fs__add--text[disabled] { margin-top: 1rem; background: #b9b3a8 !important; border-color: #b9b3a8 !important; color: #fff !important; }
+#pf-s12-{{ section.id }} .pf-fs__card .pf-fs__add.pf-fs__add--text::after { content: none !important; }
+#pf-s12-{{ section.id }} .pf-fs__card .pf-fs__bar { margin-top: .9rem !important; }
+#pf-s12-{{ section.id }} { --g: #1e8541; --g-d: #14672f; --g-soft: #eef6f0; --line: #ececec; --ink: #2a2622; --mut: #8a8173; --r: #d62828; }
+#pf-s12-{{ section.id }} .pf-simple__full { max-width: none; padding-inline: clamp(1.6rem, 3vw, 4.8rem); }
+#pf-s12-{{ section.id }} .pf-simple__head { display: flex; align-items: center; gap: 1.2rem 2.4rem; flex-wrap: wrap; padding: 0 0 1.4rem; border-bottom: 1px solid var(--line); }
+#pf-s12-{{ section.id }} .pf-simple__head .pf-simple__title {
+    margin: 0; color: var(--g) !important; font-family: var(--font-heading-family, sans-serif) !important; font-weight: 900 !important;
+    font-size: clamp(2.4rem, 2.8vw, 3.4rem) !important; line-height: 1.15 !important; text-transform: none !important; letter-spacing: 0 !important; text-align: left;
+  }
+#pf-s12-{{ section.id }} .pf-simple__head .pf-simple__title::after { content: none !important; }
+#pf-s12-{{ section.id }} .pf-simple__all {
+    margin-left: auto; background: #fff; color: var(--g-d); border: 1.5px solid var(--g); text-decoration: none; font-size: 1.4rem; font-weight: 700;
+    padding: .8rem 2rem; border-radius: 999px; white-space: nowrap; transition: background .15s ease, color .15s ease;
+  }
+#pf-s12-{{ section.id }} .pf-simple__all:hover { background: var(--g); color: #fff; }
+#pf-s12-{{ section.id }} .pf-simple__sub { margin: 1rem 0 0; font-size: 1.4rem; color: var(--mut); }
+#pf-s12-{{ section.id }} .pf-simple__grid { display: grid; grid-template-columns: repeat(var(--cols, 6), minmax(0, 1fr)); gap: 1.2rem; margin-top: 1.6rem; }
+#pf-s12-{{ section.id }} .pf-simple__slider { position: relative; margin-top: 1.6rem; }
+#pf-s12-{{ section.id }} .pf-simple__track { --per: var(--cols, 6); --gap: 1.2rem; display: flex; gap: var(--gap); overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding: 0; }
+#pf-s12-{{ section.id }} .pf-simple__track::-webkit-scrollbar { display: none; }
+#pf-s12-{{ section.id }} .pf-simple__track > .pf-fs__card { flex: 0 0 calc((100% - (var(--per) - 1) * var(--gap)) / var(--per)); scroll-snap-align: start; }
+#pf-s12-{{ section.id }} .pf-simple__arrow {
+    position: absolute; top: 40%; z-index: 2; width: 4rem; height: 4rem; border-radius: 50%; border: 1px solid #e6e6e6; padding: 0; cursor: pointer;
+    display: grid; place-items: center; background: #fff; color: var(--ink); box-shadow: 0 2px 8px rgba(0,0,0,.12);
+  }
+#pf-s12-{{ section.id }} .pf-simple__arrow:hover { color: #fff; background: var(--g); border-color: var(--g); }
+#pf-s12-{{ section.id }} .pf-simple__arrow[disabled] { opacity: 0; pointer-events: none; }
+#pf-s12-{{ section.id }} .pf-simple__arrow--prev { left: -1rem; }
+#pf-s12-{{ section.id }} .pf-simple__arrow--next { right: -1rem; }
+#pf-s12-{{ section.id }} .pf-simple__more-wrap { text-align: center; margin-top: 2.4rem; }
+@keyframes pf-arrow-blink{
+    /* 02/12 tốc độ: chỉ đổi transform (chạy trên GPU), không đổi box-shadow mỗi khung hình */
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.12); }
+  }
+@media (prefers-reduced-motion: reduce) {
+#pf-s12-{{ section.id }} .pf-simple__arrow--next, #pf-s12-{{ section.id }} .pf-fs__arrow--next { animation: none !important; }
+}
+#pf-s12-{{ section.id }} .pf-simple__more {
+    display: inline-flex; align-items: center; gap: .6rem; cursor: pointer; font-family: inherit;
+    background: #fff; border: 1.5px solid var(--g); color: var(--g-d); font-weight: 700; font-size: 1.5rem;
+    padding: .9rem 2.6rem; border-radius: 999px; transition: background .15s ease, color .15s ease;
+  }
+#pf-s12-{{ section.id }} .pf-simple__more:hover { background: var(--g); color: #fff; }
+#pf-s12-{{ section.id }} .pf-s10__card--hidden { display: none !important; }
+#pf-s12-{{ section.id }} .is-expanded .pf-s10__card--hidden { display: flex !important; }
+#pf-s12-{{ section.id }} .pf-fs__card { display: flex; flex-direction: column; min-width: 0; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 1rem 1rem 1.1rem; overflow: visible; transform: none; box-shadow: none; }
+#pf-s12-{{ section.id }} .pf-fs__media { position: relative; display: block; aspect-ratio: 1 / 1; border-radius: 8px; overflow: hidden; background: #fff; }
+#pf-s12-{{ section.id }} .pf-fs__media img, #pf-s12-{{ section.id }} .pf-fs__media svg { width: 100%; height: 100%; object-fit: contain; display: block; transition: transform .3s ease; }
+#pf-s12-{{ section.id }} .pf-fs__card:hover .pf-fs__media img { transform: scale(1.04); }
+#pf-s12-{{ section.id }} .pf-fs__badge { position: absolute; top: .4rem; left: .4rem; background: #fdecec; color: var(--r); font-size: 1.2rem; font-weight: 700; line-height: 1; padding: .45rem .6rem; border-radius: 6px; }
+#pf-s12-{{ section.id }} .pf-fs__name { display: block; margin-top: 1rem; font-size: 1.5rem; line-height: 1.35; color: var(--ink); text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; }
+#pf-s12-{{ section.id }} .pf-fs__name:hover { color: var(--g); }
+#pf-s12-{{ section.id }} .pf-fs__row { display: flex; margin-top: .6rem; }
+#pf-s12-{{ section.id }} .pf-fs__price { display: flex; min-width: 0; }
+#pf-s12-{{ section.id }} .pf-fs__now { font-size: 2rem; font-weight: 800; color: var(--g); line-height: 1.2; white-space: nowrap; }
+#pf-s12-{{ section.id }} .pf-fs__was { font-size: 1.3rem; color: var(--mut); line-height: 1.3; white-space: nowrap; }
+#pf-s12-{{ section.id }} .pf-fs__bar { position: relative; height: 2rem; border-radius: 999px; background: var(--g-soft); overflow: hidden; }
+#pf-s12-{{ section.id }} .pf-fs__bar i { position: absolute; inset: 0 auto 0 0; border-radius: 999px; background: #cfe8d6; }
+#pf-s12-{{ section.id }} .pf-fs__bar span { position: relative; display: block; text-align: center; font-size: 1.2rem; font-weight: 700; line-height: 2rem; color: var(--g-d); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 .6rem; }
+#pf-s12-{{ section.id }} .pf-fs__bar--out { background: #f0f0f0; }
+#pf-s12-{{ section.id }} .pf-fs__bar--out i { background: #e0e0e0; }
+#pf-s12-{{ section.id }} .pf-fs__bar--out span { color: var(--mut); }
+@media (min-width: 1600px) {
+#pf-s12-{{ section.id }} .pf-simple__grid { gap: 1.6rem; }
+}
+@media (max-width: 1199px) {
+#pf-s12-{{ section.id }} .pf-simple__grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+#pf-s12-{{ section.id }} .pf-simple__track { --per: 5; }
+}
+@media (max-width: 989px) {
+#pf-s12-{{ section.id }} .pf-simple__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#pf-s12-{{ section.id }} .pf-simple__track { --per: 4; }
+}
+@media (max-width: 749px) {
+#pf-s12-{{ section.id }} .pf-simple__head { padding: 0 0 1rem; gap: .8rem 1rem; }
+#pf-s12-{{ section.id }} .pf-simple__head .pf-simple__title { font-size: 2.1rem !important; }
+#pf-s12-{{ section.id }} .pf-simple__all { font-size: 1.2rem; padding: .5rem 1.2rem; }
+#pf-s12-{{ section.id }} .pf-simple__sub { margin: .8rem 0 0; font-size: 1.25rem; }
+#pf-s12-{{ section.id }} .pf-simple__grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: .8rem !important; margin-top: 1.2rem; }
+#pf-s12-{{ section.id }} .pf-simple__slider { margin-top: 1.2rem; }
+#pf-s12-{{ section.id }} .pf-simple__track { --per: 2.3; --gap: .8rem; }
+#pf-s12-{{ section.id }} .pf-simple__arrow { top: 34%; width: 3.4rem; height: 3.4rem; box-shadow: 0 2px 10px rgba(0,0,0,.22); }
+#pf-s12-{{ section.id }} .pf-simple__arrow svg { width: 16px; height: 16px; }
+#pf-s12-{{ section.id }} .pf-simple__arrow--prev { left: .2rem; }
+#pf-s12-{{ section.id }} .pf-simple__arrow--next { right: .2rem; }
+#pf-s12-{{ section.id }} .pf-simple__arrow--next:not([disabled]) { background: #ffc61a; border-color: #ffc61a; color: #14672f; animation: pf-arrow-blink 1.3s ease-in-out 3; /* 02/12: nhấp nháy 3 lần rồi dừng (chạy mãi làm trang nặng) */ }
+#pf-s12-{{ section.id }} .pf-fs__card { padding: .7rem .7rem .8rem; }
+#pf-s12-{{ section.id }} .pf-fs__badge { font-size: 1.05rem; padding: .35rem .45rem; }
+#pf-s12-{{ section.id }} .pf-fs__name { font-size: 1.3rem; margin-top: .7rem; }
+#pf-s12-{{ section.id }} .pf-fs__now { font-size: 1.6rem; }
+#pf-s12-{{ section.id }} .pf-fs__was { font-size: 1.15rem; }
+#pf-s12-{{ section.id }} .pf-fs__bar { height: 1.8rem; }
+#pf-s12-{{ section.id }} .pf-fs__bar span { font-size: 1.05rem; line-height: 1.8rem; }
+}
+@media (max-width: 749px) {
+#pf-s12-{{ section.id }} .pf-fs__card .pf-fs__add.pf-fs__add--text { font-size: 1.2rem !important; padding: .75rem .4rem !important; }
+#pf-s12-{{ section.id }} .pf-fs__card .pf-fs__addform { margin-top: .8rem !important; }
+}
+  /* Riêng section Mua 1 tặng 1 */
+  #pf-s12-{{ section.id }} .pf-simple__head { gap: 1rem 1.6rem; }
+  #pf-s12-{{ section.id }} .pf-bogo__title-wrap { display: inline-flex; align-items: center; gap: 1.2rem; min-width: 0; }
+  #pf-s12-{{ section.id }} .pf-simple__head { flex-wrap: nowrap; }
+  #pf-s12-{{ section.id }} .pf-bogo__title { white-space: nowrap; }
+  #pf-s12-{{ section.id }} .pf-bogo__timer { flex: 0 0 auto; }
+  @media (max-width: 989px) { #pf-s12-{{ section.id }} .pf-simple__head { flex-wrap: wrap; } #pf-s12-{{ section.id }} .pf-bogo__title { white-space: normal; } }
+  #pf-s12-{{ section.id }} .pf-bogo__pill {
+    flex: 0 0 auto; display: inline-grid; place-items: center; min-width: 4.6rem; height: 4.6rem; padding: 0 .8rem; box-sizing: border-box;
+    border-radius: 999px; background: #d62828; color: #fff; font-weight: 900; font-size: 1.8rem; line-height: 1; box-shadow: 0 4px 12px rgba(214, 40, 40, .28);
+  }
+  #pf-s12-{{ section.id }} .pf-bogo__timer { display: inline-flex; align-items: center; gap: .4rem; }
+  #pf-s12-{{ section.id }} .pf-bogo__timer[hidden] { display: none !important; }
+  #pf-s12-{{ section.id }} .pf-bogo__timer [hidden] { display: none !important; }
+  #pf-s12-{{ section.id }} .pf-bogo__timer-label { font-size: 1.4rem; font-weight: 600; color: var(--mut); margin-right: .3rem; white-space: nowrap; }
+  #pf-s12-{{ section.id }} .pf-bogo__timer b {
+    min-width: 3.4rem; text-align: center; background: #d62828; color: #fff; border-radius: 8px;
+    font-size: 1.7rem; font-weight: 800; line-height: 1; padding: .6rem .45rem; font-variant-numeric: tabular-nums;
+  }
+  #pf-s12-{{ section.id }} .pf-bogo__unit { font-size: 1.3rem; font-weight: 700; color: #d62828; margin: 0 .3rem 0 0; }
+  #pf-s12-{{ section.id }} .pf-bogo__colon { font-size: 1.7rem; font-weight: 800; color: #d62828; }
+  #pf-s12-{{ section.id }} .pf-bogo__badge { background: #d62828 !important; color: #fff !important; }
+  #pf-s12-{{ section.id }} .pf-bogo__variant { display: block; margin-top: .2rem; font-size: 1.25rem; color: var(--mut); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #pf-s12-{{ section.id }} .pf-simple__track { --per: var(--cols, 6); }
+  /* Trang riêng: lưới hiện hết sản phẩm */
+  #pf-s12-{{ section.id }}.pf-bogo--page .pf-simple__track { display: grid; grid-template-columns: repeat(var(--cols, 6), minmax(0, 1fr)); gap: 1.2rem; overflow: visible; scroll-snap-type: none; }
+  #pf-s12-{{ section.id }}.pf-bogo--page .pf-simple__track > .pf-fs__card { flex: none; }
+  #pf-s12-{{ section.id }}.pf-bogo--page .pf-simple__arrow { display: none !important; }
+  #pf-s12-{{ section.id }} .pf-bogo__more-wrap { display: flex; justify-content: center; margin-top: 2.6rem; }
+  #pf-s12-{{ section.id }} .pf-bogo__more {
+    display: inline-flex; align-items: center; gap: .6rem; background: #ffc61a; color: #14672f; text-decoration: none;
+    font-size: 1.6rem; font-weight: 800; padding: 1.2rem 3.2rem; border-radius: 999px; box-shadow: 0 6px 16px rgba(0, 0, 0, .12); line-height: 1.35;
+    transition: background .15s ease, transform .15s ease;
+  }
+  #pf-s12-{{ section.id }} .pf-bogo__more:hover { background: #f5b400; transform: translateY(-1px); }
+  #pf-s12-{{ section.id }} .pf-bogo__more span { font-size: 2rem; line-height: 1; }
+  @media (max-width: 1199px) {
+    #pf-s12-{{ section.id }} .pf-simple__track { --per: 5; }
+    #pf-s12-{{ section.id }}.pf-bogo--page .pf-simple__track { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  }
+  @media (max-width: 989px) {
+    #pf-s12-{{ section.id }} .pf-simple__track { --per: 4; }
+    #pf-s12-{{ section.id }}.pf-bogo--page .pf-simple__track { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 749px) {
+    #pf-s12-{{ section.id }} .pf-simple__track { --per: 2.3; }
+    #pf-s12-{{ section.id }}.pf-bogo--page .pf-simple__track { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: .8rem !important; overflow: visible !important; }
+    #pf-s12-{{ section.id }}.pf-bogo--page .pf-simple__track > .pf-fs__card { flex: none !important; }
+    /* 01/12: tiêu đề và nút Xem tất cả chung 1 hàng; đồng hồ (nếu có) xuống hàng dưới */
+    #pf-s12-{{ section.id }} .pf-bogo__title-wrap { flex: 1 1 0; min-width: 0; gap: .6rem; }
+    #pf-s12-{{ section.id }} .pf-bogo__timer { order: 3; flex: 1 1 100%; }
+    #pf-s12-{{ section.id }} .pf-simple__all { flex: 0 0 auto; }
+    #pf-s12-{{ section.id }} .pf-bogo__pill { min-width: 3.2rem; height: 3.2rem; font-size: 1.3rem; }
+    #pf-s12-{{ section.id }} .pf-simple__head h2.pf-bogo__title { font-size: clamp(1.4rem, 4.6vw, 1.9rem) !important; white-space: nowrap; }
+    #pf-s12-{{ section.id }} .pf-bogo__timer { gap: .25rem; }
+    #pf-s12-{{ section.id }} .pf-bogo__timer-label { font-size: 1.1rem; margin-right: .1rem; }
+    #pf-s12-{{ section.id }} .pf-bogo__timer b { min-width: 2.6rem; font-size: 1.3rem; padding: .4rem .3rem; border-radius: 6px; }
+    #pf-s12-{{ section.id }} .pf-bogo__unit { font-size: 1.1rem; }
+    #pf-s12-{{ section.id }} .pf-bogo__colon { font-size: 1.3rem; }
+    #pf-s12-{{ section.id }} .pf-bogo__variant { font-size: 1.1rem; }
+    #pf-s12-{{ section.id }} .pf-bogo__more { width: 100%; justify-content: center; font-size: 1.45rem; padding: 1.1rem 1.6rem; }
+  }
+</style>
+
+<script>
+  (function () {
+    var root = document.getElementById('pf-s12-{{ section.id }}');
+    if (!root) return;
+
+    /* Đồng hồ đếm ngược tới "Thời điểm kết thúc" (mặc định hết 30/11); qua mốc thì ẩn */
+    var timer = root.querySelector('[data-pf-bogo-timer]');
+    if (timer && timer.getAttribute('data-end')) {
+      var end = new Date(timer.getAttribute('data-end'));
+      if (!isNaN(end)) {
+        var d = timer.querySelector('[data-d]'), du = timer.querySelector('.pf-bogo__unit');
+        var h = timer.querySelector('[data-h]'), m = timer.querySelector('[data-m]'), s = timer.querySelector('[data-s]');
+        var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+        var iv;
+        var tick = function () {
+          var left = Math.floor((end - new Date()) / 1000);
+          if (left <= 0) { timer.hidden = true; clearInterval(iv); if (root.hasAttribute('data-hide-after')) root.hidden = true; return; }
+          var days = Math.floor(left / 86400);
+          d.hidden = du.hidden = days < 1;
+          d.textContent = days;
+          left = left % 86400;
+          h.textContent = pad(Math.floor(left / 3600));
+          m.textContent = pad(Math.floor(left % 3600 / 60));
+          s.textContent = pad(left % 60);
+        };
+        timer.hidden = false;
+        tick();
+        iv = setInterval(tick, 1000);
+      }
+    }
+
+    /* Hàng trượt ngang: nút trước/sau (trang chủ) */
+    var track = root.querySelector('[data-pf-sl-track]');
+    var prev = root.querySelector('.pf-simple__arrow--prev'), next = root.querySelector('.pf-simple__arrow--next');
+    if (track && prev && next && !root.classList.contains('pf-bogo--page')) {
+      var step = function () {
+        var c = track.querySelector('.pf-fs__card'); var gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+        if (!c) return track.clientWidth;
+        var w = c.getBoundingClientRect().width + gap;
+        return w * Math.max(1, Math.floor(track.clientWidth / w));
+      };
+      var update = function () { var max = track.scrollWidth - track.clientWidth - 2; prev.disabled = track.scrollLeft <= 2; next.disabled = track.scrollLeft >= max; };
+      prev.addEventListener('click', function () { track.scrollBy({ left: -step() }); });
+      next.addEventListener('click', function () { track.scrollBy({ left: step() }); });
+      var t; track.addEventListener('scroll', function () { clearTimeout(t); t = setTimeout(update, 60); }, { passive: true });
+      window.addEventListener('resize', update); window.addEventListener('load', update); update();
+    }
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Siêu sale 12.12",
+  "tag": "section",
+  "settings": [
+    { "type": "select", "id": "layout", "label": "Kiểu hiển thị", "default": "auto", "options": [ { "value": "auto", "label": "Tự động (trang chủ: hàng trượt; trang riêng: lưới)" }, { "value": "slider", "label": "Hàng trượt ngang" }, { "value": "grid", "label": "Lưới hiện hết" } ] },
+    { "type": "collection", "id": "collection", "label": "Danh mục sale 12.12", "info": "Để trống = danh mục 'sieu-sale-12-12' (sản phẩm tag 12.12)." },
+    { "type": "checkbox", "id": "include_bogo", "label": "Gộp sản phẩm Mua 1 tặng 1", "default": true },
+    { "type": "collection", "id": "bogo_collection", "label": "Danh mục Mua 1 tặng 1", "info": "Để trống = 'mua-1-tang-1'." },
+    { "type": "text", "id": "heading", "label": "Tiêu đề", "default": "SIÊU SALE NGÀY ĐÔI 12.12" },
+    { "type": "text", "id": "subheading", "label": "Mô tả ngắn", "default": "" },
+    { "type": "checkbox", "id": "show_countdown", "label": "Hiện đồng hồ đếm ngược", "default": true },
+    { "type": "text", "id": "countdown_label", "label": "Chữ cạnh đồng hồ", "default": "Kết thúc sau" },
+    { "type": "text", "id": "countdown_end", "label": "Thời điểm kết thúc", "default": "2026-12-15T23:59:59+01:00" },
+    { "type": "checkbox", "id": "hide_after_end", "label": "Tự ẩn section khi hết giờ", "default": true },
+    { "type": "text", "id": "view_all_label", "label": "Chữ nút Xem tất cả (trang chủ)", "default": "Xem tất cả" },
+    { "type": "url", "id": "view_all_link", "label": "Link nút Xem tất cả (để trống = trang Siêu sale 12.12)" },
+    { "type": "text", "id": "more_label", "label": "Nút cuối trang riêng", "default": "Xem thêm các sản phẩm khác" },
+    { "type": "url", "id": "more_link", "label": "Link nút cuối trang (để trống = tất cả sản phẩm)" },
+    { "type": "range", "id": "columns_desktop", "min": 3, "max": 6, "step": 1, "label": "Số thẻ / hàng (desktop)", "default": 6 },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Khoảng cách trên", "default": 40 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Khoảng cách dưới", "default": 40 }
+  ],
+  "presets": [ { "name": "Siêu sale 12.12" } ]
+}
+{% endschema %}
