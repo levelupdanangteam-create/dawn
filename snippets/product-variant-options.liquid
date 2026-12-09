@@ -20,7 +20,9 @@
   assign product_form_id = 'product-form-' | append: section.id
 -%}
 
+{%- capture pf_nl_id -%}{%- render 'pf-no-le', p: product -%}{%- endcapture -%}
 {%- for value in option.values -%}
+  {%- if pf_nl_id != blank -%}{%- assign pf_nl_t = value | downcase -%}{%- if pf_nl_t contains 'lẻ' -%}{%- continue -%}{%- endif -%}{%- endif -%}
   {%- liquid
     assign swatch_focal_point = null
     if value.swatch.image

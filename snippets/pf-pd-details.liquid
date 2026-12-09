@@ -73,7 +73,9 @@
         <div class="pf-hl__row" role="row">
           <span class="pf-hl__k" role="rowheader">{% if vi %}Quy cách{% else %}Pack options{% endif %}</span>
           <span class="pf-hl__v pf-hl__pills" role="cell">
+            {%- capture pf_nl_id -%}{%- render 'pf-no-le', p: product -%}{%- endcapture -%}
             {%- for pv in product.variants -%}
+              {%- if pf_nl_id != blank -%}{%- assign pf_nl_t = pv.title | downcase -%}{%- if pf_nl_t contains 'lẻ' -%}{%- continue -%}{%- endif -%}{%- endif -%}
               <span class="pf-hl__pill{% unless pv.available %} is-out{% endunless %}">{{ pv.title }} · <b>{{ pv.price | money }}</b></span>
             {%- endfor -%}
           </span>

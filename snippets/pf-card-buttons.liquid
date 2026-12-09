@@ -9,7 +9,8 @@
   {%- if product.available -%}
     {%- assign pf_add_id = 'pf-add-' | append: section_id | append: '-' | append: product.id -%}
     {%- form 'product', product, id: pf_add_id, class: 'pf-card-actions__form' -%}
-      <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+      {%- capture pf_nl_id -%}{%- render 'pf-no-le', p: product -%}{%- endcapture -%}
+      <input type="hidden" name="id" value="{% if pf_nl_id != blank %}{{ pf_nl_id | strip }}{% else %}{{ product.selected_or_first_available_variant.id }}{% endif %}">
       <button type="submit" class="pf-btn-cart">{% if request.locale.iso_code == 'vi' %}Thêm vào giỏ{% else %}Add to cart{% endif %}</button>
     {%- endform -%}
   {%- else -%}

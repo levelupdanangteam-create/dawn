@@ -7,6 +7,19 @@
 {%- endcomment -%}
 {%- liquid
   assign v = p.selected_or_first_available_variant
+  capture pf_nl_id
+    render 'pf-no-le', p: p
+  endcapture
+  assign pf_nl_id = pf_nl_id | strip
+  if pf_nl_id != blank
+    for pv in p.variants
+      assign pv_id = pv.id | append: ''
+      if pv_id == pf_nl_id
+        assign v = pv
+        break
+      endif
+    endfor
+  endif
   assign pf_gm = gift_min | default: 100
   assign vi = false
   if request.locale.iso_code == 'vi'

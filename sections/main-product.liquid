@@ -80,6 +80,12 @@
         <div class="grid__item product__media-wrapper">
           {% render 'product-media-gallery', variant_images: variant_images %}
           {% render 'pf-variant-image-sync' %}
+          {%- capture pf_nl_id -%}{%- render 'pf-no-le', p: product -%}{%- endcapture -%}
+          {%- assign pf_nl_id = pf_nl_id | strip -%}
+          {%- assign pf_nl_t = product.selected_or_first_available_variant.title | downcase -%}
+          {%- if pf_nl_id != blank and pf_nl_t contains 'lẻ' -%}
+            <script>(function(){try{var u=new URL(location.href);u.searchParams.set('variant','{{ pf_nl_id }}');location.replace(u.toString());}catch(e){}})();</script>
+          {%- endif -%}
         </div>
         <div class="product__info-wrapper grid__item{% if settings.page_width > 1400 and section.settings.media_size == "small" %} product__info-wrapper--extra-padding{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
           <section
