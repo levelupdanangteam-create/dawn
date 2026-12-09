@@ -80,6 +80,18 @@
     {%- elsif pct > 0 -%}
       <span class="pf-fs__badge">-{{ pct }}%</span>
     {%- endif -%}
+    {%- comment -%} Nhãn "Only 12.12" cho hàng mới chỉ mở bán dịp 12.12 (tag 12.12, trừ 4 món mồi). Tự ẩn sau 23:59 15/12/2026 giờ Praha. {%- endcomment -%}
+    {%- liquid
+      assign pf_o12 = false
+      assign pf_now = 'now' | date: '%s' | plus: 0
+      if p.tags contains '12.12' and pf_now < 1797375599
+        assign pf_o12_bait = 'banh-da-nem-tho-ha-250g-x-50-goi,ca-du-gion-tẩm-vị-gion-tan-rom-rốp-sieu-ngon,canh-chua-isoup,chinsu-pho-story-truyen-thong-nuoc-trong' | split: ','
+        unless pf_o12_bait contains p.handle
+          assign pf_o12 = true
+        endunless
+      endif
+    -%}
+    {%- if pf_o12 -%}<span class="pf-fs__o12{% if is_gift or pct > 0 %} pf-fs__o12--2{% endif %}">Only 12.12</span>{%- endif -%}
   </a>
 
   <a class="pf-fs__name" href="{{ p.url }}" title="{{ p.title | escape }}">{% render 'pf-short-title', title: p.title %}</a>
@@ -180,6 +192,9 @@
   .pf-simple .pf-fs__media { position: relative; display: block; aspect-ratio: 1 / 1; border-radius: 8px; overflow: hidden; background: #fff; }
   .pf-simple .pf-fs__media img, .pf-simple .pf-fs__media svg { width: 100%; height: 100%; object-fit: contain; display: block; transition: transform .3s ease; }
   .pf-simple .pf-fs__card:hover .pf-fs__media img { transform: scale(1.04); }
+  .pf-fs__o12 { position: absolute; z-index: 2; top: .4rem; left: .4rem; background: linear-gradient(90deg,#e30613,#ff6a00); color: #fff; font-size: 1.1rem; font-weight: 800; letter-spacing: .02em; line-height: 1; padding: .4rem .6rem; border-radius: 6px; box-shadow: 0 2px 6px rgba(227,6,19,.3); white-space: nowrap; }
+  .pf-fs__o12--2 { top: 3rem; }
+  @media (max-width: 749px) { .pf-fs__o12 { font-size: .95rem; padding: .32rem .45rem; } .pf-fs__o12--2 { top: 2.5rem; } }
   .pf-simple .pf-fs__badge { position: absolute; top: .4rem; left: .4rem; background: #fdecec; color: var(--r); font-size: 1.2rem; font-weight: 700; line-height: 1; padding: .45rem .6rem; border-radius: 6px; }
   .pf-simple .pf-fs__name { display: block; margin-top: 1rem; font-size: 1.5rem; line-height: 1.35; color: var(--ink); text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; }
   .pf-simple .pf-fs__name:hover { color: var(--g); }
