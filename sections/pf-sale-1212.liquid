@@ -244,6 +244,11 @@
     #pf-s12-{{ section.id }} .pf-bogo__variant { font-size: 1.1rem; }
     #pf-s12-{{ section.id }} .pf-bogo__more { width: 100%; justify-content: center; font-size: 1.45rem; padding: 1.1rem 1.6rem; }
   }
+  /* 12.12: tiêu đề dài hơn "Mua 1 tặng 1" → mobile cho xuống dòng, không bị nút Xem tất cả che */
+  @media (max-width: 749px) {
+    #pf-s12-{{ section.id }} .pf-simple__head h2.pf-bogo__title { white-space: normal !important; font-size: clamp(1.6rem, 5vw, 2rem) !important; line-height: 1.2 !important; }
+    #pf-s12-{{ section.id }} .pf-bogo__pill { min-width: 4rem; font-size: 1.2rem; }
+  }
 </style>
 
 <script>
