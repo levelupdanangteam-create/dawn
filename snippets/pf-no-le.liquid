@@ -1,25 +1,31 @@
 {%- comment -%}
   Ẩn loại "Lẻ" (chỉ bán lốc/thùng) cho các sản phẩm trong danh sách dưới.
   Muốn bán lẻ lại: xoá handle khỏi danh sách. Thêm sản phẩm: thêm handle, cách nhau dấu phẩy.
-  Params: p (product). Output: id variant nên dùng (loại không phải "Lẻ", ưu tiên còn hàng);
+  Params: p (product). Output: id variant nên dùng (loại rẻ nhất không phải "Lẻ" còn hàng, thường là Lốc);
   rỗng nếu sản phẩm không nằm trong danh sách.
 {%- endcomment -%}
 {%- liquid
-  assign pf_nl_list = 'tra-c2-dua-luoi-bac-ha-455ml,tra-c2-chanh-tuyet-bac-ha-455ml,tra-xanh-c2-huong-dao-455ml,foco-tra-hoa-cuc,foco-chanh-day' | split: ','
+  assign pf_nl_list = 'tra-c2-dua-luoi-bac-ha-455ml,tra-c2-chanh-tuyet-bac-ha-455ml,tra-xanh-c2-huong-dao-455ml,foco-tra-hoa-cuc,foco-chanh-day,hong-tra-c2-vi-vai-455ml-x-24' | split: ','
   if pf_nl_list contains p.handle
     assign pf_nl_pick = blank
+    assign pf_nl_min = 99999999
+    assign pf_nl_any = blank
     for pv in p.variants
       assign t = pv.title | downcase | strip
       if t contains 'lẻ'
         continue
       endif
-      if pv.available
+      if pf_nl_any == blank
+        assign pf_nl_any = pv.id
+      endif
+      if pv.available and pv.price < pf_nl_min
         assign pf_nl_pick = pv.id
-        break
-      elsif pf_nl_pick == blank
-        assign pf_nl_pick = pv.id
+        assign pf_nl_min = pv.price
       endif
     endfor
+    if pf_nl_pick == blank
+      assign pf_nl_pick = pf_nl_any
+    endif
     echo pf_nl_pick
   endif
 -%}
