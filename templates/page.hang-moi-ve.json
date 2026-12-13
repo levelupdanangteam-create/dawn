@@ -1,0 +1,64 @@
+{
+  "sections": {
+    "main": {
+      "type": "pf-new-in",
+      "settings": {
+        "layout": "grid",
+        "products": [
+          "mien-good-suon-heo-60g-x-48-goi",
+          "mien-good-tom-yum-kung-vang-55g-x-48-goi",
+          "mien-good-ga-55g-x-48-goi",
+          "chinsu-sot-ga-chien-nuoc-mam-70g-x-60-goi",
+          "chinsu-xot-thit-nuong-70g-x-60-goi",
+          "chinsu-xot-thit-kho-70g-x-60-goi",
+          "barona-gia-vi-pho-ga-145g-x-40-goi",
+          "barona-gia-vi-lau-rieu-cua-230g-x-40-goi",
+          "barona-gia-vi-lau-bo-164g-x-40-goi",
+          "barona-gia-vi-lau-ga-180g-x-40-goi",
+          "barona-gia-vi-lau-nam-180g-x-40-goi",
+          "barona-gia-vi-muoi-kim-chi-180g-x-40-goi",
+          "banh-gao-an-vi-khoai-tay-pho-mai-nuong-103-6g-x-20-tui",
+          "banh-gao-an-vi-ngo-nuong-bo-120g-x-20-tui",
+          "banh-con-ca-bong-bang-mochi-com-xanh-dau-do-145g-x-12-tui",
+          "banh-con-ca-bong-bang-socola-dau-do-145g-x-12-tui",
+          "banh-bon-phu-mochi-com-dua-220g-x-8-hop",
+          "bot-bap",
+          "bot-gao-vinh-thuan-400gx20-cock-400gx50",
+          "cock-brand-bot-ngo-bot-nang-thai-400g-x-50-goi",
+          "sa-te-thuan-phat-85g-x-108-lo",
+          "mam-tom-bac-ngoc-lien-255g-x-24-lo",
+          "vianco-bot-ca-ri-500g-x-20-tui",
+          "ram-ha-tinh-banh-trang-cha-ram-500g-x-20-tap",
+          "mi-gau-cay-soi-det-82g-x-30-goi",
+          "mi-ba-mien-tom-su-chua-cay-bac-bo-75g-x-30-goi",
+          "mi-kim-chi-han-quoc",
+          "bun-bo-hue-hoang-gia-120g-x-18-goi",
+          "oh-ricey-hu-tieu-an-lien-bo-vien-70g-x-30-goi",
+          "oh-ricey-hu-tieu-an-lien-nam-vang-70g-x-30-goi",
+          "oh-ricey-hu-tieu-an-lien-goi-do-70g-x-30-goi",
+          "oh-ricey-hu-tieu-an-lien-vi-suon-heo-70g-x-30-goi",
+          "mien-good-vang-tomyum-55g-x-48-goi",
+          "mien-good-do-thit-bam-55g-x-48-goi",
+          "cung-dinh-pho-ga-79g-x-30-goi",
+          "cung-dinh-pho-bo-79g-x-30-goi",
+          "thanh-loc-bun-kho-soi-nho-bao-den-500g-x-40-goi"
+        ],
+        "pill": "MỚI",
+        "heading": "HÀNG MỚI VỀ",
+        "subheading": "Hơn 30 món mới vừa lên kệ – đặt ngay kẻo lỡ",
+        "show_countdown": false,
+        "countdown_label": "Kết thúc sau",
+        "hide_after_end": false,
+        "view_all_label": "Xem tất cả",
+        "view_all_link": "/pages/hang-moi-ve",
+        "more_label": "Xem thêm các sản phẩm khác",
+        "columns_desktop": 6,
+        "padding_top": 24,
+        "padding_bottom": 48
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}
