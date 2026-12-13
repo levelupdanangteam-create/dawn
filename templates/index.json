@@ -1253,7 +1253,7 @@
         "countdown_label": "Kết thúc sau",
         "hide_after_end": false,
         "view_all_label": "Xem tất cả",
-        "view_all_link": "/collections/all?sort_by=created-descending",
+        "view_all_link": "/pages/hang-moi-ve",
         "more_label": "Xem thêm các sản phẩm khác",
         "columns_desktop": 6,
         "padding_top": 40,
