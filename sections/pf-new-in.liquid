@@ -40,7 +40,7 @@
               {%- render 'pf-flash-card', p: p, section_id: section.id, hidden: false -%}
             {%- endfor -%}
           {%- elsif pf_col != blank -%}
-            {%- for p in pf_col.products limit: 50 -%}
+            {%- for p in pf_col.products limit: 100 -%}
               {%- render 'pf-flash-card', p: p, section_id: section.id, hidden: false -%}
             {%- endfor -%}
           {%- endif -%}
