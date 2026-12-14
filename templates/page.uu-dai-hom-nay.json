@@ -171,12 +171,102 @@
             "deal_price": "",
             "is_gift": false
           }
+        },
+        "hot_01": {
+          "type": "product",
+          "settings": {
+            "product": "canh-chua-isoup",
+            "deal_price": "",
+            "is_gift": false
+          }
+        },
+        "hot_02": {
+          "type": "product",
+          "settings": {
+            "product": "combo-an-liền",
+            "deal_price": "",
+            "is_gift": false
+          }
+        },
+        "hot_03": {
+          "type": "product",
+          "settings": {
+            "product": "combo-2-hu-ca-gia-tỏi-ớt-lang-chai-xưa",
+            "deal_price": "",
+            "is_gift": false
+          }
+        },
+        "hot_04": {
+          "type": "product",
+          "settings": {
+            "product": "ca-du-gion-tẩm-vị-gion-tan-rom-rốp-sieu-ngon",
+            "deal_price": "",
+            "is_gift": false
+          }
+        },
+        "hot_05": {
+          "type": "product",
+          "settings": {
+            "product": "banh-da-nem-tho-ha-250g-x-50-goi",
+            "deal_price": "",
+            "is_gift": false
+          }
+        },
+        "hot_06": {
+          "type": "product",
+          "settings": {
+            "product": "ca-phe-pho-sua-da-16gx-10-goi-x-60hop",
+            "deal_price": "",
+            "is_gift": false
+          }
+        },
+        "hot_07": {
+          "type": "product",
+          "settings": {
+            "product": "hat-nem-knor-900g-x-8-goi",
+            "deal_price": "",
+            "is_gift": false
+          }
+        },
+        "hot_08": {
+          "type": "product",
+          "settings": {
+            "product": "mắm-ruốc-xao-tom-thịt-an-liền-hao-cơm",
+            "deal_price": "",
+            "is_gift": false
+          }
+        },
+        "hot_09": {
+          "type": "product",
+          "settings": {
+            "product": "mỳ-quảng-hội-an-an-liền-cathifood-4-vị",
+            "deal_price": "",
+            "is_gift": false
+          }
+        },
+        "hot_10": {
+          "type": "product",
+          "settings": {
+            "product": "chip-oishi-ngo-80-goi-32g-x-80-goi-bich",
+            "deal_price": "",
+            "is_gift": false
+          }
         }
       },
       "block_order": [
         "product_Db8cPB",
         "product_77RH79",
         "product_R3UDyK",
+        "hot_01",
+        "hot_02",
+        "hot_03",
+        "hot_04",
+        "hot_05",
+        "hot_06",
+        "hot_07",
+        "hot_08",
+        "hot_09",
+        "hot_10",
         "stock_01",
         "stock_02",
         "stock_03",
