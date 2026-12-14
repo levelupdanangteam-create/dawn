@@ -1,6 +1,15 @@
 <!doctype html>
 <html class="js" lang="{{ request.locale.iso_code }}">
   <head>
+    {%- if template.name == '404' -%}
+      {%- comment -%} PF 14/12: đã tắt tiếng Đức/Anh → link cũ /de, /en, /it, /vi chuyển về bản tiếng Việt. Xoá khối này để bỏ chuyển hướng. {%- endcomment -%}
+      <script>
+        (function () {
+          var m = location.pathname.match(/^\/(de|en|it|vi)(\/.*)?$/i);
+          if (m) location.replace((m[2] || '/') + location.search + location.hash);
+        })();
+      </script>
+    {%- endif -%}
     {%- if template.name == 'index' -%}
       {%- comment -%} PF speed 16/11: trang chủ không hiển thị gì của Judge.me (chỉ dùng ở trang sản phẩm) → chặn file Judge.me tải ở trang chủ. Xoá khối này để bỏ chặn. {%- endcomment -%}
       <script>
