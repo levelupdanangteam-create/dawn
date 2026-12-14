@@ -40,9 +40,11 @@
               {%- render 'pf-flash-card', p: p, section_id: section.id, hidden: false -%}
             {%- endfor -%}
           {%- elsif pf_col != blank -%}
-            {%- for p in pf_col.products limit: 100 -%}
+            {%- paginate pf_col.products by 100 -%}
+            {%- for p in pf_col.products -%}
               {%- render 'pf-flash-card', p: p, section_id: section.id, hidden: false -%}
             {%- endfor -%}
+            {%- endpaginate -%}
           {%- endif -%}
         </div>
         <button type="button" class="pf-simple__arrow pf-simple__arrow--next" aria-label="{% if vi %}Sau{% else %}Next{% endif %}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
