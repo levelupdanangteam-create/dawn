@@ -12,6 +12,10 @@
       {%- assign pf_n = pf_n | plus: 1 -%}
       {%- assign base = u | split: '?' | first -%}
       <figure class="pf-tm__card"><img src="{{ base }}?width=800" loading="lazy" alt="Feedback khách hàng Phomifood {{ forloop.index }}"></figure>
+      {%- if section.settings.video_in_rows -%}{%- assign r = forloop.index | modulo: 3 -%}{%- if r == 0 -%}
+        {%- assign vi = forloop.index | divided_by: 3 | plus: 0 | minus: 1 | modulo: 5 | plus: 1 -%}
+        <figure class="pf-tm__card pf-tm__card--vid"><a class="pf-tm__vlink" href="/pages/feedback-khach-hang#fb-video-{{ vi }}" aria-label="Xem video feedback {{ vi }}"><img src="{{ 'pf-fb-video-' | append: vi | append: '.webp' | asset_url }}" loading="lazy" width="540" height="960" alt="Video feedback khách hàng Phomifood {{ vi }}"><span class="pf-tm__vplay" aria-hidden="true"></span></a></figure>
+      {%- endif -%}{%- endif -%}
     {%- endif -%}
   {%- endfor -%}
 {%- endcapture -%}
@@ -21,6 +25,10 @@
     {%- if u != blank -%}
       {%- assign base = u | split: '?' | first -%}
       <figure class="pf-tm__card"><img src="{{ base }}?width=800" loading="lazy" alt="Feedback khách hàng Phomifood"></figure>
+      {%- if section.settings.video_in_rows -%}{%- assign r = forloop.index | modulo: 3 -%}{%- if r == 0 -%}
+        {%- assign vi = forloop.index | divided_by: 3 | plus: 2 | minus: 1 | modulo: 5 | plus: 1 -%}
+        <figure class="pf-tm__card pf-tm__card--vid"><a class="pf-tm__vlink" href="/pages/feedback-khach-hang#fb-video-{{ vi }}" aria-label="Xem video feedback {{ vi }}"><img src="{{ 'pf-fb-video-' | append: vi | append: '.webp' | asset_url }}" loading="lazy" width="540" height="960" alt="Video feedback khách hàng Phomifood {{ vi }}"><span class="pf-tm__vplay" aria-hidden="true"></span></a></figure>
+      {%- endif -%}{%- endif -%}
     {%- endif -%}
   {%- endfor -%}
 {%- endcapture -%}
@@ -64,6 +72,13 @@
     background: var(--y); color: var(--g-d); font: 900 2.8rem/3.6rem Georgia, serif; text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,.08);
   }
   #pf-tm-{{ section.id }} .pf-tm__card img { display: block; height: 100%; width: auto; max-width: 52rem; object-fit: contain; border-radius: 10px; }
+  #pf-tm-{{ section.id }} .pf-tm__card--vid { padding: 0; overflow: hidden; border: 3px solid #fff; }
+  #pf-tm-{{ section.id }} .pf-tm__card--vid::before { display: none; }
+  #pf-tm-{{ section.id }} .pf-tm__vlink { position: relative; display: block; height: 100%; aspect-ratio: 3 / 4; }
+  #pf-tm-{{ section.id }} .pf-tm__card--vid img { width: 100%; height: 100%; max-width: none; object-fit: cover; border-radius: 15px; }
+  #pf-tm-{{ section.id }} .pf-tm__card--vid .pf-tm__vplay { width: 4.4rem; height: 4.4rem; transition: transform .15s ease; }
+  #pf-tm-{{ section.id }} .pf-tm__card--vid .pf-tm__vplay::after { border-width: .85rem 0 .85rem 1.35rem; }
+  #pf-tm-{{ section.id }} .pf-tm__vlink:hover .pf-tm__vplay { transform: translate(-50%, -50%) scale(1.1); }
 
   /* Ảnh bìa video → trang Feedback (chỉ tải ảnh, không tải video) */
   #pf-tm-{{ section.id }} .pf-tm__vid { display: inline-flex; align-items: center; gap: 1.4rem; margin-top: 1.8rem; padding: .8rem 2rem .8rem .8rem;
@@ -85,6 +100,9 @@
     #pf-tm-{{ section.id }} .pf-tm__vid { display: flex; margin-top: 1.4rem; }
     #pf-tm-{{ section.id }} .pf-tm__card { height: 10rem; padding: .7rem; border-radius: 14px; }
     #pf-tm-{{ section.id }} .pf-tm__card img { max-width: 32rem; }
+    #pf-tm-{{ section.id }} .pf-tm__card--vid { padding: 0; }
+    #pf-tm-{{ section.id }} .pf-tm__card--vid .pf-tm__vplay { width: 3.4rem; height: 3.4rem; }
+    #pf-tm-{{ section.id }} .pf-tm__card--vid .pf-tm__vplay::after { border-width: .65rem 0 .65rem 1.05rem; }
     #pf-tm-{{ section.id }} .pf-tm__track { gap: 1.1rem; }
     #pf-tm-{{ section.id }} .pf-tm__foot { display: block; margin-top: 2rem; padding-inline: clamp(1.6rem, 4vw, 5rem); }
     #pf-tm-{{ section.id }} .pf-tm__foot .pf-tm__btn { display: flex; justify-content: center; }
@@ -130,9 +148,9 @@
 
   {%- if pf_n > 0 -%}
     <div class="pf-tm__rows">
-      <div class="pf-tm__row"><div class="pf-tm__track">{{ pf_cards }}{{ pf_cards | replace: '<figure ', '<figure aria-hidden="true" ' }}</div></div>
+      <div class="pf-tm__row"><div class="pf-tm__track">{{ pf_cards }}{{ pf_cards | replace: '<figure ', '<figure aria-hidden="true" ' | replace: '<a class="pf-tm__vlink"', '<a tabindex="-1" class="pf-tm__vlink"' }}</div></div>
       {%- if pf_n > 2 -%}
-        <div class="pf-tm__row pf-tm__row--rev"><div class="pf-tm__track">{{ pf_cards_rev | replace: '<figure ', '<figure aria-hidden="true" ' }}{{ pf_cards_rev | replace: '<figure ', '<figure aria-hidden="true" ' }}</div></div>
+        <div class="pf-tm__row pf-tm__row--rev"><div class="pf-tm__track">{{ pf_cards_rev | replace: '<figure ', '<figure aria-hidden="true" ' | replace: '<a class="pf-tm__vlink"', '<a tabindex="-1" class="pf-tm__vlink"' }}{{ pf_cards_rev | replace: '<figure ', '<figure aria-hidden="true" ' | replace: '<a class="pf-tm__vlink"', '<a tabindex="-1" class="pf-tm__vlink"' }}</div></div>
       {%- endif -%}
     </div>
   {%- endif -%}
@@ -155,6 +173,7 @@
     { "type": "textarea", "id": "images", "label": "Ảnh feedback (mỗi dòng 1 link ảnh)" },
     { "type": "header", "content": "Ảnh bìa video" },
     { "type": "checkbox", "id": "show_video", "label": "Hiện ảnh bìa video", "default": true },
+    { "type": "checkbox", "id": "video_in_rows", "label": "Chèn ảnh bìa video xen kẽ vào dải ảnh chạy", "default": true },
     { "type": "image_picker", "id": "video_poster", "label": "Ảnh bìa (để trống = ảnh có sẵn)" },
     { "type": "text", "id": "video_title", "label": "Tiêu đề", "default": "Video khách mở hàng thật" },
     { "type": "text", "id": "video_sub", "label": "Dòng phụ", "default": "5 video feedback thật · bấm để xem" },
