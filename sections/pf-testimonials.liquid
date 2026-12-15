@@ -93,6 +93,21 @@
   #pf-tm-{{ section.id }} .pf-tm__vtxt b { font-size: 1.6rem; font-weight: 900; }
   #pf-tm-{{ section.id }} .pf-tm__vtxt small { font-size: 1.3rem; color: #5a5346; }
   #pf-tm-{{ section.id }} .pf-tm__vtxt em { font-style: normal; font-weight: 800; font-size: 1.35rem; color: #d33a2c; }
+  #pf-tm-{{ section.id }} .pf-tm__vtxt { text-decoration: none; color: inherit; }
+  #pf-tm-{{ section.id }} .pf-tm__vmore { display: none; }
+  @media screen and (min-width: 990px) {
+    #pf-tm-{{ section.id }} .pf-tm__head > div:first-child { flex: 1; min-width: 0; }
+    #pf-tm-{{ section.id }} .pf-tm__vid { display: flex; width: 100%; max-width: 86rem; gap: 2rem; padding: 1.2rem 1.6rem 1.2rem 1.2rem; }
+    #pf-tm-{{ section.id }} .pf-tm__vid > .pf-tm__vthumb { width: 9.6rem; }
+    #pf-tm-{{ section.id }} .pf-tm__vtxt b { font-size: 1.9rem; }
+    #pf-tm-{{ section.id }} .pf-tm__vtxt small { font-size: 1.4rem; }
+    #pf-tm-{{ section.id }} .pf-tm__vtxt em { font-size: 1.5rem; }
+    #pf-tm-{{ section.id }} .pf-tm__vmore { display: flex; gap: 1rem; margin-left: auto; }
+    #pf-tm-{{ section.id }} .pf-tm__vmore .pf-tm__vthumb { width: 7.6rem; transition: transform .15s ease; }
+    #pf-tm-{{ section.id }} .pf-tm__vmore .pf-tm__vthumb:hover { transform: translateY(-3px); }
+    #pf-tm-{{ section.id }} .pf-tm__vmore .pf-tm__vplay { width: 2.8rem; height: 2.8rem; }
+    #pf-tm-{{ section.id }} .pf-tm__vmore .pf-tm__vplay::after { border-width: .55rem 0 .55rem .9rem; }
+  }
 
   @media screen and (max-width: 749px) {
     #pf-tm-{{ section.id }} .pf-tm__head { display: block; text-align: left; }
@@ -124,21 +139,26 @@
         {%- if section.settings.subheading != blank -%}<p class="pf-tm__sub">{{ section.settings.subheading }}</p>{%- endif -%}
         {%- if section.settings.show_video -%}
           {%- assign pf_vlink = section.settings.video_link | default: '/pages/feedback-khach-hang#fb-video-3' -%}
-          <a class="pf-tm__vid" href="{{ pf_vlink }}">
-            <span class="pf-tm__vthumb">
+          <div class="pf-tm__vid">
+            <a class="pf-tm__vthumb" href="{{ pf_vlink }}" aria-label="Xem video feedback">
               {%- if section.settings.video_poster != blank -%}
                 <img src="{{ section.settings.video_poster | image_url: width: 240 }}" loading="lazy" width="120" height="213" alt="Video feedback khách hàng Phomifood">
               {%- else -%}
                 <img src="{{ 'pf-fb-video-3.webp' | asset_url }}" loading="lazy" width="120" height="213" alt="Video feedback khách hàng Phomifood">
               {%- endif -%}
               <span class="pf-tm__vplay" aria-hidden="true"></span>
-            </span>
-            <span class="pf-tm__vtxt">
+            </a>
+            <a class="pf-tm__vtxt" href="{{ pf_vlink }}">
               <b>{{ section.settings.video_title }}</b>
               {%- if section.settings.video_sub != blank -%}<small>{{ section.settings.video_sub }}</small>{%- endif -%}
               <em>▶ Xem video</em>
+            </a>
+            <span class="pf-tm__vmore">
+              {%- for n in (1..5) -%}{%- unless n == 3 -%}
+                <a class="pf-tm__vthumb" href="/pages/feedback-khach-hang#fb-video-{{ n }}" aria-label="Xem video feedback {{ n }}"><img src="{{ 'pf-fb-video-' | append: n | append: '.webp' | asset_url }}" loading="lazy" width="120" height="213" alt="Video feedback khách hàng Phomifood {{ n }}"><span class="pf-tm__vplay" aria-hidden="true"></span></a>
+              {%- endunless -%}{%- endfor -%}
             </span>
-          </a>
+          </div>
         {%- endif -%}
       </div>
       {%- capture pf_btn -%}<a class="pf-tm__btn" href="{{ section.settings.button_link | default: '/pages/feedback-khach-hang' }}">{{ section.settings.button_label }} <span class="pf-tm__arr" aria-hidden="true">→</span></a>{%- endcapture -%}
