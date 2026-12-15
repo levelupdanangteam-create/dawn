@@ -66,16 +66,3 @@
   <div class="pf-hd__actions">{%- render 'pf-card-buttons', product: p, section_id: section_id -%}</div>
 </div>
 
-{% stylesheet %}
-  /* Giá deal to, đỏ, nổi bật (ghi đè CSS trong section pf-deal-hook) */
-  .pf-hd .pf-hd__card .pf-hd__price { align-items: baseline !important; gap: .2rem 1rem !important; }
-  .pf-hd .pf-hd__card .pf-hd__now { font-size: 3rem !important; font-weight: 900 !important; line-height: 1.1 !important; color: #d62828 !important; letter-spacing: -.01em; }
-  .pf-hd .pf-hd__card--gift .pf-hd__now { color: #1e8541 !important; }
-  .pf-hd .pf-hd__card .pf-hd__was { font-size: 1.6rem !important; color: #8a8173 !important; }
-  .pf-hd .pf-hd__card .pf-hd__note { font-size: 1.4rem !important; color: #5a5347 !important; font-weight: 600; }
-  @media (max-width: 749px) {
-    .pf-hd .pf-hd__card .pf-hd__now { font-size: 2.3rem !important; }
-    .pf-hd .pf-hd__card .pf-hd__was { font-size: 1.3rem !important; }
-    .pf-hd .pf-hd__card .pf-hd__note { font-size: 1.2rem !important; }
-  }
-{% endstylesheet %}
