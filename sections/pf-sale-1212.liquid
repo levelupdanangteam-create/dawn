@@ -301,7 +301,7 @@
       prev.addEventListener('click', function () { track.scrollBy({ left: -step() }); });
       next.addEventListener('click', function () { track.scrollBy({ left: step() }); });
       var t; track.addEventListener('scroll', function () { clearTimeout(t); t = setTimeout(update, 60); }, { passive: true });
-      window.addEventListener('resize', update); window.addEventListener('load', update); update();
+      window.addEventListener('resize', update); if (document.readyState === 'complete') update(); else window.addEventListener('load', update);
     }
   })();
 </script>
