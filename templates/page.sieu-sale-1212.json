@@ -22,10 +22,21 @@
         "padding_bottom": 48,
         "heading_mobile": "TIỆC SALE 12.12",
         "subheading_mobile": "12.12 SĂN DEAL THẢ GA – GOM MÓN NGON, GIÁ CỰC ĐÃ!"
+      },
+      "disabled": true
+    },
+    "pf_redirect": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "{%- comment -%} 12.12 đã kết thúc: chuyển khách sang trang Tổng hợp ưu đãi. Xoá section này + bật lại 'main' để mở lại trang. {%- endcomment -%}<script>location.replace('/pages/tong-hop-uu-dai');</script><p style=\"text-align:center;padding:4rem 1rem\">Chương trình 12.12 đã kết thúc. <a href=\"/pages/tong-hop-uu-dai\">Xem các ưu đãi đang diễn ra →</a></p>",
+        "color_scheme": "scheme-1",
+        "padding_top": 0,
+        "padding_bottom": 0
       }
     }
   },
   "order": [
-    "main"
+    "main",
+    "pf_redirect"
   ]
 }

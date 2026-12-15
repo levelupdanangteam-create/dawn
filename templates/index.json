@@ -140,7 +140,8 @@
             "asset_file": "pf-hero-1212.webp",
             "asset_width": 2000,
             "asset_height": 750
-          }
+          },
+          "disabled": true
         }
       },
       "block_order": [

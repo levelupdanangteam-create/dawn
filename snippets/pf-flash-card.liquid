@@ -80,11 +80,11 @@
     {%- elsif pct > 0 -%}
       <span class="pf-fs__badge">-{{ pct }}%</span>
     {%- endif -%}
-    {%- comment -%} Nhãn "Only 12.12" cho hàng mới chỉ mở bán dịp 12.12 (tag 12.12, trừ 4 món mồi). Tự ẩn sau 23:59 15/12/2026 giờ Praha. {%- endcomment -%}
+    {%- comment -%} Nhãn "Only 12.12" cho hàng mới chỉ mở bán dịp 12.12 (tag 12.12, trừ 4 món mồi). Đã tắt 15/12 (hết 12.12); muốn bật lại thì đổi số 0 thành mốc thời gian kết thúc. {%- endcomment -%}
     {%- liquid
       assign pf_o12 = false
       assign pf_now = 'now' | date: '%s' | plus: 0
-      if p.tags contains '12.12' and pf_now < 1797375599
+      if p.tags contains '12.12' and pf_now < 0
         assign pf_o12_bait = 'banh-da-nem-tho-ha-250g-x-50-goi,ca-du-gion-tẩm-vị-gion-tan-rom-rốp-sieu-ngon,canh-chua-isoup,chinsu-pho-story-truyen-thong-nuoc-trong' | split: ','
         unless pf_o12_bait contains p.handle
           assign pf_o12 = true
