@@ -62,14 +62,31 @@
       <div class="pf-simple__slider pf-xk__slider">
         <button type="button" class="pf-simple__arrow pf-simple__arrow--prev" aria-label="{% if vi %}Trước{% else %}Previous{% endif %}" disabled><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
       <div class="pf-s10__grid pf-xk__grid pf-simple__track" data-pf-sl-track>
-        {%- for product in pf_col.products limit: 50 -%}
-          {%- if product != blank and product.id -%}
-            {%- assign pf_shown = pf_shown | plus: 1 -%}
-            {%- assign pf_hide = false -%}
-            {%- if pf_shown > pf_initial -%}{%- assign pf_hide = true -%}{%- endif -%}
-            {%- render 'pf-flash-card', p: product, section_id: section.id, extra_class: 'pf-s10__card', hidden: false, low_stock: section.settings.low_stock -%}
+        {%- comment -%} Thứ tự: các handle trong ô "Sản phẩm ưu tiên" lên trước (theo đúng thứ tự), còn lại giữ thứ tự danh mục. {%- endcomment -%}
+        {%- assign pf_prio = section.settings.priority_handles | strip | newline_to_br | split: '<br />' -%}
+        {%- assign pf_done = ',' -%}
+        {%- paginate pf_col.products by 100 -%}
+        {%- for h in pf_prio -%}
+          {%- assign h = h | strip -%}
+          {%- if h != blank -%}
+            {%- for product in pf_col.products -%}
+              {%- if product.handle == h and pf_shown < 50 -%}
+                {%- assign pf_shown = pf_shown | plus: 1 -%}
+                {%- assign pf_done = pf_done | append: product.handle | append: ',' -%}
+                {%- render 'pf-flash-card', p: product, section_id: section.id, extra_class: 'pf-s10__card', hidden: false, low_stock: section.settings.low_stock -%}
+                {%- break -%}
+              {%- endif -%}
+            {%- endfor -%}
           {%- endif -%}
         {%- endfor -%}
+        {%- for product in pf_col.products -%}
+          {%- assign pf_key = ',' | append: product.handle | append: ',' -%}
+          {%- if product != blank and product.id and pf_shown < 50 -%}{%- unless pf_done contains pf_key -%}
+            {%- assign pf_shown = pf_shown | plus: 1 -%}
+            {%- render 'pf-flash-card', p: product, section_id: section.id, extra_class: 'pf-s10__card', hidden: false, low_stock: section.settings.low_stock -%}
+          {%- endunless -%}{%- endif -%}
+        {%- endfor -%}
+        {%- endpaginate -%}
       </div>
         <button type="button" class="pf-simple__arrow pf-simple__arrow--next" aria-label="{% if vi %}Sau{% else %}Next{% endif %}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
       </div>
@@ -273,6 +290,7 @@
     { "type": "range", "id": "low_stock", "min": 0, "max": 50, "step": 1, "label": "Hiện \"Chỉ còn N\" khi tồn kho ≤", "info": "0 = tắt. Chỉ áp dụng sản phẩm có theo dõi tồn kho.", "default": 10 },
     { "type": "text", "id": "badge", "label": "Nhãn góc trái mỗi sản phẩm", "default": "Ưu đãi", "info": "VD: Ưu đãi, Hot deal. % giảm tự tính từ giá gạch và hiện ở ô đỏ góc phải — không cần ghi % ở đây." },
     { "type": "collection", "id": "collection", "label": "Danh mục sản phẩm sale", "info": "Để trống = dùng danh mục 'Siêu Sale 10.10' (sieu-sale-10-10). Section tự ẩn nếu danh mục trống." },
+    { "type": "textarea", "id": "priority_handles", "label": "Sản phẩm ưu tiên (mỗi dòng 1 handle, xếp lên đầu theo thứ tự)", "info": "Để trống = theo thứ tự của danh mục." },
     { "type": "range", "id": "columns_desktop", "min": 3, "max": 6, "step": 1, "label": "Số cột (desktop)", "default": 5 },
     { "type": "range", "id": "pf_initial", "min": 3, "max": 30, "step": 1, "label": "Số sản phẩm hiện ban đầu (còn lại ẩn sau nút Xem thêm)", "default": 10 },
     { "type": "range", "id": "padding_top", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Khoảng cách trên", "default": 40 },
