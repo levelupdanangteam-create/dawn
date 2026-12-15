@@ -68,15 +68,14 @@
         {%- paginate pf_col.products by 100 -%}
         {%- for pf_h in pf_prio -%}
           {%- assign pf_hh = pf_h | strip -%}
-          {%- assign pf_key = ',' | append: pf_hh | append: ',' -%}<!--pfd {{ forloop.index }} [{{ pf_hh | url_encode }}] {{ pf_done contains pf_key }} {{ pf_shown }}-->
-          {%- if pf_hh != blank -%}{%- unless pf_done contains pf_key -%}
-            {%- for product in pf_col.products -%}
-              {%- if product.handle == pf_hh and pf_shown < 50 -%}{%- unless pf_done contains pf_key -%}
-                {%- assign pf_shown = pf_shown | plus: 1 -%}
-                {%- assign pf_done = pf_done | append: product.handle | append: ',' -%}
-                {%- render 'pf-flash-card', p: product, section_id: section.id, extra_class: 'pf-s10__card', hidden: false, low_stock: section.settings.low_stock -%}
-              {%- endunless -%}{%- endif -%}
-            {%- endfor -%}
+          {%- assign pf_key = ',' | append: pf_hh | append: ',' -%}
+          {%- if pf_hh != blank and pf_shown < 50 -%}{%- unless pf_done contains pf_key -%}
+            {%- assign pf_m = pf_col.products | where: 'handle', pf_hh | first -%}
+            {%- if pf_m != blank -%}
+              {%- assign pf_shown = pf_shown | plus: 1 -%}
+              {%- assign pf_done = pf_done | append: pf_hh | append: ',' -%}
+              {%- render 'pf-flash-card', p: pf_m, section_id: section.id, extra_class: 'pf-s10__card', hidden: false, low_stock: section.settings.low_stock -%}
+            {%- endif -%}
           {%- endunless -%}{%- endif -%}
         {%- endfor -%}
         {%- for product in pf_col.products -%}
