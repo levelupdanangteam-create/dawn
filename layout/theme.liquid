@@ -439,7 +439,8 @@
         footer.footer .field__input { background: rgba(255,255,255,.08) !important; }
       </style>
     {%- endif -%}
-      </head>
+  <script>(function(){var k="2ba60b01ec23e75c",u="https://mktos.phomifood.eu/track.php";var a=localStorage.getItem("pf_aid")||(Math.random().toString(36).slice(2)+Date.now().toString(36));localStorage.setItem("pf_aid",a); function send(e,x){try{navigator.sendBeacon?navigator.sendBeacon(u,new Blob([JSON.stringify(Object.assign({k:k,a:a,e:e,u:location.pathname,r:document.referrer},x||{}))],{type:"application/json"})):fetch(u,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(Object.assign({k:k,a:a,e:e,u:location.pathname},x||{}))})}catch(err){}} window.pfTrack=send;send(/\/products\//.test(location.pathname)?"product_view":"page_view",{p:document.title}); document.addEventListener("submit",function(ev){var f=ev.target;if(f&&/\/cart\/add/.test(f.action||""))send("add_to_cart",{p:document.title});var em=f&&f.querySelector&&f.querySelector("input[type=email]");if(em&&em.value)send("identify",{em:em.value,consent:1})},true); })();</script>    
+  </head>
 
   <body class="gradient{% if settings.animations_hover_elements != 'none' %} animate--hover-{{ settings.animations_hover_elements }}{% endif %}">
     <a class="skip-to-content-link button visually-hidden" href="#MainContent">
