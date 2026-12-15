@@ -28,6 +28,17 @@ https://cdn.shopify.com/s/files/1/0749/9353/3018/files/image.png?v=1787307634
 {%- endcapture -%}
 {%- assign pf_fb_list = pf_fb_images | strip | split: '
 ' -%}
+{%- comment -%} ===== Video feedback: mỗi dòng "link video .mp4|tên ảnh bìa trong assets" ===== {%- endcomment -%}
+{%- capture pf_fb_videos -%}
+https://cdn.shopify.com/videos/c/o/v/4b1f7da22a8042068a8191fc807faab8.mp4|pf-fb-video-1.webp
+https://cdn.shopify.com/videos/c/o/v/36776920a7f14003817c1053a044b50d.mp4|pf-fb-video-2.webp
+https://cdn.shopify.com/videos/c/o/v/c3aeab83f2fd45499a09823aa351e709.mp4|pf-fb-video-3.webp
+https://cdn.shopify.com/videos/c/o/v/fb0f3c322fb64fe7a45301329c2cdb44.mp4|pf-fb-video-4.webp
+https://cdn.shopify.com/videos/c/o/v/952a50bc17494325a3644e5bedd4f427.mp4|pf-fb-video-5.webp
+{%- endcapture -%}
+{%- assign pf_fb_vlist = pf_fb_videos | strip | split: '
+' -%}
+
 
 <div class="pffb color-scheme-1">
 
@@ -38,6 +49,24 @@ https://cdn.shopify.com/s/files/1/0749/9353/3018/files/image.png?v=1787307634
       <p class="pffb-hero__kicker">{% if vi %}KHÁCH HÀNG NÓI GÌ VỀ PHOMIFOOD{% else %}WHAT OUR CUSTOMERS SAY{% endif %}</p>
       <h1 class="pffb-hero__title">{% if vi %}Feedback từ khách hàng{% else %}Customer feedback{% endif %}</h1>
       <p class="pffb-hero__sub">{% if vi %}Những phản hồi thật từ khách hàng đã mua sắm tại Phomifood — cảm ơn cả nhà đã tin tưởng và ủng hộ! 💚{% else %}Real feedback from customers who shopped at Phomifood — thank you for your trust and support! 💚{% endif %}</p>
+    </div>
+  </section>
+
+  {%- comment -%}================ VIDEO ================={%- endcomment -%}
+  <section class="pffb-wrap pffb-vid-wrap" id="video-feedback">
+    <h2 class="pffb-vid__title">{% if vi %}🎬 Video khách mở hàng thật{% else %}🎬 Real unboxing videos{% endif %}</h2>
+    <div class="pffb-vids">
+      {%- for row in pf_fb_vlist -%}
+        {%- assign parts = row | strip | split: '|' -%}
+        {%- if parts[0] != blank -%}
+          <div class="pffb-vid" id="fb-video-{{ forloop.index }}" data-src="{{ parts[0] | strip }}">
+            <button type="button" class="pffb-vid__poster" aria-label="{% if vi %}Phát video feedback{% else %}Play feedback video{% endif %} {{ forloop.index }}">
+              <img src="{{ parts[1] | strip | asset_url }}" loading="lazy" width="540" height="960" alt="{% if vi %}Video feedback khách hàng Phomifood{% else %}Phomifood customer video{% endif %} {{ forloop.index }}">
+              <span class="pffb-vid__play" aria-hidden="true"></span>
+            </button>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
     </div>
   </section>
 
@@ -108,6 +137,27 @@ https://cdn.shopify.com/s/files/1/0749/9353/3018/files/image.png?v=1787307634
   }
   .pffb-item:hover .pffb-item__zoom { opacity: 1; }
 
+  /* VIDEO */
+  .pffb-vid-wrap { padding-top: clamp(2.4rem,5vw,4rem); scroll-margin-top: 12rem; }
+  .pffb-vid__title { text-align: center; font-size: clamp(2.2rem,3.4vw,2.8rem); font-weight: 900; color: var(--pf-green-d); margin: 0 0 2rem; }
+  .pffb-vids { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.6rem; }
+  .pffb-vid { position: relative; aspect-ratio: 9 / 16; border-radius: 16px; overflow: hidden; background: #111;
+    box-shadow: 0 6px 20px rgba(20,103,47,.12); scroll-margin-top: 12rem; }
+  .pffb-vid.is-target { outline: 4px solid var(--pf-gold); outline-offset: 2px; }
+  .pffb-vid__poster { all: unset; display: block; width: 100%; height: 100%; cursor: pointer; position: relative; }
+  .pffb-vid__poster img, .pffb-vid video { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .pffb-vid video { object-fit: contain; background: #000; }
+  .pffb-vid__play { position: absolute; left: 50%; top: 50%; width: 6.4rem; height: 6.4rem; transform: translate(-50%,-50%); border-radius: 50%;
+    background: rgba(30,133,65,.92); box-shadow: 0 8px 24px rgba(0,0,0,.35); transition: transform .15s ease; }
+  .pffb-vid__play::after { content: ""; position: absolute; left: 54%; top: 50%; transform: translate(-50%,-50%);
+    border-style: solid; border-width: 1.1rem 0 1.1rem 1.8rem; border-color: transparent transparent transparent #fff; }
+  .pffb-vid__poster:hover .pffb-vid__play { transform: translate(-50%,-50%) scale(1.08); }
+  @media (max-width: 989px) { .pffb-vids { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 749px) {
+    .pffb-vids { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 1.2rem; padding-bottom: .6rem; margin-inline: calc(-1 * clamp(1.6rem, 4vw, 3rem)); padding-inline: clamp(1.6rem, 4vw, 3rem); }
+    .pffb-vid { flex: 0 0 62%; scroll-snap-align: center; border-radius: 12px; }
+  }
+
   /* CTA */
   .pffb-cta { text-align: center; padding: clamp(3.6rem,6vw,5.6rem) 0;
     background: linear-gradient(135deg, var(--pf-cream) 0%, var(--pf-cream2) 100%); }
@@ -142,6 +192,31 @@ https://cdn.shopify.com/s/files/1/0749/9353/3018/files/image.png?v=1787307634
   }
   @media (max-width: 420px) { .pffb-gallery { columns: 1; } }
 </style>
+
+<script>
+  (function () {
+    var cards = Array.prototype.slice.call(document.querySelectorAll('.pffb-vid'));
+    function play(card, muted) {
+      cards.forEach(function (c) { var v = c.querySelector('video'); if (v && c !== card) v.pause(); });
+      var v = card.querySelector('video');
+      if (!v) {
+        v = document.createElement('video');
+        v.src = card.getAttribute('data-src'); v.controls = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto';
+        var poster = card.querySelector('.pffb-vid__poster img'); if (poster) v.poster = poster.src;
+        card.innerHTML = ''; card.appendChild(v);
+        v.addEventListener('play', function () { cards.forEach(function (c) { var o = c.querySelector('video'); if (o && o !== v) o.pause(); }); });
+      }
+      v.muted = !!muted;
+      var p = v.play(); if (p && p.catch) p.catch(function () {});
+    }
+    cards.forEach(function (c) { var b = c.querySelector('.pffb-vid__poster'); if (b) b.addEventListener('click', function () { play(c, false); }); });
+    var m = location.hash.match(/^#fb-video-(\d+)$/);
+    if (m) {
+      var t = document.getElementById('fb-video-' + m[1]);
+      if (t) { t.classList.add('is-target'); setTimeout(function () { t.scrollIntoView({ block: 'center', inline: 'center' }); play(t, true); }, 300); }
+    }
+  })();
+</script>
 
 <script>
   (function () {
