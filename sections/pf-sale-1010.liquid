@@ -64,11 +64,11 @@
       <div class="pf-s10__grid pf-xk__grid pf-simple__track" data-pf-sl-track>
         {%- comment -%} Thứ tự: các handle trong ô "Sản phẩm ưu tiên" lên trước (theo đúng thứ tự), còn lại giữ thứ tự danh mục. {%- endcomment -%}
         {%- assign pf_prio = section.settings.priority_handles | strip | newline_to_br | split: '<br />' -%}
-        {%- assign pf_done = ',' -%}<!--pfdbg {{ pf_prio.size }} {{ pf_prio[1] | url_encode }} {{ pf_col.products.size }}-->
+        {%- assign pf_done = ',' -%}
         {%- paginate pf_col.products by 100 -%}
         {%- for pf_h in pf_prio -%}
           {%- assign pf_hh = pf_h | strip -%}
-          {%- assign pf_key = ',' | append: pf_hh | append: ',' -%}
+          {%- assign pf_key = ',' | append: pf_hh | append: ',' -%}<!--pfd {{ forloop.index }} [{{ pf_hh | url_encode }}] {{ pf_done contains pf_key }} {{ pf_shown }}-->
           {%- if pf_hh != blank -%}{%- unless pf_done contains pf_key -%}
             {%- for product in pf_col.products -%}
               {%- if product.handle == pf_hh and pf_shown < 50 -%}{%- unless pf_done contains pf_key -%}
