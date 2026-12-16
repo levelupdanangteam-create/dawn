@@ -43,6 +43,8 @@
         <div class="pf-ex__grid pf-simple__track" data-pf-sl-track>
           {%- if pf_use_col -%}
             {%- for p in pf_col.products limit: 100 -%}
+              {%- comment -%} 16/12: ẩn sản phẩm hết hàng; có hàng lại thì tự hiện. {%- endcomment -%}
+              {%- unless p.available -%}{%- continue -%}{%- endunless -%}
               {%- render 'pf-bogo-card', p: p, want: '', section_id: section.id, vi: vi -%}
             {%- endfor -%}
           {%- else -%}
