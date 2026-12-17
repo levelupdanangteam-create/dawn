@@ -96,6 +96,10 @@
     /* Nút tìm kiếm nổi nằm ngay trên menu */
     .pf-sfab, body.pf-stc-on .pf-sfab { bottom: calc(var(--pf-bn-h) + 1.2rem); }
   }
+  /* 17/12: điện thoại chỉ giữ giỏ hàng ở thanh trên (header); ẩn nút Giỏ hàng ở thanh dưới. Xoá 3 dòng này để hiện lại. */
+  html body .pf-bn .pf-bn__cart { display: none !important; }
+  html body .pf-bn { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  html body .pf-bn:has(.pf-wl-bn) { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; }
   @media print { .pf-bn { display: none !important; } }
 </style>
 
