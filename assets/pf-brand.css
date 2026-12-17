@@ -900,3 +900,15 @@ body:has(.menu-drawer-container[open]) .slideshow__control {
 @media screen and (min-width: 750px){
   .product--thumbnail .thumbnail-list{ grid-template-columns: repeat(3, 1fr) !important; }
 }
+
+/* 17/12: icon giỏ hàng trên thanh trên lắc nhẹ mỗi ~3,5 giây để gợi khách vào giỏ. Xoá khối này để tắt. */
+@keyframes pf-cart-wiggle {
+  0%, 82%, 100% { transform: rotate(0); }
+  85% { transform: rotate(-12deg); }
+  88% { transform: rotate(10deg); }
+  91% { transform: rotate(-7deg); }
+  94% { transform: rotate(4deg); }
+  97% { transform: rotate(-2deg); }
+}
+#cart-icon-bubble .svg-wrapper { transform-origin: 50% 15%; animation: pf-cart-wiggle 3.5s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { #cart-icon-bubble .svg-wrapper { animation: none; } }
