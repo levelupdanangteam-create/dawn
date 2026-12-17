@@ -51,7 +51,44 @@
 
       {%- if collection.products.size > 0 -%}
         <div class="pf-simple__grid pf-cg__grid">
+          {%- comment -%}
+            17/12: "Sản phẩm ưu tiên" theo từng danh mục (ô cài đặt priority_lists, mỗi dòng "handle-danh-mục: handle1, handle2…").
+            Chỉ áp dụng khi khách chưa tự chọn sắp xếp. Trang 1: các món ưu tiên đứng đầu, rồi các món còn lại của trang 1.
+            Trang 2+: bỏ các món ưu tiên (đã hiện ở trang 1) → không lặp, không mất món nào.
+          {%- endcomment -%}
+          {%- liquid
+            assign pf_pri = ''
+            if collection.sort_by == blank
+              assign pf_lines = section.settings.priority_lists | newline_to_br | split: '<br />'
+              for ln in pf_lines
+                assign pf_parts = ln | split: ':'
+                assign pf_ch = pf_parts[0] | strip
+                if pf_ch == collection.handle and pf_parts.size > 1
+                  assign pf_pri = ln | remove_first: pf_parts[0] | remove_first: ':' | strip
+                endif
+              endfor
+            endif
+            assign pf_pri_list = pf_pri | split: ','
+            assign pf_done = ','
+          -%}
+          {%- if pf_pri != blank and paginate.current_page == 1 -%}
+            {%- for h in pf_pri_list -%}
+              {%- assign h = h | strip -%}
+              {%- assign pf_key = ',' | append: h | append: ',' -%}
+              {%- if h == blank or pf_done contains pf_key -%}{%- continue -%}{%- endif -%}
+              {%- assign pp = collection.products | where: 'handle', h | first -%}
+              {%- unless pp -%}{%- assign pp = all_products[h] -%}{%- endunless -%}
+              {%- if pp and pp.id and pp.available -%}
+                {%- render 'pf-flash-card', p: pp, section_id: section.id, extra_class: 'pf-cg__card', low_stock: section.settings.low_stock -%}
+                {%- assign pf_done = pf_done | append: h | append: ',' -%}
+              {%- endif -%}
+            {%- endfor -%}
+          {%- elsif pf_pri != blank -%}
+            {%- for h in pf_pri_list -%}{%- assign pf_done = pf_done | append: h | strip | append: ',' -%}{%- endfor -%}
+          {%- endif -%}
           {%- for p in collection.products -%}
+            {%- assign pf_key = ',' | append: p.handle | append: ',' -%}
+            {%- if pf_done contains pf_key -%}{%- continue -%}{%- endif -%}
             {%- render 'pf-flash-card', p: p, section_id: section.id, extra_class: 'pf-cg__card', low_stock: section.settings.low_stock -%}
           {%- endfor -%}
         </div>
@@ -130,6 +167,7 @@
   "name": "Lưới danh mục",
   "tag": "section",
   "settings": [
+    { "type": "textarea", "id": "priority_lists", "label": "Sản phẩm ưu tiên theo danh mục", "info": "Mỗi dòng: handle-danh-mục: handle-sp-1, handle-sp-2… Các sản phẩm này đứng đầu trang 1 khi khách chưa chọn sắp xếp." },
     { "type": "range", "id": "products_per_page", "min": 12, "max": 48, "step": 6, "label": "Số sản phẩm mỗi trang", "default": 36 },
     { "type": "range", "id": "columns_desktop", "min": 3, "max": 6, "step": 1, "label": "Số cột (desktop)", "default": 6 },
     { "type": "checkbox", "id": "sentence_case", "label": "Viết tên danh mục dạng câu (MÌ ĂN LIỀN → Mì ăn liền)", "default": true },
