@@ -76,7 +76,6 @@
               {%- assign hh = h0 | strip -%}
               {%- assign pf_key = ',' | append: hh | append: ',' -%}
               {%- if hh == blank or pf_done contains pf_key -%}{%- continue -%}{%- endif -%}
-              {%- comment -%} Món có sẵn ở trang 1 lấy thẳng; món ở trang sau mới dùng all_products (Shopify giới hạn 20 lần/trang). {%- endcomment -%}
               {%- assign pp = collection.products | where: 'handle', hh | first -%}
               {%- if pp == nil -%}{%- assign pp = all_products[hh] -%}{%- endif -%}
               {%- if pp.handle == hh and pp.available -%}
