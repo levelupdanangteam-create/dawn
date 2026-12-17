@@ -86,7 +86,7 @@
   // Thay bằng hiệu ứng: icon giỏ bay từ nút vừa bấm lên icon giỏ trên thanh menu, rồi icon đó nhún lên.
   var lastAddBtn = null;
   document.addEventListener('click', function (e) {
-    var b = e.target && e.target.closest && e.target.closest('button[type="submit"], button[name="add"], .pf-fs__add, .pf-btn-cart, [data-pf-add]');
+    var b = e.target && e.target.closest && e.target.closest('button[type="submit"], button[name="add"], .pf-fs__add, .pf-btn-cart, [data-pf-add], [data-pf-fbt-add]');
     if (b) lastAddBtn = b;
   }, true);
   var CART_SVG = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>';
@@ -137,26 +137,32 @@
     el.innerHTML = CART_SVG;
     el.style.transform = 'translate3d(' + x0 + 'px,' + y0 + 'px,0)';
     document.body.appendChild(el);
-    var DUR = window.innerWidth < 750 ? 620 : 720, t0 = 0;
-    function dest() {
-      var b = target.getBoundingClientRect();
-      if (b.width === 0 || b.bottom < 0) return [window.innerWidth - 36, 28];
-      return [b.left + b.width / 2, b.top + b.height / 2];
+    var DUR = window.innerWidth < 750 ? 620 : 720;
+    // 17/12 v3: đo vị trí 1 lần, tính sẵn đường bay rồi giao cho trình duyệt chạy (Web Animations API, chạy trên GPU)
+    // → không đo lại layout mỗi khung hình, không giật khi trang đang tải.
+    var b = target.getBoundingClientRect(), x1, y1;
+    if (b.width === 0) { x1 = window.innerWidth - 36; y1 = 28; }
+    else {
+      x1 = b.left + b.width / 2; y1 = b.top + b.height / 2;
+      if (b.bottom <= 0) { var h = document.querySelector('sticky-header, .header-wrapper'); y1 += h ? h.offsetHeight : 64; }
     }
     function easeInOut(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
-    function frame(now) {
-      if (!t0) t0 = now;
-      var t = Math.min(1, (now - t0) / DUR);
-      var d = dest(), e = easeInOut(t);
-      var x = x0 + (d[0] - x0) * e;
-      var y = y0 + (d[1] - y0) * (t * t) - Math.sin(Math.PI * t) * Math.min(140, Math.abs(d[1] - y0) * .35 + 40);
-      var sc = 1 - .6 * e;
-      el.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0) scale(' + sc + ')';
-      el.style.opacity = t > .85 ? String(1 - (t - .85) / .15 * .6) : '1';
-      if (t < 1) requestAnimationFrame(frame);
-      else { el.remove(); bump(); }
+    var lift = Math.min(140, Math.abs(y1 - y0) * .35 + 40), kf = [], N = 14;
+    for (var i = 0; i <= N; i++) {
+      var t = i / N, e = easeInOut(t);
+      var x = x0 + (x1 - x0) * e;
+      var y = y0 + (y1 - y0) * (t * t) - Math.sin(Math.PI * t) * lift;
+      kf.push({ transform: 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) scale(' + (1 - .6 * e).toFixed(3) + ')', opacity: t > .85 ? 1 - (t - .85) / .15 * .6 : 1, offset: t });
     }
-    requestAnimationFrame(frame);
+    function done() { if (el.parentNode) el.remove(); bump(); }
+    if (el.animate) {
+      var an = el.animate(kf, { duration: DUR, easing: 'linear', fill: 'forwards' });
+      an.onfinish = done; an.oncancel = done;
+    } else {
+      el.style.transition = 'transform ' + DUR + 'ms ease-in-out, opacity ' + DUR + 'ms';
+      requestAnimationFrame(function () { el.style.transform = kf[N].transform; el.style.opacity = '.4'; });
+      setTimeout(done, DUR + 30);
+    }
   }
   // Trang sản phẩm: bay ngay khi bấm "Thêm vào giỏ" (không đợi Shopify trả lời)
   document.addEventListener('submit', function (e) {

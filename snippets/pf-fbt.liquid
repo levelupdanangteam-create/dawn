@@ -237,6 +237,7 @@
         var items = checked().map(function (c) { return { id: parseInt(c.getAttribute('data-id'), 10), quantity: 1 }; });
         if (!items.length) return;
         track('fbt_add_click', items.length);
+        if (window.pfFlyToCart) window.pfFlyToCart(btn);
         ct('set', 'fbt_all_selected', items.length === cbs.length ? 'yes' : 'no');
         btn.disabled = true; btn.textContent = btn.getAttribute('data-l-busy');
         fetch(root + 'cart/add.js', {
