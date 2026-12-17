@@ -40,8 +40,22 @@
               {%- render 'pf-flash-card', p: p, section_id: section.id, hidden: false -%}
             {%- endfor -%}
           {%- elsif pf_col != blank -%}
+            {%- assign pf_prio = section.settings.priority_handles | strip | newline_to_br | split: '<br />' -%}
             {%- paginate pf_col.products by 100 -%}
+            {%- for pf_h in pf_prio -%}
+              {%- assign pf_hh = pf_h | strip -%}
+              {%- assign pf_key = ',' | append: pf_hh | append: ',' -%}
+              {%- if pf_hh != blank -%}{%- unless pf_seen contains pf_key -%}
+                {%- assign pf_m = pf_col.products | where: 'handle', pf_hh | first -%}
+                {%- if pf_m != blank -%}
+                  {%- assign pf_seen = pf_seen | append: pf_hh | append: ',' -%}
+                  {%- render 'pf-flash-card', p: pf_m, section_id: section.id, hidden: false -%}
+                {%- endif -%}
+              {%- endunless -%}{%- endif -%}
+            {%- endfor -%}
             {%- for p in pf_col.products -%}
+              {%- assign pf_key = ',' | append: p.handle | append: ',' -%}
+              {%- if pf_seen contains pf_key -%}{%- continue -%}{%- endif -%}
               {%- render 'pf-flash-card', p: p, section_id: section.id, hidden: false -%}
             {%- endfor -%}
             {%- endpaginate -%}
@@ -332,6 +346,7 @@
       "label": "Hoặc danh mục",
       "info": "Dùng khi danh sách sản phẩm để trống."
     },
+    { "type": "textarea", "id": "priority_handles", "label": "Sản phẩm ưu tiên (mỗi dòng 1 handle, xếp lên đầu theo thứ tự)", "info": "Để trống = theo thứ tự của danh mục." },
     {
       "type": "text",
       "id": "pill",
