@@ -912,3 +912,6 @@ body:has(.menu-drawer-container[open]) .slideshow__control {
 }
 #cart-icon-bubble .svg-wrapper { transform-origin: 50% 15%; animation: pf-cart-wiggle 3.5s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { #cart-icon-bubble .svg-wrapper { animation: none; } }
+
+/* 17/12: thanh menu trên luôn nằm trên nội dung trang khi cuộn (mũi tên trượt, nhãn, ô tìm kiếm… không đè lên menu). */
+html body .section-header { z-index: 25 !important; }
