@@ -76,9 +76,10 @@
               {%- assign hh = h0 | strip -%}
               {%- assign pf_key = ',' | append: hh | append: ',' -%}
               {%- if hh == blank or pf_done contains pf_key -%}{%- continue -%}{%- endif -%}
-              {%- assign pp = all_products[hh] -%}
-              <!--pfdbg {{ hh }}|{{ pp.id }}|{{ pp.handle }}|{{ pp.available }}-->
-              {%- if pp.id and pp.available -%}
+              {%- comment -%} Món có sẵn ở trang 1 lấy thẳng; món ở trang sau mới dùng all_products (Shopify giới hạn 20 lần/trang). {%- endcomment -%}
+              {%- assign pp = collection.products | where: 'handle', hh | first -%}
+              {%- if pp == nil -%}{%- assign pp = all_products[hh] -%}{%- endif -%}
+              {%- if pp.handle == hh and pp.available -%}
                 {%- render 'pf-flash-card', p: pp, section_id: section.id, extra_class: 'pf-cg__card', low_stock: section.settings.low_stock -%}
                 {%- assign pf_done = pf_done | append: hh | append: ',' -%}
               {%- endif -%}
