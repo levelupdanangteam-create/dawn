@@ -79,7 +79,7 @@
 <style>
   /* Khoảng cách rõ với thẻ thông tin sản phẩm (thẻ này sticky, z-index 2) — padding không bị "collapse" như margin,
      và khối nằm lớp trên để thẻ sticky không bao giờ đè lên. */
-  .pf-fbt-wrap { clear: both; position: relative; z-index: 3; padding-top: clamp(3.2rem, 5vw, 5.6rem); padding-bottom: 1.2rem; }
+  .pf-fbt-wrap { clear: both; position: relative; z-index: 2; /* 17/12: 3 → 2 để không đè lên thanh menu trên (z-index 3); vẫn nằm trên thẻ sticky z-index 2 vì đứng sau trong trang */ padding-top: clamp(3.2rem, 5vw, 5.6rem); padding-bottom: 1.2rem; }
   .pf-fbt {
     --g: #1e8541; --g-d: #14672f; --y: #ffc61a; --ink: #2a2622;
     position: relative; overflow: hidden; margin: 0; border-radius: 24px; border: 1px solid #dfeee3;
