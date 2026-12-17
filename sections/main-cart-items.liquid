@@ -38,6 +38,7 @@
         {{- 'general.continue_shopping' | t -}}
       </a>
     </div>
+    {%- if request.locale.iso_code == 'vi' -%}{% render 'pf-holiday-notice' %}{%- endif -%}
 
     <div class="cart__warnings">
       <h1 class="cart__empty-text">{{ 'sections.cart.empty' | t }}</h1>

@@ -201,6 +201,7 @@
           </span>
         </button>
       </div>
+      {%- if request.locale.iso_code == 'vi' -%}{% render 'pf-holiday-notice' %}{%- endif -%}
       {%- comment -%} Thanh tiến độ ưu đãi đã chuyển xuống dưới "Giá tạm tính" (25/10). {%- endcomment -%}
       <cart-drawer-items
         view-event-payload="{{ cart | standard_event_data: 'view', context: 'dialog' | escape }}"

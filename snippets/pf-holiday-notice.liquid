@@ -1,0 +1,80 @@
+{%- comment -%}
+  17/12: Ô nhắc đặt sớm trước nghỉ lễ của hãng vận chuyển (dùng ở trang giỏ hàng + giỏ trượt).
+  Nội dung tự đổi theo giờ Praha, hết lễ tự ẩn. Cùng mốc với ô nhắc trong snippets/pf-pd-delivery.liquid.
+  Giỏ trượt được Shopify vẽ lại sau mỗi lần thêm/sửa giỏ → script quét lại mọi ô [data-pf-hol2] mỗi giây.
+{%- endcomment -%}
+<div class="pf-hol2" data-pf-hol2 hidden>
+  <p class="pf-hol2__t" data-t></p>
+  <p class="pf-hol2__s" data-s></p>
+  <p class="pf-hol2__cd" data-cd hidden></p>
+</div>
+<style>
+  .pf-hol2 { margin: 0 0 1.4rem; padding: 1.1rem 1.3rem; border: 1px solid #f3b8a8; border-left: 4px solid #d9481c; border-radius: 12px; background: #fff3ef; text-align: left; }
+  .pf-hol2[hidden], .pf-hol2__cd[hidden] { display: none; }
+  .pf-hol2 p { margin: 0; letter-spacing: 0; }
+  .pf-hol2__t { font-weight: 800; color: #b3330c; font-size: 1.4rem; line-height: 1.35; }
+  .pf-hol2__s { margin-top: .35rem !important; color: #4a3b33; font-size: 1.3rem; line-height: 1.5; }
+  .pf-hol2__s b { color: #b3330c; }
+  .pf-hol2__cd { display: inline-block; margin-top: .6rem !important; padding: .3rem .95rem; border-radius: 999px; background: #d9481c; color: #fff; font-weight: 800; font-size: 1.25rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .pf-hol2__cd b { display: inline-block; min-width: 1.25em; text-align: center; font-weight: 900; }
+  .pf-hol2__cd b.pf-cd-flip { animation: pf-hol2-flip .35s ease-out; }
+  @keyframes pf-hol2-flip { from { transform: translateY(-55%); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .pf-hol2__cd b.pf-cd-flip { animation: none; } }
+  .drawer__inner > .pf-hol2 { margin: 0 2rem 1.2rem; }
+  @media screen and (max-width: 749px) {
+    .pf-hol2__t { font-size: 1.3rem; } .pf-hol2__s { font-size: 1.2rem; } .pf-hol2__cd { font-size: 1.15rem; }
+    .drawer__inner > .pf-hol2 { margin: 0 1.5rem 1rem; }
+  }
+</style>
+<script>
+  (function () {
+    if (window.__pfHol2) return;
+    window.__pfHol2 = true;
+    var P = [
+      [Date.UTC(2026, 11, 20, 22, 59, 59), '⏰ Sắp nghỉ lễ Giáng sinh – hãng vận chuyển ngừng giao 25–26/12',
+        'Đặt trước <b>23:59 Chủ nhật 20/12</b> để nhận hàng trước lễ. Ở xa (Ý, Pháp, Tây Ban Nha…) nên đặt ngay hôm nay để chắc chắn.',
+        Date.UTC(2026, 11, 20, 22, 59, 59)],
+      [Date.UTC(2026, 11, 27, 22, 59, 59), '⏰ Hãng vận chuyển nghỉ lễ Giáng sinh 25–26/12',
+        'Đơn đặt bây giờ có thể giao sau lễ, từ 28/12. Muốn nhận trước Tết dương lịch: đặt trước <b>23:59 Chủ nhật 27/12</b>.',
+        Date.UTC(2026, 11, 27, 22, 59, 59)],
+      [Date.UTC(2027, 0, 1, 22, 59, 59), '⏰ Hãng vận chuyển nghỉ Tết dương lịch 1/1',
+        'Ngày 1/1 hãng không giao hàng nên đơn có thể đến chậm hơn thường lệ 1–2 ngày. Cảm ơn bạn đã thông cảm!', 0]
+    ];
+    var tmr;
+    function tick() {
+      var now = Date.now(), cur = null;
+      for (var i = 0; i < P.length; i++) { if (now <= P[i][0]) { cur = P[i]; break; } }
+      var boxes = document.querySelectorAll('[data-pf-hol2]');
+      if (!cur) { boxes.forEach(function (b) { b.hidden = true; }); clearInterval(tmr); return; }
+      var sec = cur[3] > now ? Math.floor((cur[3] - now) / 1000) : -1;
+      var v = { d: Math.floor(sec / 86400), h: Math.floor(sec % 86400 / 3600), m: Math.floor(sec % 3600 / 60), s: sec % 60 };
+      boxes.forEach(function (box) {
+        if (box.__p !== cur) {
+          box.__p = cur;
+          box.querySelector('[data-t]').textContent = cur[1];
+          box.querySelector('[data-s]').innerHTML = cur[2];
+        }
+        var cd = box.querySelector('[data-cd]');
+        if (sec < 0) { cd.hidden = true; box.hidden = false; return; }
+        if (!cd.__built) {
+          cd.__built = true;
+          cd.innerHTML = 'Còn <span data-dw><b data-u="d"></b> ngày</span> <b data-u="h"></b> giờ <b data-u="m"></b> phút <b data-u="s"></b> giây';
+        }
+        ['d', 'h', 'm', 's'].forEach(function (k) {
+          var el = cd.querySelector('[data-u="' + k + '"]');
+          var t = k === 'd' ? String(v.d) : ('0' + v[k]).slice(-2);
+          if (el.textContent !== t) {
+            var first = el.textContent === '';
+            el.textContent = t;
+            if (!first) { el.classList.remove('pf-cd-flip'); void el.offsetWidth; el.classList.add('pf-cd-flip'); }
+          }
+        });
+        cd.querySelector('[data-dw]').style.display = v.d ? '' : 'none';
+        cd.hidden = false;
+        box.hidden = false;
+      });
+    }
+    function start() { tick(); tmr = setInterval(tick, 1000); }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  })();
+</script>
