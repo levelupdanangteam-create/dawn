@@ -56,6 +56,13 @@
 .pf-dlv__v { margin: .2rem 0; font-size: 1.8rem; font-weight: 800; color: #14672f; }
 .pf-dlv__card--eta .pf-dlv__v { color: #a06a00; }
 .pf-dlv__s { margin: 0; font-size: 1.3rem; color: #6a6255; }
+.pf-dlv__hol { margin-top: 1.2rem; padding: 1.2rem 1.4rem; border: 1px solid #f3b8a8; border-left: 4px solid #d9481c; border-radius: 12px; background: #fff3ef; }
+.pf-dlv__hol[hidden], .pf-dlv__hol-cd[hidden] { display: none; }
+.pf-dlv__hol p { margin: 0; }
+.pf-dlv__hol-t { font-weight: 800; color: #b3330c; font-size: 1.45rem; line-height: 1.35; }
+.pf-dlv__hol-s { margin-top: .4rem !important; color: #4a3b33; font-size: 1.35rem; line-height: 1.5; }
+.pf-dlv__hol-s b { color: #b3330c; }
+.pf-dlv__hol-cd { display: inline-block; margin-top: .7rem !important; padding: .35rem 1rem; border-radius: 999px; background: #d9481c; color: #fff; font-weight: 800; font-size: 1.3rem; font-variant-numeric: tabular-nums; }
 .pf-dlv__ship { margin-top: 1.6rem; padding: 1.2rem 1.4rem; border: 1px solid #ece3d4; border-radius: 12px; background: #fdfbf7; }
 .pf-dlv__shiprow { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; font-size: 1.4rem; color: #3d3a33; }
 .pf-dlv__pct { font-weight: 800; color: #1e8541; font-variant-numeric: tabular-nums; }
@@ -185,4 +192,10 @@
   #MainContent[data-template='product'] .product__media-wrapper .thumbnail-slider .slider-button .svg-wrapper { width: 1.2rem; height: 1.2rem; }
   /* 5 ảnh trở xuống: vừa 1 hàng → ẩn nút */
   #MainContent[data-template='product'] .product__media-wrapper .thumbnail-slider:not(:has(.thumbnail-list__item:nth-child(6))) .slider-button { display: none !important; }
+}
+@media screen and (max-width: 749px) {
+  .pf-dlv__hol { padding: 1rem 1.2rem; }
+  .pf-dlv__hol-t { font-size: 1.35rem; }
+  .pf-dlv__hol-s { font-size: 1.25rem; }
+  .pf-dlv__hol-cd { font-size: 1.2rem; }
 }

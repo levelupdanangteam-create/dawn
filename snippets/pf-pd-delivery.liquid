@@ -35,6 +35,13 @@
         </div>
       </div>
 
+      {%- comment -%} 17/12: nhắc đặt sớm trước kỳ nghỉ lễ của hãng vận chuyển. JS tự chọn nội dung theo giờ Praha, hết lễ tự ẩn. {%- endcomment -%}
+      <div class="pf-dlv__hol" data-pf-hol hidden>
+        <p class="pf-dlv__hol-t" data-pf-hol-t></p>
+        <p class="pf-dlv__hol-s" data-pf-hol-s></p>
+        <p class="pf-dlv__hol-cd" data-pf-hol-cd></p>
+      </div>
+
       <div class="pf-dlv__ship">
         <div class="pf-dlv__shiprow">
           <span class="pf-dlv__shiptx" data-pf-ship-tx>
@@ -68,9 +75,13 @@
     var goal = parseInt(box.getAttribute('data-goal'), 10) || 13900;
     var fmt = box.getAttribute('data-money-format') || ('€{' + '{amount_with_comma_separator}' + '}');
 
+    // 17/12: ngày hãng vận chuyển nghỉ (theo lịch DHL EU) — không tính là ngày gửi / ngày giao.
+    var HOLI = ['2026-12-25', '2026-12-26', '2027-01-01'];
+    function ymd(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+    function isBiz(d) { return d.getDay() !== 0 && d.getDay() !== 6 && HOLI.indexOf(ymd(d)) === -1; }
     function addBiz(d, n) {
       var r = new Date(d);
-      while (n > 0) { r.setDate(r.getDate() + 1); if (r.getDay() !== 0 && r.getDay() !== 6) n--; }
+      while (n > 0) { r.setDate(r.getDate() + 1); if (isBiz(r)) n--; }
       return r;
     }
     var DOW_VI = ['CN', 'Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7'];
@@ -83,6 +94,39 @@
     var ship = addBiz(new Date(), 1);
     box.querySelector('[data-pf-ship]').textContent = fd(ship);
     box.querySelector('[data-pf-eta]').textContent = fd(addBiz(ship, 2)) + ' – ' + fd(addBiz(ship, 5));
+
+    // Nhắc nghỉ lễ (mốc giờ Praha, UTC+1): mỗi giai đoạn [kết thúc, tiêu đề, dòng phụ, hạn đếm ngược]
+    (function () {
+      var hol = box.querySelector('[data-pf-hol]');
+      if (!hol || !vi) return;
+      var P = [
+        [Date.UTC(2026, 11, 20, 22, 59, 59), '⏰ Sắp nghỉ lễ Giáng sinh – hãng vận chuyển ngừng giao 25–26/12',
+          'Đặt trước <b>23:59 Chủ nhật 20/12</b> để nhận hàng trước lễ. Ở xa (Ý, Pháp, Tây Ban Nha…) nên đặt ngay hôm nay để chắc chắn.',
+          Date.UTC(2026, 11, 20, 22, 59, 59)],
+        [Date.UTC(2026, 11, 27, 22, 59, 59), '⏰ Hãng vận chuyển nghỉ lễ Giáng sinh 25–26/12',
+          'Đơn đặt bây giờ có thể giao sau lễ, từ 28/12. Muốn nhận trước Tết dương lịch: đặt trước <b>23:59 Chủ nhật 27/12</b>.',
+          Date.UTC(2026, 11, 27, 22, 59, 59)],
+        [Date.UTC(2027, 0, 1, 22, 59, 59), '⏰ Hãng vận chuyển nghỉ Tết dương lịch 1/1',
+          'Đơn đặt bây giờ có thể giao sau Tết dương lịch, từ 4/1. Cảm ơn bạn đã thông cảm!', 0]
+      ];
+      var tmr;
+      function tick() {
+        var now = Date.now(), cur = null;
+        for (var i = 0; i < P.length; i++) { if (now <= P[i][0]) { cur = P[i]; break; } }
+        if (!cur) { hol.hidden = true; clearInterval(tmr); return; }
+        hol.querySelector('[data-pf-hol-t]').textContent = cur[1];
+        hol.querySelector('[data-pf-hol-s]').innerHTML = cur[2];
+        var cd = hol.querySelector('[data-pf-hol-cd]');
+        if (cur[3] && cur[3] > now) {
+          var m = Math.floor((cur[3] - now) / 60000), d = Math.floor(m / 1440), h = Math.floor(m % 1440 / 60), mi = m % 60;
+          cd.textContent = 'Còn ' + (d ? d + ' ngày ' : '') + h + ' giờ ' + mi + ' phút';
+          cd.hidden = false;
+        } else cd.hidden = true;
+        hol.hidden = false;
+      }
+      tick();
+      tmr = setInterval(tick, 30000);
+    })();
 
     function money(cents) {
       var v = (cents / 100).toFixed(2);
