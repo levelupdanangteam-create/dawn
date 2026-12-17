@@ -71,8 +71,8 @@
   .pf-dlv__s { font-size: 1.2rem; }
   .pf-dlv__shiprow { font-size: 1.25rem; line-height: 1.45; }
   .pf-dlv__shiptx { text-wrap: balance; }
-  .pf-dlv__trust { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; font-size: 1.15rem; line-height: 1.35; text-align: center; }
-  .pf-dlv__trust li { text-wrap: balance; }
+  .pf-dlv__trust { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 1.6rem; font-size: 1.25rem; line-height: 1.4; }
+  .pf-dlv__trust li { white-space: nowrap; }
   .pf-dlv__long { display: none; }
   .pf-dlv__fine { font-size: 1.1rem; text-wrap: balance; }
 }
