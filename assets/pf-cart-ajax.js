@@ -167,12 +167,55 @@
   }, true);
   window.pfFlyToCart = flyToCart;
 
+  // 17/12: sau khi thêm giỏ hiện thông báo nhỏ có nút "Xem giỏ" / "Thanh toán" (giỏ trượt vẫn không tự mở).
+  var toastTmr;
+  function money(c) { return '€' + (c / 100).toFixed(2).replace('.', ','); }
+  function addedToast() {
+    if (isCartPage()) return;
+    var el = document.getElementById('pf-added-toast');
+    if (!el) {
+      var st = document.createElement('style');
+      st.textContent =
+        '#pf-added-toast{position:fixed;z-index:2147482000;right:16px;top:88px;width:340px;max-width:calc(100vw - 24px);background:#fff;border:1px solid #cfe7d6;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:12px 14px;font-family:inherit;transform:translateY(-12px);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}' +
+        '#pf-added-toast.is-on{opacity:1;transform:none;pointer-events:auto}' +
+        '#pf-added-toast .pf-at__row{display:flex;align-items:center;gap:8px;font-size:1.45rem;font-weight:700;color:#14672f}' +
+        '#pf-added-toast .pf-at__sub{margin:2px 0 10px 28px;font-size:1.3rem;color:#5d5a52}' +
+        '#pf-added-toast .pf-at__x{margin-left:auto;background:none;border:0;font-size:2rem;line-height:1;color:#888;cursor:pointer;padding:0 4px}' +
+        '#pf-added-toast .pf-at__btns{display:flex;gap:8px}' +
+        '#pf-added-toast .pf-at__btns a{flex:1;text-align:center;padding:10px 8px;border-radius:999px;font-weight:800;font-size:1.35rem;text-decoration:none}' +
+        '#pf-added-toast .pf-at__view{border:1.5px solid #1e8541;color:#1e8541}' +
+        '#pf-added-toast .pf-at__pay{background:#1e8541;color:#fff}' +
+        '@media (max-width:749px){#pf-added-toast{left:12px;right:12px;top:auto;width:auto;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateY(12px)}}';
+      document.head.appendChild(st);
+      el = document.createElement('div');
+      el.id = 'pf-added-toast';
+      el.setAttribute('role', 'status');
+      el.innerHTML = '<div class="pf-at__row"><span aria-hidden="true">✓</span><span>Đã thêm vào giỏ</span><button type="button" class="pf-at__x" aria-label="Đóng">×</button></div>' +
+        '<div class="pf-at__sub"></div>' +
+        '<div class="pf-at__btns"><a class="pf-at__view" href="' + cartUrl() + '">Xem giỏ</a><a class="pf-at__pay" href="/checkout">Thanh toán ngay</a></div>';
+      document.body.appendChild(el);
+      el.querySelector('.pf-at__x').addEventListener('click', function () { el.classList.remove('is-on'); });
+      el.querySelector('.pf-at__view').addEventListener('click', function (e) {
+        var d = document.querySelector('cart-drawer');
+        if (d && typeof d.open === 'function') { e.preventDefault(); el.classList.remove('is-on'); d.open(); }
+      });
+    }
+    var sub = el.querySelector('.pf-at__sub');
+    sub.textContent = '';
+    fetch(cartUrl() + '.js', { headers: { Accept: 'application/json' } }).then(function (r) { return r.json(); }).then(function (c) {
+      sub.textContent = c.item_count + ' sản phẩm · Tạm tính ' + money(c.total_price);
+    }).catch(function () {});
+    el.classList.add('is-on');
+    clearTimeout(toastTmr);
+    toastTmr = setTimeout(function () { el.classList.remove('is-on'); }, 6000);
+  }
+
   // Mọi nút thêm giỏ khác trên trang (gợi ý, mua kèm, quà tặng…) cũng cập nhật icon giỏ.
   var tmr, wantOpen = false;
   function later(open) {
     if (open === true) wantOpen = true;
     clearTimeout(tmr);
-    tmr = setTimeout(function () { var o = wantOpen; wantOpen = false; refreshBubble(false); if (o) flyToCart(lastAddBtn); }, 250);
+    tmr = setTimeout(function () { var o = wantOpen; wantOpen = false; refreshBubble(false); if (o) { flyToCart(lastAddBtn); addedToast(); } }, 250);
   }
   var origFetch = window.fetch;
   if (origFetch && !origFetch.__pfIcon) {
