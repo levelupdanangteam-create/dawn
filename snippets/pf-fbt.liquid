@@ -165,6 +165,7 @@
     .pf-fbt__pr { font-size: 1.5rem; }
     .pf-fbt__sum { padding: 2rem 1.6rem; }
   }
+  .pf-fbt__item.is-out { opacity: .45; }
 </style>
 
 <script>
@@ -240,22 +241,42 @@
         if (window.pfFlyToCart) window.pfFlyToCart(btn);
         ct('set', 'fbt_all_selected', items.length === cbs.length ? 'yes' : 'no');
         btn.disabled = true; btn.textContent = btn.getAttribute('data-l-busy');
-        fetch(root + 'cart/add.js', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({ items: items })
-        })
-          .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, data: d }; }); })
+        var vi = {{ vi }};
+        function post(list) {
+          return fetch(root + 'cart/add.js', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({ items: list })
+          }).then(function (r) { return r.json().then(function (d) { return { ok: r.ok, data: d }; }, function () { return { ok: r.ok, data: null }; }); });
+        }
+        function finish(added, failed) {
+          if (!added.length) throw 0;
+          refreshBubble();
+          track('fbt_add_success', added.length);
+          ct('set', 'fbt_used', 'yes');
+          ct('upgrade', 'fbt_add_success');
+          try { document.dispatchEvent(new CustomEvent('pf:cart:added', { detail: added[0] })); } catch (_) {}
+          // 17/12: món hết hàng / không đủ tồn kho → bỏ tick, vẫn thêm các món còn lại thay vì báo lỗi cả gói
+          failed.forEach(function (it) {
+            var cb = cbs.filter(function (c) { return parseInt(c.getAttribute('data-id'), 10) === it.id; })[0];
+            if (cb) { cb.checked = false; var lb = cb.closest('.pf-fbt__item'); if (lb) lb.classList.add('is-out'); }
+          });
+          btn.textContent = failed.length
+            ? (vi ? 'Đã thêm ' + added.length + ' món ✓ · ' + failed.length + ' món tạm hết hàng' : 'Added ' + added.length + ' ✓ · ' + failed.length + ' out of stock')
+            : btn.getAttribute('data-l-done');
+          setTimeout(update, failed.length ? 3500 : 1800);
+        }
+        post(items)
           .then(function (res) {
-            if (!res.ok) throw res.data;
-            refreshBubble();
-            track('fbt_add_success', items.length);
-            ct('set', 'fbt_used', 'yes');
-            ct('upgrade', 'fbt_add_success');
-            var first = res.data && res.data.items ? res.data.items[0] : res.data;
-            try { document.dispatchEvent(new CustomEvent('pf:cart:added', { detail: first })); } catch (_) {}
-            btn.textContent = btn.getAttribute('data-l-done');
-            setTimeout(update, 1800);
+            if (res.ok) { finish(res.data && res.data.items ? res.data.items : [res.data], []); return; }
+            // Cả gói bị từ chối (thường do 1 món hết hàng) → thêm lần lượt từng món
+            var added = [], failed = [];
+            return items.reduce(function (pr, it) {
+              return pr.then(function () {
+                return post([it]).then(function (r) { if (r.ok) added.push(r.data && r.data.items ? r.data.items[0] : r.data); else failed.push(it); },
+                                       function () { failed.push(it); });
+              });
+            }, Promise.resolve()).then(function () { finish(added, failed); });
           })
           .catch(function () {
             track('fbt_add_error');
