@@ -199,3 +199,9 @@
   .pf-dlv__hol-s { font-size: 1.25rem; }
   .pf-dlv__hol-cd { font-size: 1.2rem; }
 }
+
+/* 17/12: đồng hồ đếm ngược nghỉ lễ chạy từng giây, số đổi thì trượt nhẹ lên */
+.pf-dlv__hol-cd b { display: inline-block; min-width: 1.25em; text-align: center; font-weight: 900; }
+.pf-dlv__hol-cd b.pf-cd-flip { animation: pf-cd-flip .35s ease-out; }
+@keyframes pf-cd-flip { from { transform: translateY(-55%); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .pf-dlv__hol-cd b.pf-cd-flip { animation: none; } }

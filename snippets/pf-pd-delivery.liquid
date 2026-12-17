@@ -118,14 +118,28 @@
         hol.querySelector('[data-pf-hol-s]').innerHTML = cur[2];
         var cd = hol.querySelector('[data-pf-hol-cd]');
         if (cur[3] && cur[3] > now) {
-          var m = Math.floor((cur[3] - now) / 60000), d = Math.floor(m / 1440), h = Math.floor(m % 1440 / 60), mi = m % 60;
-          cd.textContent = 'Còn ' + (d ? d + ' ngày ' : '') + h + ' giờ ' + mi + ' phút';
+          var sec = Math.floor((cur[3] - now) / 1000);
+          var v = { d: Math.floor(sec / 86400), h: Math.floor(sec % 86400 / 3600), m: Math.floor(sec % 3600 / 60), s: sec % 60 };
+          if (!cd.__built) {
+            cd.__built = true;
+            cd.innerHTML = 'Còn <span class="pf-cd-u" data-u="d"><b></b> ngày</span> <b data-u="h"></b> giờ <b data-u="m"></b> phút <b data-u="s"></b> giây';
+          }
+          ['d', 'h', 'm', 's'].forEach(function (k) {
+            var el = cd.querySelector('b[data-u="' + k + '"]') || cd.querySelector('[data-u="' + k + '"] b');
+            var t = k === 'd' ? String(v.d) : ('0' + v[k]).slice(-2);
+            if (el.textContent !== t) {
+              var first = el.textContent === '';
+              el.textContent = t;
+              if (!first) { el.classList.remove('pf-cd-flip'); void el.offsetWidth; el.classList.add('pf-cd-flip'); }
+            }
+          });
+          cd.querySelector('[data-u="d"]').style.display = v.d ? '' : 'none';
           cd.hidden = false;
         } else cd.hidden = true;
         hol.hidden = false;
       }
       tick();
-      tmr = setInterval(tick, 30000);
+      tmr = setInterval(tick, 1000);
     })();
 
     function money(cents) {
