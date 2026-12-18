@@ -12,6 +12,9 @@
 {% render 'pf-ship-rates' %}
 <div class="pf-tot" data-pf-tot data-sub="{{ cart.total_price }}" data-goal="{{ cart.items_subtotal_price }}" data-weight="{{ cart.total_weight }}" data-cc="{{ localization.country.iso_code }}">
   <div class="pf-tot__row"><span>{% if vi %}Tạm tính{% else %}Subtotal{% endif %} ({{ cart.item_count }})</span><span>{{ sub_before | money }}</span></div>
+  {%- if cart.total_weight > 0 -%}
+  <div class="pf-tot__row"><span>⚖️ {% if vi %}Tổng khối lượng{% else %}Total weight{% endif %}</span><span>{%- if cart.total_weight >= 1000 -%}{{ cart.total_weight | divided_by: 1000.0 | round: 2 }} kg{%- else -%}{{ cart.total_weight }} g{%- endif -%}</span></div>
+  {%- endif -%}
   {%- comment -%} 16/11: tách từng ưu đãi Shopify đang áp (VD "Giảm thêm 3% đơn từ 209€"), phần còn lại (giảm theo sản phẩm) gộp 1 dòng {%- endcomment -%}
   {%- assign pf_order_disc = 0 -%}
   {%- for d in cart.cart_level_discount_applications -%}
