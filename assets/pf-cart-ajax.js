@@ -102,8 +102,13 @@
       '@media (prefers-reduced-motion:reduce){#cart-icon-bubble.pf-cart-bump{animation:none}}';
     document.head.appendChild(st);
   }
+  // 21/12: điện thoại dùng giỏ ở thanh menu dưới (icon giỏ trên đầu bị ẩn).
+  function bottomCart() {
+    var b = document.querySelector('#pf-bn-cart .pf-bn__ic');
+    return b && b.getBoundingClientRect().width > 0 ? b : null;
+  }
   function bump() {
-    var t = document.getElementById('cart-icon-bubble');
+    var t = bottomCart() || document.getElementById('cart-icon-bubble');
     if (!t) return;
     injectCss();
     t.classList.remove('pf-cart-bump');
@@ -114,6 +119,7 @@
   var lastFly = 0;
   // Icon giỏ trên menu: header "hiện khi cuộn lên" có thể đang ẩn (nhất là điện thoại) → cho header hiện ra rồi bay tới.
   function cartTarget() {
+    var bc = bottomCart(); if (bc) return bc;
     var t = document.getElementById('cart-icon-bubble');
     var hdr = document.querySelector('.section-header.shopify-section-header-hidden');
     var sticky = document.querySelector('sticky-header');
