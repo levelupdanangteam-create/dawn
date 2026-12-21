@@ -103,6 +103,9 @@
     .pf-bn__cart .pf-bn__ic svg { transform-origin: 50% 15%; animation: pf-cart-wiggle 3.5s ease-in-out infinite; }
     .pf-bn__cart .pf-bn__ic.pf-cart-bump { animation: pf-cart-bump .6s cubic-bezier(.3,.7,.4,1.4); }
   }
+  /* 21/12: giỏ ở thanh dưới tô đặc màu xanh (không dạng nét). */
+  html body .pf-bn .pf-bn__cart .pf-bn__ic svg { stroke: #1e8541; }
+  html body .pf-bn .pf-bn__cart .pf-bn__ic svg path:first-child { fill: #1e8541; }
   @media (prefers-reduced-motion: reduce) { .pf-bn__cart .pf-bn__ic svg, .pf-bn__cart .pf-bn__ic.pf-cart-bump { animation: none !important; } }
   html body .pf-bn { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   html body .pf-bn:has(.pf-wl-bn) { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; }
