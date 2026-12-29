@@ -111,6 +111,7 @@
         },
         "slide_xmas_2026": {
           "type": "slide",
+          "disabled": true,
           "settings": {
             "mobile_focus": 50,
             "link": "/collections/all",
